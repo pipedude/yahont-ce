@@ -423,6 +423,10 @@ docker compose up -d
 > Обновление: `git pull`, затем `docker compose pull` и `docker compose up -d`.
 > Если вы собирали образы сами, `docker compose pull` заменит их опубликованными,
 > а `docker compose up -d --build` вернёт ваши.
+>
+> Если после `docker compose up -d` сайт показывает «Бэкенд сейчас недоступен»
+> или ошибку 502, перезапустите `nginx`: `docker compose restart nginx`.
+> Причина: `nginx` помнит старый адрес пересозданного `api_server`.
 
 > [!WARNING]
 > Docker Compose публикует порты 80 и 3000 на всех сетевых интерфейсах. Если
