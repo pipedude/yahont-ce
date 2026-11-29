@@ -7876,7 +7876,7 @@
             "targetUriParseFailed": "Не удалось разобрать целевой URI — используются исходные значения."
           },
           "validation": {
-            "targetUriInvalid": "Целевой URI должен быть валидным URL с параметром api-version и именем развёртывания в пути либо /openai/responses",
+            "targetUriInvalid": "Целевой URI должен быть валидным URL: адрес /openai/v1/ либо URL с параметром api-version и именем развёртывания в пути или /openai/responses",
             "targetUriRequired": "Укажите целевой URI"
           }
         },
@@ -13103,6 +13103,11 @@
         },
         "generatingStatus": {
           "text": "Генерируем изображение..."
+        }
+      },
+      "markdownTable": {
+        "copyButton": {
+          "label": "Копировать таблицу"
         }
       },
       "memoizedLink": {

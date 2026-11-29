@@ -51,6 +51,8 @@ from onyx.db.models import (
     Credential,
     DocumentByConnectorCredentialPair,
     FileRecord,
+    IndexAttempt,
+    IndexAttemptError,
     User,
 )
 from onyx.db.models import Document as DbDocument
@@ -1177,6 +1179,43 @@ def get_last_modified_for_documents(
     return dict(db_session.execute(stmt).tuples().all())
 
 
+def _get_onedrive_permission_owned_doc_ids(
+    db_session: Session, doc_ids: list[str]
+) -> set[str]:
+    """IDs of documents whose permissions an indexed, perm-synced OneDrive pair owns.
+
+    Kept as a separate query: a correlated subquery in the ON CONFLICT SET clause
+    renders its FROM tables without the tenant schema and does not correlate.
+
+    Not serialized with OneDrive marking its relationship indexed, so an overlapping
+    SharePoint write can land on a OneDrive-owned row. OneDrive's next permission
+    sync takes ownership back.
+    """
+    stmt = (
+        select(DocumentByConnectorCredentialPair.id)
+        .join(
+            Connector,
+            Connector.id == DocumentByConnectorCredentialPair.connector_id,
+        )
+        .join(
+            ConnectorCredentialPair,
+            and_(
+                ConnectorCredentialPair.connector_id
+                == DocumentByConnectorCredentialPair.connector_id,
+                ConnectorCredentialPair.credential_id
+                == DocumentByConnectorCredentialPair.credential_id,
+            ),
+        )
+        .where(
+            DocumentByConnectorCredentialPair.id.in_(doc_ids),
+            DocumentByConnectorCredentialPair.has_been_indexed.is_(True),
+            Connector.source == DocumentSource.ONEDRIVE,
+            ConnectorCredentialPair.access_type.in_(AccessType.perm_synced_types()),
+        )
+    )
+    return set(db_session.scalars(stmt))
+
+
 def upsert_documents(
     db_session: Session,
     document_metadata_batch: list[DocumentMetadata],
@@ -1251,30 +1290,6 @@ def upsert_documents(
         "file_id": insert_stmt.excluded.file_id,
     }
     if includes_permissions:
-        preserve_onedrive_permissions = exists(
-            select(DocumentByConnectorCredentialPair.id)
-            .join(
-                Connector,
-                Connector.id == DocumentByConnectorCredentialPair.connector_id,
-            )
-            .join(
-                ConnectorCredentialPair,
-                and_(
-                    ConnectorCredentialPair.connector_id
-                    == DocumentByConnectorCredentialPair.connector_id,
-                    ConnectorCredentialPair.credential_id
-                    == DocumentByConnectorCredentialPair.credential_id,
-                ),
-            )
-            .where(
-                DocumentByConnectorCredentialPair.id == DbDocument.id,
-                DocumentByConnectorCredentialPair.has_been_indexed.is_(True),
-                Connector.source == DocumentSource.ONEDRIVE,
-                ConnectorCredentialPair.access_type.in_(AccessType.perm_synced_types()),
-            )
-            .correlate(DbDocument)
-        )
-
         # Use COALESCE to preserve existing permissions when new values are NULL.
         # This prevents subsequent indexing runs (which don't fetch permissions)
         # from overwriting permissions set by permission sync jobs.
@@ -1290,7 +1305,15 @@ def upsert_documents(
             insert_stmt.excluded.is_public,
             DbDocument.is_public,
         )
-        if source == DocumentSource.SHAREPOINT:
+        onedrive_owned_doc_ids = (
+            _get_onedrive_permission_owned_doc_ids(
+                db_session, list(seen_documents.keys())
+            )
+            if source == DocumentSource.SHAREPOINT
+            else set()
+        )
+        if onedrive_owned_doc_ids:
+            preserve_onedrive_permissions = DbDocument.id.in_(onedrive_owned_doc_ids)
             external_user_emails = case(
                 (preserve_onedrive_permissions, DbDocument.external_user_emails),
                 else_=external_user_emails,
@@ -1528,6 +1551,103 @@ def update_docs_content_hash__no_commit(
     )
     for doc in documents_to_update:
         doc.content_hash = ids_to_new_hash[doc.id]
+
+
+def _update_documents__no_commit(
+    db_session: Session,
+    targets: Select,
+    changes: dict[str, Any],
+    skip_locked: bool,
+) -> int:
+    """Updates the documents `targets` selects (a plain id select, no DISTINCT).
+    With `skip_locked`, rows another transaction holds are left out, not waited
+    for: the swap's second pass runs after the status flip, so a row a batch
+    still holds gets no new stamp from that batch (it reads PAST), and its old
+    stamp was already handled by the first pass. Returns the row count."""
+    if skip_locked:
+        targets = targets.with_for_update(skip_locked=True)
+    result = db_session.execute(
+        update(DbDocument)
+        .where(DbDocument.id.in_(targets))
+        .values(**changes)
+        .execution_options(synchronize_session=False)
+    )
+    return int(result.rowcount)  # ty: ignore[unresolved-attribute]
+
+
+def clear_content_hash_for_cc_pair_since__no_commit(
+    db_session: Session,
+    connector_id: int,
+    credential_id: int,
+    since: datetime,
+    *,
+    skip_locked: bool = False,
+) -> int:
+    """Forget what the index holds for this cc_pair's documents modified at or
+    after `since`: a NULL hash never matches, so the next poll re-indexes them.
+    Used at a reindex swap. Caller commits. Returns the rows cleared."""
+    targets = select(DbDocument.id).where(
+        DbDocument.id.in_(
+            construct_document_id_select_for_connector_credential_pair(
+                connector_id, credential_id
+            )
+        ),
+        DbDocument.last_modified >= since,
+        DbDocument.content_hash.isnot(None),
+    )
+    return _update_documents__no_commit(
+        db_session, targets, {"content_hash": None}, skip_locked
+    )
+
+
+def clear_content_hash_for_failed_documents__no_commit(
+    db_session: Session, search_settings_id: int, *, skip_locked: bool = False
+) -> int:
+    """Forget what the index holds for every document an attempt on these
+    search settings failed on, resolved or not (UI Resolve does not re-index).
+    The attempt moved the cursor past the document, so only a retry or a source
+    change fetches it again, and a NULL hash makes that fetch index it. Used at
+    a reindex swap for the FUTURE settings. Caller commits."""
+    failed_ids = (
+        select(IndexAttemptError.document_id)
+        .join(IndexAttempt, IndexAttempt.id == IndexAttemptError.index_attempt_id)
+        .where(
+            IndexAttempt.search_settings_id == search_settings_id,
+            IndexAttemptError.document_id.isnot(None),
+        )
+    )
+    targets = select(DbDocument.id).where(
+        DbDocument.id.in_(failed_ids), DbDocument.content_hash.isnot(None)
+    )
+    return _update_documents__no_commit(
+        db_session, targets, {"content_hash": None}, skip_locked
+    )
+
+
+def mark_secondary_pending_documents_needs_sync__no_commit(
+    db_session: Session,
+    connector_id: int,
+    credential_id: int,
+    *,
+    skip_locked: bool = False,
+) -> int:
+    """Turn this cc_pair's deferred-FUTURE-write flags into a plain needs-sync,
+    so the next metadata sync re-applies permissions and document sets on the
+    current index. Used at a reindex swap. Caller commits."""
+    targets = select(DbDocument.id).where(
+        DbDocument.id.in_(
+            construct_document_id_select_for_connector_credential_pair(
+                connector_id, credential_id
+            )
+        ),
+        DbDocument.secondary_only_sync_pending.is_(True),
+    )
+    return _update_documents__no_commit(
+        db_session,
+        targets,
+        {"secondary_only_sync_pending": False, "last_synced": None},
+        skip_locked,
+    )
 
 
 def mark_document_as_modified__no_commit(
