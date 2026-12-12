@@ -36,6 +36,25 @@
     }
   },
   "accountPopover": {
+    "about": {
+      "commit": {
+        "label": "Commit"
+      },
+      "commitDate": {
+        "label": "Data do commit"
+      },
+      "instanceUrl": {
+        "label": "URL da instância"
+      },
+      "label": "Sobre",
+      "ref": {
+        "label": "Ref"
+      },
+      "unavailable": "Indisponível",
+      "version": {
+        "label": "Versão"
+      }
+    },
     "accountFallback": {
       "label": "Conta"
     },
@@ -120,6 +139,9 @@
       },
       "selectSearchSources": {
         "label": "Selecionar fontes de pesquisa"
+      },
+      "preference": {
+        "tooltip": "{description}\nPreferir esta ferramenta nesta conversa. O agente pode responder sem usá-la."
       }
     },
     "addMcpModal": {
@@ -167,7 +189,6 @@
           "description": "Escolha pelo menos um grupo que você gerencia."
         },
         "retainedUsers": "{count, plural, one {Também compartilhado diretamente com # usuário.} other {Também compartilhado diretamente com # usuários.}}",
-        "planTag": "Business",
         "planNote": "O acesso por grupos exige um plano Business."
       },
       "defaultChat": {
@@ -332,7 +353,7 @@
         "clientMetadataRejected": "O provedor não conseguiu usar o documento de metadados do cliente. Se esta instância não estiver acessível pela internet pública, desative “Usar documento de metadados do cliente” e conecte novamente.",
         "discoveryFailed": "Não foi possível encontrar as configurações de login OAuth. Verifique a URL do servidor ou insira os endpoints do seu provedor.",
         "connectionFailed": "Não foi possível acessar o servidor. Verifique a URL do servidor e tente novamente.",
-        "oauthFailed": "Não foi possível iniciar o login OAuth. Verifique as configurações do cliente e tente novamente.",
+        "oauthFailed": "Falha no login com OAuth. Tente novamente ou verifique as configurações de OAuth do servidor.",
         "oauthInitFailed": "Falha ao iniciar o OAuth: {detail}"
       },
       "header": {
@@ -412,8 +433,7 @@
       },
       "cimd": {
         "label": "Usar documento de metadados do cliente",
-        "description": "Quando ativado, o provedor busca o documento de metadados do cliente do {appName} pela Internet pública. Desative isto se esta instância do {appName} for privada. O {appName} então usa o registro automático de cliente.",
-        "turnOff": "Desativar documento de metadados do cliente"
+        "description": "Quando ativado, o provedor busca o documento de metadados do cliente do {appName} pela Internet pública. Desative isto se esta instância do {appName} for privada. O {appName} então usa o registro automático de cliente."
       },
       "discovery": {
         "checking": "Verificando a configuração automática…",
@@ -1241,6 +1261,27 @@
     }
   },
   "admin": {
+    "telegramBots": {
+      "inDevelopment": {
+        "description": "Os bots do Telegram estarão disponíveis em uma próxima atualização. Ainda não é possível criar bots; avisaremos quando o recurso estiver pronto.",
+        "title": "A integração com o Telegram está em desenvolvimento"
+      },
+      "intro": {
+        "autoAnswer": {
+          "item": "Configurar o YahontBot para responder automaticamente nos grupos e canais selecionados."
+        },
+        "description": "Conecte bots do Telegram ao {appName}. Sua equipe poderá fazer perguntas ao {appName} diretamente no Telegram. Além disso, será possível:",
+        "directMessage": {
+          "item": "Enviar mensagens diretas ao YahontBot para pesquisar, como na interface web."
+        },
+        "documentSets": {
+          "item": "Escolher de quais conjuntos de documentos o YahontBot responde, de acordo com o grupo ou canal."
+        }
+      },
+      "newBotButton": {
+        "label": "Novo bot do Telegram"
+      }
+    },
     "decisionModels": {
       "sharedModelSettings": "Gerenciar configurações de chat em Modelos de linguagem",
       "decisionModel": {
@@ -1314,6 +1355,18 @@
         }
       },
       "sources": {
+        "mailruMail": {
+          "description": "E-mail do Mail.ru"
+        },
+        "s3Compatible": {
+          "description": "Armazenamento compatível com S3 (Yandex Object Storage, VK Cloud, Selectel e outros provedores)"
+        },
+        "yandexDisk": {
+          "description": "Arquivos do Yandex Disk, incluindo pastas compartilhadas com você"
+        },
+        "yandexMail": {
+          "description": "Yandex Mail e Yandex 360"
+        },
         "web": {
           "description": "Vincule qualquer URL pública"
         },
@@ -1437,6 +1490,9 @@
         "s3": {
           "description": "Buckets de armazenamento da AWS"
         },
+        "azureDatalake": {
+          "description": "Arquivos em contêineres do Azure Data Lake Storage"
+        },
         "r2": {
           "description": "Buckets de armazenamento em nuvem"
         },
@@ -1448,9 +1504,6 @@
         },
         "ociStorage": {
           "description": "Armazenamento de objetos da OCI"
-        },
-        "s3Compatible": {
-          "description": "Armazenamento compatível com S3 (Yandex Object Storage, VK Cloud, Selectel e outros provedores)"
         },
         "notApplicable": {
           "description": "Sem fonte"
@@ -1481,15 +1534,6 @@
         },
         "imap": {
           "description": "Fonte de e-mail IMAP"
-        },
-        "yandexMail": {
-          "description": "Yandex Mail e Yandex 360"
-        },
-        "yandexDisk": {
-          "description": "Arquivos do Yandex Disk, incluindo pastas compartilhadas com você"
-        },
-        "mailruMail": {
-          "description": "E-mail do Mail.ru"
         },
         "bitbucket": {
           "description": "Controle de código da Atlassian"
@@ -1824,15 +1868,259 @@
       }
     },
     "billing": {
+      "chargePending": {
+        "description": "The webhook may still be on its way. Refresh the page in a minute.",
+        "title": "Payment is processing"
+      },
+      "declineReasons": {
+        "3d_secure_failed": "A verificação 3-D Secure falhou. Tente o pagamento novamente ou contacte o banco.",
+        "call_issuer": "O banco recusou o pagamento. Contacte o banco emissor.",
+        "card_expired": "O cartão expirou. Associe um novo cartão.",
+        "country_forbidden": "Cartões emitidos neste país não podem ser usados. Use outro cartão.",
+        "expired_on_confirmation": "O prazo de pagamento expirou. Inicie o pagamento novamente.",
+        "fallback": "O pagamento não foi concluído. Tente outro método de pagamento.",
+        "fraud_suspected": "O pagamento foi bloqueado pelo sistema de segurança. Use outro método de pagamento.",
+        "general_decline": "O pagamento foi recusado. Tente outro método de pagamento.",
+        "identification_required": "Os limites da carteira ЮMoney foram excedidos. Identifique a carteira ou escolha outro método.",
+        "insufficient_funds": "Fundos insuficientes. Recarregue a conta ou use outro método de pagamento.",
+        "internal_timeout": "Ocorreu um erro do serviço de pagamento. Tente novamente.",
+        "invalid_card_number": "Número de cartão inválido. Verifique os dados.",
+        "invalid_csc": "Código CVV/CVC inválido. Verifique os dados.",
+        "issuer_unavailable": "O banco está temporariamente indisponível. Tente mais tarde ou use outro método de pagamento.",
+        "payment_method_limit_exceeded": "O limite de pagamento foi atingido. Tente amanhã ou use outro método de pagamento.",
+        "payment_method_restricted": "Operações neste cartão são proibidas. Contacte o banco ou associe outro cartão.",
+        "permission_revoked": "A permissão de cobrança recorrente foi revogada. Associe o método de pagamento novamente."
+      },
+      "manage": {
+        "account": {
+          "cancel": "Cancel",
+          "edit": "Edit",
+          "email": "Email (for receipts)",
+          "inn": "INN",
+          "kind": "Type",
+          "kindIndividual": "Individual",
+          "kindLegalEntity": "Legal entity",
+          "kpp": "KPP",
+          "legalAddress": "Legal address",
+          "name": "Name",
+          "phone": "Phone",
+          "save": "Save",
+          "title": "Payer Details"
+        },
+        "banners": {
+          "activateNow": "Activate subscription now",
+          "cancelPending": "Subscription canceled. Access until {date}",
+          "canceled": "Assinatura cancelada — o acesso está restrito",
+          "pastDue": "Payment failed: {reason}. Access is kept until {date}",
+          "payAndRestore": "Pagar e restaurar o acesso",
+          "payNow": "Pay now",
+          "resubscribe": "Renovar assinatura",
+          "resume": "Resume subscription",
+          "trialEnds": "Free trial ends {date}",
+          "trialEndsSoon": "Activate before {date}, or access will be restricted",
+          "unpaid": "Access is restricted",
+          "updateCard": "Update card",
+          "upgrade": "Upgrade now"
+        },
+        "cancelModal": {
+          "accessUntil": "Access is kept until {date}. You can resume any time before that date without losing data.",
+          "back": "Back",
+          "continue": "Continue cancellation",
+          "otherPlaceholder": "Tell us more",
+          "reasonLabel": "Reason",
+          "reasons": {
+            "missing_features": "Faltam recursos",
+            "not_using": "Não usamos",
+            "other": "Outro",
+            "switched_service": "Migramos para outro serviço",
+            "technical_issues": "Problemas técnicos",
+            "temporary_pause": "Pausa temporária",
+            "too_expensive": "Muito caro"
+          },
+          "surveyLabel": "Why are you leaving?",
+          "title": "Cancel subscription"
+        },
+        "chargePending": {
+          "description": "The webhook may still be on its way. Refresh the page in a minute.",
+          "title": "Payment is processing"
+        },
+        "currentSubscription": {
+          "label": "Current Subscription"
+        },
+        "invoices": {
+          "attempts": "Payment attempts",
+          "checkSent": "Receipt sent to {email}",
+          "close": "Close",
+          "completePayment": "Concluir pagamento",
+          "declined": "Declined",
+          "detail": "Invoice details",
+          "empty": "No invoices yet",
+          "pay": "Pay",
+          "positions": "Positions",
+          "refunded": "Refunded {amount}",
+          "status": {
+            "attemptCanceled": "Declined",
+            "attemptPending": "Pending",
+            "attemptSucceeded": "Paid",
+            "declined": "Declined",
+            "draft": "Draft",
+            "open": "Awaiting payment",
+            "paid": "Paid",
+            "uncollectible": "Uncollectible",
+            "void": "Void"
+          },
+          "title": "Invoice History"
+        },
+        "llm": {
+          "buy": "Buy · {amount}",
+          "cancelPending": "The subscription is canceling at the period end",
+          "canceled": "A assinatura está cancelada",
+          "crediting": "The package will be credited within a minute",
+          "description": "A credit package for managed LLM · the usage is on the [Usage page]({usageUrl})",
+          "dunningHint": "Update the payment method first",
+          "quantity": "Quantity",
+          "title": "LLM Packages",
+          "trialHint": "Packages are available after the subscription activation"
+        },
+        "paymentMethods": {
+          "bindModal": {
+            "back": "Voltar",
+            "continue": "Continuar",
+            "hints": {
+              "bank_card": "Vinculado sem cobrança — confirmação na página da YooKassa.",
+              "sbp": "Vinculado sem cobrança — confirmação no app do seu banco."
+            },
+            "methodLabel": "Método de pagamento",
+            "options": {
+              "bank_card": "Cartão bancário",
+              "sbp": "Conta SBP"
+            },
+            "title": "Substituir método de pagamento"
+          },
+          "detach": "Detach",
+          "detachModal": {
+            "back": "Voltar",
+            "bodyNoCharge": "Este é o único método de pagamento vinculado. Será preciso vincular um novo para pagar.",
+            "bodyScheduled": "Este é o único método de pagamento vinculado. A renovação em {date} não terá de onde cobrar — começa um período de carência de 14 dias e depois o acesso é bloqueado.",
+            "detach": "Desvincular",
+            "replace": "Substituir",
+            "title": "Desvincular método de pagamento?"
+          },
+          "empty": "No payment methods yet — the first one is bound with the first payment.",
+          "expiry": "until {value}",
+          "replace": "Replace payment method",
+          "replaceHint": "The binding is confirmed without a charge; the new method becomes the default.",
+          "title": "Payment Methods"
+        },
+        "pendingChange": {
+          "cancelDecrease": "Cancelar a redução",
+          "cutoffWarning": "{planned} assentos estão planejados, mas {occupied} estão ocupados. Se não forem liberados, {occupied} serão cobrados.",
+          "description": "A partir de {date}, {planned} assentos serão cobrados.",
+          "title": "Alteração de assentos planejada a partir de {date}"
+        },
+        "refunds": {
+          "amount": "Amount",
+          "cancelHint": "To cancel the service, use the subscription cancel — the access stays until the paid period ends, the period is not refunded.",
+          "commentLabel": "Comment",
+          "created": "Created",
+          "empty": "No refund requests",
+          "number": "No.",
+          "reasonLabel": "Reason",
+          "reasons": {
+            "erroneousPayment": "Pagamento incorreto ou duplicado",
+            "other": "Outro",
+            "serviceQuality": "Problemas de qualidade do serviço"
+          },
+          "request": "Request a refund",
+          "sameMethodHint": "The refund goes to the original payment method. The crediting time depends on the bank — usually up to 10 business days.",
+          "status": "Status",
+          "submit": "Submit request",
+          "title": "Refund Requests"
+        },
+        "subscription": {
+          "cancel": "Cancel subscription",
+          "cancelPendingHint": "O cancelamento já está agendado — use Retomar para manter a assinatura.",
+          "cancelTrialHint": "Nothing to cancel yet — the trial ends on its own and no charge follows.",
+          "changeSeats": "Change seats",
+          "changeSeatsCancelPendingHint": "A alteração de assentos não está disponível enquanto a assinatura está sendo cancelada — retome-a primeiro.",
+          "changeSeatsPastDueHint": "Disponível após o pagamento da fatura em atraso — alterações de lugares exigem uma assinatura ativa.",
+          "changeSeatsTrialHint": "Available after the subscription is activated — a trial sets its seats at checkout.",
+          "nextCharge": "Next charge: {date}",
+          "pricePerSeat": "{price} per seat / month",
+          "resume": "Resume subscription",
+          "seatsLine": "Seats paid: {paid}   Occupied: {occupied}   of them invitations: {invitations}",
+          "title": "Yahont Cloud · Business"
+        },
+        "title": "Manage Plan",
+        "toasts": {
+          "accountSaved": "Dados de cobrança salvos",
+          "cancelScheduled": "A assinatura será cancelada no fim do período",
+          "decreaseCanceled": "Redução planejada cancelada",
+          "decreaseScheduled": "Redução de assentos agendada",
+          "detachFailed": "Falha ao desvincular o método de pagamento",
+          "paid": "Pago",
+          "payInvoiceFailed": "Não foi possível iniciar o pagamento.",
+          "pmDetached": "Método de pagamento desvinculado",
+          "pmUpdated": "Método de pagamento atualizado",
+          "reactivateFailed": "Falha ao iniciar o pagamento",
+          "refundRequested": "Solicitação de reembolso registrada",
+          "resumeFailed": "Não foi possível retomar a assinatura.",
+          "resumed": "Assinatura retomada"
+        },
+        "wallet": {
+          "balance": "LLM credit balance: {balance} of {granted}"
+        },
+        "wizard": {
+          "anchorNote": "Only the rest of the current period is charged. The next charge date does not change: {date} — then {amount} per month.",
+          "back": "Back",
+          "becomes": "Becomes",
+          "blocked": {
+            "cta": "Voltar ao plano",
+            "description": "Resolva o pagamento primeiro — a ação está no banner da página do plano. O assistente abre quando a assinatura estiver ativa novamente.",
+            "title": "A alteração de assentos exige assinatura ativa"
+          },
+          "blockedCancel": {
+            "description": "A alteração de assentos não está disponível enquanto houver um cancelamento agendado. Retome a assinatura primeiro — o botão está no banner da página do plano.",
+            "title": "A assinatura está sendo cancelada"
+          },
+          "calculation": "Calculation",
+          "cancelDecrease": "Cancelar a redução",
+          "cancelDecreaseNote": "Já está agendada uma redução para {planned} lugares — confirmar cancela-a, {was} lugares continuam pagos.",
+          "consent": "I agree to the subscription terms and recurring charges (required for auto-payments)",
+          "currentCharge": "Charged {amount} per month",
+          "decreaseNote": "From {date} {planned} seats will be paid instead of {was}.",
+          "footerHint": "You can plan fewer seats than are occupied — if they are still occupied at the period end, the charge follows the occupancy.",
+          "next": "Next: calculation",
+          "noChangeHint": "Escolha outro número de lugares — o atual não altera nada.",
+          "occupiedNow": "Paid {paid}, occupied {occupied}",
+          "occupiedWarning": "{occupied, plural, one {# seat is} other {# seats are}} occupied. If they stay occupied by {date}, the new period bills {occupied} seats, not the {planned} you plan.",
+          "paid": "Paid {amount}",
+          "pay": "Pay {amount}",
+          "planCard": "Business · monthly",
+          "schedule": "Schedule",
+          "seatsTitle": "Seats",
+          "seatsWithPrice": "{seats, plural, one {# seat} other {# seats}} · {amount} / month",
+          "step1Title": "Change subscription",
+          "step2Title": "Review your changes",
+          "toPayNow": "To pay now",
+          "trialBlocked": {
+            "description": "A trial converts through the checkout: the payment activates the plan and sets its seats. This wizard opens right after.",
+            "title": "Seats change after activation"
+          },
+          "trialNoCharge": "Trial — the charge starts after conversion",
+          "vatNote": "VAT is not charged",
+          "was": "Was"
+        }
+      },
       "activatingBanner": {
         "description": "Sua licença está sendo processada. Você será levado aos detalhes de cobrança automaticamente após a confirmação.",
         "title": "Sua licença ainda está sendo ativada"
       },
-      "chargePending": {
-        "title": "Payment is processing",
-        "description": "The webhook may still be on its way. Refresh the page in a minute."
-      },
       "banners": {
+        "billingUnreachable": {
+          "description": "Verifique sua conexão com a internet ou forneça uma licença manualmente.",
+          "title": "Não foi possível conectar ao serviço de cobrança."
+        },
         "airGapped": {
           "description": "O gerenciamento de cobrança on-line está desativado. Entre em contato com o suporte para atualizar sua assinatura.",
           "title": "Implantação isolada da internet"
@@ -1853,13 +2141,21 @@
         },
         "graceSync": {
           "title": "Procurando uma licença renovada…"
-        },
-        "billingUnreachable": {
-          "description": "Verifique sua conexão com a internet ou forneça uma licença manualmente.",
-          "title": "Não foi possível conectar ao serviço de cobrança."
         }
       },
       "checkout": {
+        "consent": {
+          "label": "I agree to the subscription terms and recurring charges"
+        },
+        "multiSeats": {
+          "label": "Mensal, vários assentos"
+        },
+        "nextCharge": {
+          "text": "O pagamento de hoje ativa o plano imediatamente. A próxima cobrança será em <value>{date}</value>."
+        },
+        "soloSeat": {
+          "label": "Mensal, um assento"
+        },
         "adjustPlan": {
           "label": "Ajustar plano"
         },
@@ -1876,12 +2172,6 @@
         "loading": {
           "label": "Carregando..."
         },
-        "multiSeats": {
-          "label": "Mensal, vários assentos"
-        },
-        "soloSeat": {
-          "label": "Mensal, um assento"
-        },
         "perSeatMonth": {
           "label": "por assento/mês"
         },
@@ -1894,12 +2184,6 @@
         "seats": {
           "description": "{count, plural, one {Mínimo de # assento necessário para seus usuários atuais e contas do Slack.} other {Mínimo de # assentos necessários para seus usuários atuais e contas do Slack.}}",
           "title": "Assentos"
-        },
-        "nextCharge": {
-          "text": "O pagamento de hoje ativa o plano imediatamente. A próxima cobrança será em <value>{date}</value>."
-        },
-        "consent": {
-          "label": "I agree to the subscription terms and recurring charges"
         }
       },
       "downgrade": {
@@ -2165,6 +2449,24 @@
         }
       },
       "subscription": {
+        "pastDue": {
+          "subtitle": "Pagamento em atraso — acesso mantido até {date}"
+        },
+        "payAndRestore": {
+          "label": "Pagar e restaurar o acesso"
+        },
+        "payNow": {
+          "label": "Pay now"
+        },
+        "resubscribe": {
+          "label": "Renovar assinatura"
+        },
+        "resume": {
+          "label": "Retomar assinatura"
+        },
+        "unpaid": {
+          "subtitle": "Acesso restrito — renove para restaurar"
+        },
         "businessPlan": {
           "name": "Plano Business"
         },
@@ -2198,20 +2500,8 @@
         "trialTomorrow": {
           "subtitle": "A avaliação termina amanhã. Pagamento necessário em {date}"
         },
-        "payAndRestore": {
-          "label": "Pagar e restaurar o acesso"
-        },
-        "unpaid": {
-          "subtitle": "Acesso restrito — renove para restaurar"
-        },
-        "pastDue": {
-          "subtitle": "Pagamento em atraso — acesso mantido até {date}"
-        },
         "upgradeNow": {
           "label": "Fazer upgrade agora"
-        },
-        "resubscribe": {
-          "label": "Renovar assinatura"
         },
         "upgrading": {
           "label": "Fazendo upgrade..."
@@ -2221,257 +2511,11 @@
         },
         "viewPlanDetails": {
           "label": "Ver detalhes do plano"
-        },
-        "payNow": {
-          "label": "Pay now"
-        },
-        "resume": {
-          "label": "Retomar assinatura"
         }
       },
       "toasts": {
         "licenseSyncFailed": "Falha na sincronização da licença",
         "syncLicenseFailed": "Falha ao sincronizar a licença"
-      },
-      "manage": {
-        "title": "Manage Plan",
-        "currentSubscription": {
-          "label": "Current Subscription"
-        },
-        "subscription": {
-          "title": "Yahont Cloud · Business",
-          "pricePerSeat": "{price} per seat / month",
-          "seatsLine": "Seats paid: {paid}   Occupied: {occupied}   of them invitations: {invitations}",
-          "nextCharge": "Next charge: {date}",
-          "changeSeats": "Change seats",
-          "cancel": "Cancel subscription",
-          "resume": "Resume subscription",
-          "changeSeatsTrialHint": "Available after the subscription is activated — a trial sets its seats at checkout.",
-          "changeSeatsPastDueHint": "Disponível após o pagamento da fatura em atraso — alterações de lugares exigem uma assinatura ativa.",
-          "cancelTrialHint": "Nothing to cancel yet — the trial ends on its own and no charge follows.",
-          "changeSeatsCancelPendingHint": "A alteração de assentos não está disponível enquanto a assinatura está sendo cancelada — retome-a primeiro.",
-          "cancelPendingHint": "O cancelamento já está agendado — use Retomar para manter a assinatura."
-        },
-        "banners": {
-          "trialEnds": "Free trial ends {date}",
-          "trialEndsSoon": "Activate before {date}, or access will be restricted",
-          "activateNow": "Activate subscription now",
-          "pastDue": "Payment failed: {reason}. Access is kept until {date}",
-          "unpaid": "Access is restricted",
-          "payNow": "Pay now",
-          "updateCard": "Update card",
-          "payAndRestore": "Pagar e restaurar o acesso",
-          "cancelPending": "Subscription canceled. Access until {date}",
-          "resume": "Resume subscription",
-          "upgrade": "Upgrade now",
-          "canceled": "Assinatura cancelada — o acesso está restrito",
-          "resubscribe": "Renovar assinatura"
-        },
-        "pendingChange": {
-          "title": "Alteração de assentos planejada a partir de {date}",
-          "description": "A partir de {date}, {planned} assentos serão cobrados.",
-          "cutoffWarning": "{planned} assentos estão planejados, mas {occupied} estão ocupados. Se não forem liberados, {occupied} serão cobrados.",
-          "cancelDecrease": "Cancelar a redução"
-        },
-        "paymentMethods": {
-          "title": "Payment Methods",
-          "empty": "No payment methods yet — the first one is bound with the first payment.",
-          "detach": "Detach",
-          "replace": "Replace payment method",
-          "replaceHint": "The binding is confirmed without a charge; the new method becomes the default.",
-          "expiry": "until {value}",
-          "bindModal": {
-            "title": "Substituir método de pagamento",
-            "methodLabel": "Método de pagamento",
-            "options": {
-              "bank_card": "Cartão bancário",
-              "sbp": "Conta SBP"
-            },
-            "hints": {
-              "bank_card": "Vinculado sem cobrança — confirmação na página da YooKassa.",
-              "sbp": "Vinculado sem cobrança — confirmação no app do seu banco."
-            },
-            "back": "Voltar",
-            "continue": "Continuar"
-          },
-          "detachModal": {
-            "title": "Desvincular método de pagamento?",
-            "bodyScheduled": "Este é o único método de pagamento vinculado. A renovação em {date} não terá de onde cobrar — começa um período de carência de 14 dias e depois o acesso é bloqueado.",
-            "bodyNoCharge": "Este é o único método de pagamento vinculado. Será preciso vincular um novo para pagar.",
-            "back": "Voltar",
-            "replace": "Substituir",
-            "detach": "Desvincular"
-          }
-        },
-        "account": {
-          "title": "Payer Details",
-          "kind": "Type",
-          "kindIndividual": "Individual",
-          "kindLegalEntity": "Legal entity",
-          "email": "Email (for receipts)",
-          "name": "Name",
-          "phone": "Phone",
-          "inn": "INN",
-          "kpp": "KPP",
-          "legalAddress": "Legal address",
-          "edit": "Edit",
-          "save": "Save",
-          "cancel": "Cancel"
-        },
-        "invoices": {
-          "title": "Invoice History",
-          "empty": "No invoices yet",
-          "checkSent": "Receipt sent to {email}",
-          "declined": "Declined",
-          "detail": "Invoice details",
-          "positions": "Positions",
-          "attempts": "Payment attempts",
-          "refunded": "Refunded {amount}",
-          "pay": "Pay",
-          "completePayment": "Concluir pagamento",
-          "close": "Close",
-          "status": {
-            "paid": "Paid",
-            "open": "Awaiting payment",
-            "void": "Void",
-            "uncollectible": "Uncollectible",
-            "draft": "Draft",
-            "declined": "Declined",
-            "attemptSucceeded": "Paid",
-            "attemptCanceled": "Declined",
-            "attemptPending": "Pending"
-          }
-        },
-        "cancelModal": {
-          "title": "Cancel subscription",
-          "surveyLabel": "Why are you leaving?",
-          "reasonLabel": "Reason",
-          "otherPlaceholder": "Tell us more",
-          "accessUntil": "Access is kept until {date}. You can resume any time before that date without losing data.",
-          "back": "Back",
-          "continue": "Continue cancellation",
-          "reasons": {
-            "too_expensive": "Muito caro",
-            "missing_features": "Faltam recursos",
-            "switched_service": "Migramos para outro serviço",
-            "not_using": "Não usamos",
-            "technical_issues": "Problemas técnicos",
-            "temporary_pause": "Pausa temporária",
-            "other": "Outro"
-          }
-        },
-        "refunds": {
-          "title": "Refund Requests",
-          "empty": "No refund requests",
-          "request": "Request a refund",
-          "reasonLabel": "Reason",
-          "commentLabel": "Comment",
-          "submit": "Submit request",
-          "amount": "Amount",
-          "status": "Status",
-          "number": "No.",
-          "created": "Created",
-          "reasons": {
-            "erroneousPayment": "Pagamento incorreto ou duplicado",
-            "serviceQuality": "Problemas de qualidade do serviço",
-            "other": "Outro"
-          },
-          "cancelHint": "To cancel the service, use the subscription cancel — the access stays until the paid period ends, the period is not refunded.",
-          "sameMethodHint": "The refund goes to the original payment method. The crediting time depends on the bank — usually up to 10 business days."
-        },
-        "chargePending": {
-          "title": "Payment is processing",
-          "description": "The webhook may still be on its way. Refresh the page in a minute."
-        },
-        "toasts": {
-          "paid": "Pago",
-          "pmUpdated": "Método de pagamento atualizado",
-          "accountSaved": "Dados de cobrança salvos",
-          "cancelScheduled": "A assinatura será cancelada no fim do período",
-          "resumed": "Assinatura retomada",
-          "refundRequested": "Solicitação de reembolso registrada",
-          "decreaseScheduled": "Redução de assentos agendada",
-          "decreaseCanceled": "Redução planejada cancelada",
-          "pmDetached": "Método de pagamento desvinculado",
-          "detachFailed": "Falha ao desvincular o método de pagamento",
-          "reactivateFailed": "Falha ao iniciar o pagamento",
-          "payInvoiceFailed": "Não foi possível iniciar o pagamento.",
-          "resumeFailed": "Não foi possível retomar a assinatura."
-        },
-        "wizard": {
-          "step1Title": "Change subscription",
-          "step2Title": "Review your changes",
-          "currentCharge": "Charged {amount} per month",
-          "trialNoCharge": "Trial — the charge starts after conversion",
-          "planCard": "Business · monthly",
-          "seatsTitle": "Seats",
-          "occupiedNow": "Paid {paid}, occupied {occupied}",
-          "occupiedWarning": "{occupied, plural, one {# seat is} other {# seats are}} occupied. If they stay occupied by {date}, the new period bills {occupied} seats, not the {planned} you plan.",
-          "was": "Was",
-          "becomes": "Becomes",
-          "calculation": "Calculation",
-          "toPayNow": "To pay now",
-          "vatNote": "VAT is not charged",
-          "anchorNote": "Only the rest of the current period is charged. The next charge date does not change: {date} — then {amount} per month.",
-          "decreaseNote": "From {date} {planned} seats will be paid instead of {was}.",
-          "consent": "I agree to the subscription terms and recurring charges (required for auto-payments)",
-          "pay": "Pay {amount}",
-          "schedule": "Schedule",
-          "back": "Back",
-          "next": "Next: calculation",
-          "footerHint": "You can plan fewer seats than are occupied — if they are still occupied at the period end, the charge follows the occupancy.",
-          "paid": "Paid {amount}",
-          "seatsWithPrice": "{seats, plural, one {# seat} other {# seats}} · {amount} / month",
-          "trialBlocked": {
-            "title": "Seats change after activation",
-            "description": "A trial converts through the checkout: the payment activates the plan and sets its seats. This wizard opens right after."
-          },
-          "blocked": {
-            "title": "A alteração de assentos exige assinatura ativa",
-            "description": "Resolva o pagamento primeiro — a ação está no banner da página do plano. O assistente abre quando a assinatura estiver ativa novamente.",
-            "cta": "Voltar ao plano"
-          },
-          "blockedCancel": {
-            "title": "A assinatura está sendo cancelada",
-            "description": "A alteração de assentos não está disponível enquanto houver um cancelamento agendado. Retome a assinatura primeiro — o botão está no banner da página do plano."
-          },
-          "noChangeHint": "Escolha outro número de lugares — o atual não altera nada.",
-          "cancelDecrease": "Cancelar a redução",
-          "cancelDecreaseNote": "Já está agendada uma redução para {planned} lugares — confirmar cancela-a, {was} lugares continuam pagos."
-        },
-        "llm": {
-          "title": "LLM Packages",
-          "description": "A credit package for managed LLM · the usage is on the [Usage page]({usageUrl})",
-          "quantity": "Quantity",
-          "buy": "Buy · {amount}",
-          "trialHint": "Packages are available after the subscription activation",
-          "dunningHint": "Update the payment method first",
-          "cancelPending": "The subscription is canceling at the period end",
-          "canceled": "A assinatura está cancelada",
-          "crediting": "The package will be credited within a minute"
-        },
-        "wallet": {
-          "balance": "LLM credit balance: {balance} of {granted}"
-        }
-      },
-      "declineReasons": {
-        "fallback": "O pagamento não foi concluído. Tente outro método de pagamento.",
-        "insufficient_funds": "Fundos insuficientes. Recarregue a conta ou use outro método de pagamento.",
-        "card_expired": "O cartão expirou. Associe um novo cartão.",
-        "payment_method_restricted": "Operações neste cartão são proibidas. Contacte o banco ou associe outro cartão.",
-        "permission_revoked": "A permissão de cobrança recorrente foi revogada. Associe o método de pagamento novamente.",
-        "issuer_unavailable": "O banco está temporariamente indisponível. Tente mais tarde ou use outro método de pagamento.",
-        "payment_method_limit_exceeded": "O limite de pagamento foi atingido. Tente amanhã ou use outro método de pagamento.",
-        "3d_secure_failed": "A verificação 3-D Secure falhou. Tente o pagamento novamente ou contacte o banco.",
-        "invalid_card_number": "Número de cartão inválido. Verifique os dados.",
-        "invalid_csc": "Código CVV/CVC inválido. Verifique os dados.",
-        "fraud_suspected": "O pagamento foi bloqueado pelo sistema de segurança. Use outro método de pagamento.",
-        "country_forbidden": "Cartões emitidos neste país não podem ser usados. Use outro cartão.",
-        "call_issuer": "O banco recusou o pagamento. Contacte o banco emissor.",
-        "general_decline": "O pagamento foi recusado. Tente outro método de pagamento.",
-        "expired_on_confirmation": "O prazo de pagamento expirou. Inicie o pagamento novamente.",
-        "internal_timeout": "Ocorreu um erro do serviço de pagamento. Tente novamente.",
-        "identification_required": "Os limites da carteira ЮMoney foram excedidos. Identifique a carteira ou escolha outro método."
       }
     },
     "chatPreferences": {
@@ -2479,9 +2523,10 @@
         "description": "Gera os títulos das sessões. Um modelo rápido e de baixo custo funciona bem.",
         "title": "Modelo de nomeação de chats"
       },
-      "searchSelectionModel": {
-        "description": "Seleciona e verifica os documentos recuperados. Um modelo rápido e de baixo custo pode reduzir os custos de pesquisa, mas pode afetar a qualidade das respostas.",
-        "title": "Modelo de seleção de pesquisa"
+      "searchDecisionModel": {
+        "description": "Seleciona os documentos recuperados e decide quanto contexto adicionar. Um modelo de decisão os classifica em uma única chamada. Um modelo de linguagem os seleciona como antes.",
+        "title": "Modelo de decisão de pesquisa",
+        "decisionSection": "Modelos de decisão"
       },
       "taskModels": {
         "loadFailed": "Não foi possível carregar os modelos de tarefas",
@@ -2662,7 +2707,7 @@
       "toasts": {
         "chatNamingUpdateFailed": "Falha ao atualizar o modelo para nomear chats",
         "providerResolveFailed": "Não foi possível resolver o provedor",
-        "searchSelectionUpdateFailed": "Falha ao atualizar o modelo de seleção da busca",
+        "searchDecisionUpdateFailed": "Falha ao atualizar o modelo de decisão de pesquisa",
         "settingsUpdateFailed": "Falha ao atualizar as configurações",
         "systemPromptUpdateFailed": "Falha ao atualizar o prompt de sistema",
         "toolsUpdateFailed": "Falha ao atualizar as ferramentas",
@@ -2892,7 +2937,8 @@
       },
       "manageMenu": {
         "delete": {
-          "label": "Excluir"
+          "label": "Excluir conector",
+          "description": "Remover permanentemente todos os documentos indexados."
         },
         "reIndex": {
           "tooltip": {
@@ -2931,7 +2977,7 @@
         },
         "syncPermissions": {
           "label": "Sincronizar permissões",
-          "description": "Buscar agora na fonte quem pode ler cada documento.",
+          "description": "Buscar as permissões dos documentos na fonte.",
           "tooltip": {
             "syncing": "Uma sincronização de permissões já está na fila ou em andamento"
           }
@@ -3058,20 +3104,22 @@
         }
       },
       "statusCard": {
-        "indexingSpeed": "{speed} documentos/min",
-        "indexingSpeedTooltip": "Documentos indexados por minuto desde a criação do conector",
         "lastIndexed": {
           "value": "Última indexação {when}"
         },
+        "deletionStarted": {
+          "value": "Iniciado {when}"
+        },
         "documents": {
           "totalLabel": "Total de documentos no índice",
-          "recentLabel": "Documentos processados recentemente",
-          "syncedPermissionsLabel": "Permissões sincronizadas",
-          "syncedMembershipsLabel": "Associações a grupos sincronizadas"
+          "recentLabel": "Documentos processados há pouco",
+          "indexedLabel": "Documentos indexados"
         },
         "throughput": {
           "ariaLabel": "Documentos indexados ao longo do tempo",
           "tooltip": "{count, plural, one {# documento} other {# documentos}}",
+          "lineTooltip": "{failures, plural, one {# falha} other {# falhas}}, {errors, plural, one {# erro} other {# erros}}",
+          "barLabel": "{count, plural, one {# documento} other {# documentos}}, {range}",
           "loadError": "Não foi possível carregar o gráfico.",
           "rangeFilter": "Execuções criadas neste trecho do gráfico"
         },
@@ -3087,13 +3135,33 @@
         "title": "Status da indexação",
         "sync": {
           "permissionsTitle": "Status da sincronização de permissões",
-          "groupsTitle": "Status da sincronização de associações a grupos",
           "last": "Última sincronização {when}",
           "never": "Ainda não sincronizado",
-          "neverTooltip": "Os documentos indexados podem não ser pesquisáveis até que suas permissões sejam sincronizadas.",
-          "waitingForFirstIndex": "Aguardando a primeira indexação"
+          "neverTooltip": "Os documentos indexados não serão pesquisáveis até que suas permissões sejam sincronizadas.",
+          "waitingForFirstIndex": "Aguardando a primeira indexação",
+          "docsLabel": "Documentos com permissões sincronizadas",
+          "groupsLabel": "Associações a grupos"
         },
-        "accessTitle": "Acesso aos documentos do conector"
+        "actions": {
+          "showActivities": "Mostrar atividades",
+          "hideActivities": "Ocultar atividades",
+          "viewDetails": "Ver detalhes",
+          "hideDetails": "Ocultar detalhes",
+          "viewIndexingRun": "Ver execução de indexação",
+          "viewPruningRun": "Ver execução de limpeza",
+          "viewChecksRun": "Ver execução de verificações"
+        },
+        "types": {
+          "count": "{count, plural, one {Tipo de documento} other {Tipos de documento}}",
+          "header": "Tipo de documento",
+          "indexed": "Indexados",
+          "size": "Tamanho",
+          "other": "Outros",
+          "countWithSize": "{count} ({size})",
+          "bytes": "bytes",
+          "loadError": "Não foi possível carregar os tipos de documento.",
+          "sizeValue": "{value} {unit}"
+        }
       },
       "toasts": {
         "completeReindexStarted": "Reindexação completa iniciada com sucesso",
@@ -3223,6 +3291,7 @@
           "all": "Todos os tipos",
           "indexing": "Índice de documentos",
           "backfill": "Preenchimento de documentos",
+          "retry": "Índice de documentos - Nova tentativa",
           "doc_permission_sync": "Sincronização de permissões",
           "group_sync": "Sincronização de membros de grupos",
           "pruning": "Limpeza de documentos",
@@ -3230,9 +3299,10 @@
         },
         "detail": {
           "queued": "Na fila",
+          "starting": "Iniciando sincronização",
           "running": "Em execução",
           "rate": "{rate} documentos/min",
-          "finished": "{time} ({duration})",
+          "runtime": "Tempo de execução {duration}",
           "rateFinished": "{rate} documentos/min ({duration})",
           "membershipRate": "{rate} associações/min",
           "membershipRateFinished": "{rate} associações/min ({duration})"
@@ -3241,6 +3311,7 @@
           "stages": "Ver métricas por etapa",
           "cancel": "Cancelar",
           "logs": "Ver logs",
+          "noLogs": "Nenhum registro gravado",
           "checks": "Ver resultados das verificações"
         },
         "warnings": {
@@ -3275,16 +3346,12 @@
           "skippedChecks": "{count, plural, one {# verificação ignorada} other {# verificações ignoradas}}",
           "syncedDocs": "{count, plural, one {# documento sincronizado} other {# documentos sincronizados}}"
         },
-        "search": {
-          "placeholder": "Pesquisar erros de execuções…"
-        },
         "window": {
           "label": "Período",
           "all": "Todo o período",
           "h1": "Última hora",
           "h24": "Últimas 24 horas",
-          "d7": "Últimos 7 dias",
-          "d30": "Últimos 30 dias"
+          "d7": "Últimos 7 dias"
         },
         "statusGroups": {
           "label": "Status",
@@ -3295,14 +3362,13 @@
           "canceled": "Canceladas"
         },
         "loadError": {
-          "title": "Não foi possível carregar as execuções."
+          "title": "Não foi possível carregar as execuções.",
+          "retry": "Tentar novamente"
         },
         "empty": {
           "title": "Nenhuma execução de indexação recente",
           "filteredTitle": "Nenhuma execução corresponde a estes filtros.",
           "pastRuns": "{count, plural, one {# execução anterior} other {# execuções anteriores}}",
-          "view": "Ver",
-          "viewAria": "{count, plural, one {Ver # execução anterior} other {Ver # execuções anteriores}}",
           "description": "As execuções são agendadas em segundo plano e podem demorar um pouco para aparecer."
         },
         "units": "{count, plural, one {execução} other {execuções}}",
@@ -3337,15 +3403,24 @@
           "all": "Qualquer nível",
           "failures": "Falhas",
           "errors": "Erros",
-          "other": "Outros",
+          "running": "Em execução",
+          "success": "Concluídas",
+          "canceled": "Canceladas",
           "resolved": "Resolvido",
-          "toggle": "Filtros"
+          "connectors": "Conectores",
+          "connectorsLoading": "Carregando conectores…",
+          "connectorsLoadError": "Não foi possível carregar os conectores.",
+          "connectorsRetry": "Tentar novamente",
+          "toggleShow": "Mostrar filtros",
+          "toggleHide": "Ocultar filtros"
         },
         "groups": {
           "failures": "{count, plural, =0 {Falhas} one {# falha} other {# falhas}}",
           "errors": "{count, plural, =0 {Erros} one {# erro} other {# erros}}",
-          "other": "Outros",
-          "resolved": "{count, plural, one {# resolvido} other {# resolvidos}}"
+          "running": "{count, number} em execução",
+          "resolved": "Resolvidas",
+          "success": "Concluídas",
+          "canceled": "Canceladas"
         },
         "title": {
           "indexing": {
@@ -3356,9 +3431,8 @@
             "errors": "Indexação concluída com erros.",
             "resolved": "Erros de indexação resolvidos.",
             "succeeded": "Indexação concluída com sucesso.",
-            "queued": "Indexação na fila.",
             "inProgress": "Indexação em andamento.",
-            "canceled": "Indexação interrompida."
+            "canceled": "Indexação cancelada."
           },
           "doc_permission_sync": {
             "failed": "A sincronização de permissões falhou.",
@@ -3368,9 +3442,8 @@
             "errors": "Permissões sincronizadas com erros.",
             "resolved": "Erros de sincronização de permissões resolvidos.",
             "succeeded": "Permissões sincronizadas com sucesso.",
-            "queued": "Sincronização de permissões na fila.",
             "inProgress": "Sincronizando permissões.",
-            "canceled": "Sincronização de permissões interrompida."
+            "canceled": "Sincronização de permissões cancelada."
           },
           "group_sync": {
             "failed": "A sincronização de membros de grupos falhou.",
@@ -3380,9 +3453,8 @@
             "errors": "Membros de grupos sincronizados com erros.",
             "resolved": "Erros de sincronização de membros de grupos resolvidos.",
             "succeeded": "Associações de grupo sincronizadas com sucesso.",
-            "queued": "Sincronização de associações de grupo na fila.",
             "inProgress": "Sincronizando associações de grupo.",
-            "canceled": "Sincronização de grupos interrompida."
+            "canceled": "Sincronização de grupos cancelada."
           },
           "pruning": {
             "failed": "A limpeza falhou.",
@@ -3392,9 +3464,8 @@
             "errors": "Limpeza concluída com erros.",
             "resolved": "Erros de limpeza resolvidos.",
             "succeeded": "Limpeza concluída com sucesso.",
-            "queued": "Limpeza na fila.",
             "inProgress": "Limpeza em andamento.",
-            "canceled": "Limpeza interrompida."
+            "canceled": "Limpeza cancelada."
           },
           "checks": {
             "failed": "As verificações do conector falharam.",
@@ -3404,9 +3475,8 @@
             "errors": "Verificações do conector concluídas com erros.",
             "resolved": "Erros das verificações do conector resolvidos.",
             "succeeded": "Verificações do conector aprovadas.",
-            "queued": "Verificações do conector na fila.",
             "inProgress": "Verificações do conector em andamento.",
-            "canceled": "Verificações do conector interrompidas."
+            "canceled": "Verificações do conector canceladas."
           }
         },
         "description": {
@@ -3421,22 +3491,18 @@
           "stackTrace": "Rastreamento de pilha",
           "indexing": "{count, plural, one {# documento falhou} other {# documentos falharam}}",
           "indexingItems": "{count, plural, one {# item falhou} other {# itens falharam}}",
-          "doc_permission_sync": "{count, plural, one {Permissões de # documento não sincronizadas} other {Permissões de # documentos não sincronizadas}}",
-          "group_sync": "{count, plural, one {# grupo não sincronizado} other {# grupos não sincronizados}}",
           "pruning": "{count, plural, one {# documento falhou} other {# documentos falharam}}",
           "checks": "{count, plural, one {# verificação falhou} other {# verificações falharam}}",
+          "users": "{count, plural, one {# usuário não sincronizado} other {# usuários não sincronizados}}",
+          "groups": "{count, plural, one {# grupo não sincronizado} other {# grupos não sincronizados}}",
           "resolved": "Resolvido",
-          "resolvedDocs": "{count, plural, one {# item resolvido} other {# itens resolvidos}}",
           "superseded": "Substituído"
         },
         "more": "Mostrar mais",
         "empty": {
           "title": "Nenhuma atividade recente",
-          "resolved": "Sem execuções resolvidas",
-          "filtered": "Nada corresponde a esta pesquisa.",
-          "failures": "Sem falhas",
-          "errors": "Sem erros",
-          "other": "Nenhuma outra execução"
+          "past": "Atividades anteriores",
+          "filtered": "Nada corresponde a esta pesquisa."
         },
         "loadError": {
           "title": "Não foi possível carregar a atividade."
@@ -3444,19 +3510,32 @@
         "docs": {
           "title": "Itens com falha",
           "search": {
-            "placeholder": "Pesquisar itens…"
+            "placeholder": "Pesquisar documentos…"
           },
-          "resolveAll": "Repetir todos",
-          "resolveAllTooltip": "Reindexar todos os documentos com falha desta execução",
-          "resolveAllUnsupported": "Este conector não pode reindexar documentos individuais. Reindexe o conector para tentar novamente.",
-          "resolveOne": "Repetir este documento",
-          "retry": "{count, plural, one {Repetir # documento} other {Repetir # documentos}}",
+          "resolveAll": "Tentar todos os documentos novamente",
+          "resolveOne": "Tentar documento novamente",
+          "resolveWithoutRetry": "Resolver sem tentar novamente",
           "more": "Mais",
           "less": "Menos",
           "unknownDocument": "Documento desconhecido",
-          "empty": "Sem erros em aberto",
+          "empty": "Nenhum documento com falha",
           "loadError": "Não foi possível carregar os itens com falha.",
-          "open": "Abrir o documento"
+          "open": "Abrir o documento",
+          "resolvedGroup": "Erros resolvidos",
+          "resolvedWithoutRetry": "Resolvido sem tentar novamente",
+          "resolvedByLaterRun": "Resolvido por uma execução posterior"
+        },
+        "syncErrors": {
+          "users": {
+            "title": "Usuários com falha",
+            "search": "Pesquisar usuários…",
+            "empty": "Nenhum usuário com falha"
+          },
+          "groups": {
+            "title": "Grupos com falha",
+            "search": "Pesquisar grupos…",
+            "empty": "Nenhum grupo com falha"
+          }
         },
         "trace": {
           "header": "Rastreamento de pilha • ID da execução: {id}",
@@ -3464,17 +3543,18 @@
           "runId": "ID da execução: {id}"
         },
         "actions": {
-          "resolve": "Resolver"
+          "resolve": "Resolver",
+          "resolveWithoutRetry": "Resolver sem tentar novamente",
+          "retryDocs": "Tentar documentos novamente"
         },
         "resolveAll": {
-          "button": "Resolver tudo o que é exibido",
-          "title": "Resolver todas as execuções exibidas?",
-          "description": "Isso marca como {count, plural, one {resolvida # execução} other {resolvidas # execuções}} que correspondem ao filtro atual. Elas mantêm o status e passam para a seção de resolvidas.",
-          "fleetDescription": "Isso marca como {count, plural, one {resolvida # execução} other {resolvidas # execuções}} que correspondem ao filtro atual, nos conectores que você gerencia. Elas mantêm o status e passam para a seção de resolvidas.",
+          "button": "Resolver tudo",
+          "title": "Resolver todas as atividades exibidas",
+          "body": "{count, plural, one {Isso resolve # atividade que corresponde ao filtro atual: {failures} e {errors}. O Yahont não tenta novamente os itens com falha. A atividade mantém o status e passa para Resolvidas.} other {Isso resolve # atividades que correspondem ao filtro atual: {failures} e {errors}. O Yahont não tenta novamente os itens com falha. As atividades mantêm o status e passam para Resolvidas.}}",
+          "body2": "Uma execução ainda em andamento pode relatar novos erros. Eles aparecem como abertos novamente. Você pode tentar novamente um documento resolvido mais tarde, na lista de documentos com falha.",
+          "failures": "{count, plural, =0 {nenhuma falha} one {# falha} other {# falhas}}",
+          "errors": "{count, plural, =0 {nenhuma execução com erros} one {# execução com erros} other {# execuções com erros}}",
           "confirm": "Resolver tudo"
-        },
-        "resolved": {
-          "label": "Resolvidos"
         }
       },
       "stageDetails": {
@@ -3486,10 +3566,22 @@
         "calls": "Lotes",
         "averageTime": "Tempo médio",
         "maxTime": "Tempo máximo",
+        "noDocs": "Nenhum documento concluiu a indexação",
+        "laterCanceled": "Etapas posteriores canceladas",
+        "retry": "Tentar novamente",
         "uneven": {
           "tooltip": "Os tempos por lote variam muito nesta etapa"
         },
         "close": "Fechar detalhes das etapas"
+      },
+      "tabs": {
+        "configurations": "Configurações do conector",
+        "indexing": "Indexação",
+        "indexingDisabled": "Disponível quando a primeira execução começar."
+      },
+      "indexingTab": {
+        "chartHeading": "Indexação de documentos",
+        "runsHeading": "Execuções de indexação"
       }
     },
     "connectorTitle": {
@@ -3989,6 +4081,64 @@
         "placeholder": "Escolha {label} na lista ou digite"
       },
       "connectors": {
+        "mailru_mail": {
+          "description": "Configurar conector do Mail.ru",
+          "fields": {
+            "mailboxes": {
+              "description": "Pastas a indexar (por ex., INBOX, Sent). Deixe vazio para indexar todas as pastas, exceto Spam e Lixeira.",
+              "label": "Pastas"
+            }
+          }
+        },
+        "s3_compatible": {
+          "description": "Configurar conector de armazenamento compatível com S3",
+          "fields": {
+            "addressing_style": {
+              "description": "auto, path ou virtual. Mantenha auto, a menos que o armazenamento exija um valor específico.",
+              "label": "Endereçamento do bucket"
+            },
+            "bucket_name": {
+              "label": "Nome do bucket"
+            },
+            "bucket_type": {
+              "label": "Tipo de bucket"
+            },
+            "endpoint_url": {
+              "description": "Endereço da API do armazenamento. Endereços dos provedores:\nYandex Object Storage: `https://storage.yandexcloud.net`\nVK Cloud: `https://hb.ru-msk.vkcloud-storage.ru`\nSelectel: `https://s3.ru-1.storage.selcloud.ru` (ou `ru-7`, `gis-1`, conforme o pool do bucket)\nCloud.ru: `https://s3.cloud.ru`\nTimeweb Cloud: `https://s3.twcstorage.ru`\nServidor próprio (MinIO e outros): o endereço do seu servidor.",
+              "label": "Endpoint da API"
+            },
+            "prefix": {
+              "label": "Prefixo"
+            },
+            "region_name": {
+              "description": "Região do armazenamento, por exemplo ru-central1 no Yandex Object Storage. A maioria dos servidores próprios (MinIO e outros) não precisa dela.",
+              "label": "Região"
+            }
+          }
+        },
+        "yandex_disk": {
+          "description": "Configurar conector do Yandex Disk",
+          "fields": {
+            "max_file_size_mb": {
+              "description": "Arquivos maiores são ignorados. De 1 a 100 MB.",
+              "label": "Tamanho máximo do arquivo, MB"
+            },
+            "root_path": {
+              "description": "O caminho da pasta a partir da raiz do Disk, como ela se chama no Disk, por exemplo Documentos/Contratos. Você pode colar o endereço da pasta do navegador. Deixe vazio para indexar todo o Disk, incluindo pastas compartilhadas com você.",
+              "label": "Pasta",
+              "placeholder": "Documentos/Contratos"
+            }
+          }
+        },
+        "yandex_mail": {
+          "description": "Configurar conector do Yandex Mail",
+          "fields": {
+            "mailboxes": {
+              "description": "Pastas a indexar (por ex., INBOX, Sent). Deixe vazio para indexar todas as pastas, exceto Spam e Lixeira.",
+              "label": "Pastas"
+            }
+          }
+        },
         "shared": {
           "fields": {
             "include_attachments": {
@@ -4832,64 +4982,6 @@
         "dropbox": {
           "description": "Configurar conector do Dropbox"
         },
-        "s3_compatible": {
-          "description": "Configurar conector de armazenamento compatível com S3",
-          "fields": {
-            "endpoint_url": {
-              "label": "Endpoint da API",
-              "description": "Endereço da API do armazenamento. Endereços dos provedores:\nYandex Object Storage: `https://storage.yandexcloud.net`\nVK Cloud: `https://hb.ru-msk.vkcloud-storage.ru`\nSelectel: `https://s3.ru-1.storage.selcloud.ru` (ou `ru-7`, `gis-1`, conforme o pool do bucket)\nCloud.ru: `https://s3.cloud.ru`\nTimeweb Cloud: `https://s3.twcstorage.ru`\nServidor próprio (MinIO e outros): o endereço do seu servidor."
-            },
-            "bucket_name": {
-              "label": "Nome do bucket"
-            },
-            "region_name": {
-              "label": "Região",
-              "description": "Região do armazenamento, por exemplo ru-central1 no Yandex Object Storage. A maioria dos servidores próprios (MinIO e outros) não precisa dela."
-            },
-            "prefix": {
-              "label": "Prefixo"
-            },
-            "bucket_type": {
-              "label": "Tipo de bucket"
-            },
-            "addressing_style": {
-              "label": "Endereçamento do bucket",
-              "description": "auto, path ou virtual. Mantenha auto, a menos que o armazenamento exija um valor específico."
-            }
-          }
-        },
-        "yandex_mail": {
-          "description": "Configurar conector do Yandex Mail",
-          "fields": {
-            "mailboxes": {
-              "label": "Pastas",
-              "description": "Pastas a indexar (por ex., INBOX, Sent). Deixe vazio para indexar todas as pastas, exceto Spam e Lixeira."
-            }
-          }
-        },
-        "yandex_disk": {
-          "description": "Configurar conector do Yandex Disk",
-          "fields": {
-            "root_path": {
-              "label": "Pasta",
-              "description": "O caminho da pasta a partir da raiz do Disk, como ela se chama no Disk, por exemplo Documentos/Contratos. Você pode colar o endereço da pasta do navegador. Deixe vazio para indexar todo o Disk, incluindo pastas compartilhadas com você.",
-              "placeholder": "Documentos/Contratos"
-            },
-            "max_file_size_mb": {
-              "label": "Tamanho máximo do arquivo, MB",
-              "description": "Arquivos maiores são ignorados. De 1 a 100 MB."
-            }
-          }
-        },
-        "mailru_mail": {
-          "description": "Configurar conector do Mail.ru",
-          "fields": {
-            "mailboxes": {
-              "label": "Pastas",
-              "description": "Pastas a indexar (por ex., INBOX, Sent). Deixe vazio para indexar todas as pastas, exceto Spam e Lixeira."
-            }
-          }
-        },
         "s3": {
           "description": "Configurar conector do S3",
           "fields": {
@@ -4905,6 +4997,23 @@
             },
             "bucket_type": {
               "label": "Tipo de bucket"
+            }
+          }
+        },
+        "azure_datalake": {
+          "description": "Configurar o conector do Azure Data Lake Storage",
+          "fields": {
+            "account_name": {
+              "label": "Nome da Conta de Armazenamento",
+              "description": "O nome da conta de armazenamento, por ex. contosodata. A conta deve ter um namespace hierárquico."
+            },
+            "container_name": {
+              "label": "Nome do Contêiner",
+              "description": "O contêiner (sistema de arquivos) a indexar."
+            },
+            "path_prefix": {
+              "label": "Prefixo de Caminho",
+              "description": "Um diretório no contêiner, por ex. reports/2026. Deixe vazio para indexar todo o contêiner."
             }
           }
         },
@@ -5478,6 +5587,9 @@
         "confirmTitle": "Excluir *{name}*"
       },
       "displayNames": {
+        "appPassword": "Senha de app",
+        "mailLogin": "Login",
+        "oauthToken": "Token OAuth",
         "accessKeyId": "ID da chave de acesso de {source}",
         "secretAccessKey": "Chave de acesso secreta de {source}",
         "accountId": "ID da conta do {source}",
@@ -5496,9 +5608,6 @@
         "botToken": "Token do bot do {source}",
         "username": "Nome de usuário do {source}",
         "apiUsername": "Nome de usuário da API do {source}",
-        "mailLogin": "Login",
-        "oauthToken": "Token OAuth",
-        "appPassword": "Senha de app",
         "userEmail": "E-mail do usuário do {source}",
         "accountEmail": "E-mail da conta do {source}",
         "password": "Senha do {source}",
@@ -5513,6 +5622,8 @@
         "integrationToken": "Token de integração do {source}",
         "accessKey": "Chave de acesso do {source}",
         "accessKeySecret": "Segredo da chave de acesso do {source}",
+        "storageAccountName": "Nome da Conta de Armazenamento",
+        "accountKey": "Chave de Conta do {source}",
         "key": "Chave do {source}",
         "secret": "Segredo do {source}",
         "roleArn": "ARN da função da {source}",
@@ -5528,17 +5639,18 @@
         "personalAccessToken": "Token de acesso pessoal"
       },
       "hints": {
-        "boxUserEmail": "Opcional. O usuário do Box a ser representado.",
-        "yandexMailLogin": "Para um endereço @yandex.ru, a parte antes do @. Para e-mail no seu próprio domínio, o endereço completo.",
-        "yandexMailAppPassword": "Crie em Yandex ID → Senhas de app → E-mail. Nas configurações do Yandex Mail, em Clientes de e-mail, permita o acesso IMAP e as senhas de app.",
-        "yandexDiskToken": "Registre um app em oauth.yandex.ru com a permissão “Read all of Disk” (cloud_api:disk.read) e emita um token OAuth para ele. Se o Yandex recusar o token, emita um novo.",
-        "mailruMailLogin": "O endereço completo, por exemplo name@mail.ru.",
         "mailruMailAppPassword": "Crie em Configurações → Todas as configurações → Segurança → Senhas para apps externos. A senha normal do e-mail não funciona.",
+        "mailruMailLogin": "O endereço completo, por exemplo name@mail.ru.",
+        "yandexDiskToken": "Registre um app em oauth.yandex.ru com a permissão “Read all of Disk” (cloud_api:disk.read) e emita um token OAuth para ele. Se o Yandex recusar o token, emita um novo.",
+        "yandexMailAppPassword": "Crie em Yandex ID → Senhas de app → E-mail. Nas configurações do Yandex Mail, em Clientes de e-mail, permita o acesso IMAP e as senhas de app.",
+        "yandexMailLogin": "Para um endereço @yandex.ru, a parte antes do @. Para e-mail no seu próprio domínio, o endereço completo.",
+        "boxUserEmail": "Opcional. O usuário do Box a ser representado.",
         "githubBaseUrl": "Opcional. Defina o host do seu servidor, como https://github.example.com. Deixe em branco para github.com.",
         "gongBaseUrl": "Opcional. Para dados fora dos EUA, defina o host da sua região, como https://[region].api.gong.io.",
         "jiraUserEmail": "Obrigatório para o Jira Cloud.",
         "lumappsServiceUser": "O usuário em nome do qual indexar.",
         "youtrackToken": "Um token permanente de um usuário do YouTrack que pode ler todos os projetos a indexar. Crie-o no seu perfil do YouTrack, em Segurança da conta.",
+        "azureDatalakeAccountKey": "No portal do Azure, abra a conta de armazenamento, depois Segurança + rede, depois Chaves de acesso.",
         "outlineBaseUrl": "Por exemplo, https://app.getoutline.com ou a URL da sua instância própria.",
         "pfxFile": "Envie o arquivo `.pfx` com a chave privada do registro do aplicativo. Deve ter menos de 10 KB.",
         "testrailBaseUrl": "Por exemplo, https://yourcompany.testrail.io.",
@@ -5551,6 +5663,7 @@
           "certificateAuthentication": "Autenticação por certificado",
           "certificate": "Certificado",
           "accessKeyAndSecret": "Chave de acesso e segredo",
+          "accountKey": "Chave de Conta",
           "iamRole": "Função do IAM",
           "assumeRole": "Assumir função",
           "serviceAccount": "Conta de serviço",
@@ -5563,6 +5676,9 @@
           "teamsCertificate": "O conector entra com um certificado enviado ao registro do aplicativo. Informe o ID do cliente, o ID do diretório, o pacote PFX e a senha dele. Obrigatório para Incluir anexos, que lê os arquivos dos canais e seus leitores no SharePoint.",
           "outlookClientSecret": "O conector entra com um segredo do cliente do registro do aplicativo. Informe o ID do cliente, o ID do diretório e o segredo.",
           "outlookCertificate": "O conector entra com um certificado enviado ao registro do aplicativo. Informe o ID do cliente, o ID do diretório, o pacote PFX e a senha dele.",
+          "azureDatalakeClientSecret": "O conector entra com um segredo do cliente do registro de aplicativo. Informe o ID do cliente, o ID do diretório e o segredo. Atribua ao aplicativo a função Storage Blob Data Reader no contêiner.",
+          "azureDatalakeCertificate": "O conector entra com um certificado enviado ao registro de aplicativo. Informe o ID do cliente, o ID do diretório, o pacote PFX e sua senha. Atribua ao aplicativo a função Storage Blob Data Reader no contêiner.",
+          "azureDatalakeAccountKey": "O conector assina cada solicitação com uma chave da conta de armazenamento. Informe o nome da conta e uma de suas chaves de acesso.",
           "s3AssumeRole": "Neste modo, a instância do Amazon EC2 assume a função que já tem para acessar o S3. Nenhuma outra credencial é necessária."
         }
       },
@@ -6131,6 +6247,9 @@
         },
         "uploaded": {
           "label": "{count, plural, one {enviou # arquivo} other {enviou # arquivos}}"
+        },
+        "uploadedWithWarning": {
+          "label": "{count, plural, one {enviou # arquivo} other {enviou # arquivos}}, incompleto: {error}"
         }
       },
       "sensitiveWarning": {
@@ -6540,13 +6659,6 @@
           "title": "Permissões do grupo"
         }
       },
-      "permissionsChanged": {
-        "description": "O {appName} usa permissões baseadas em grupos. O acesso é configurado por grupo, então as permissões de um usuário são a combinação de todos os grupos aos quais ele pertence.",
-        "learnMore": {
-          "label": "Saiba mais"
-        },
-        "title": "Permissões baseadas em grupos"
-      },
       "sharedResources": {
         "agent": {
           "description": "agente"
@@ -6596,28 +6708,7 @@
         }
       },
       "tokenLimits": {
-        "addLimit": {
-          "label": "Adicionar limite"
-        },
-        "costLimit": {
-          "header": "Limite de custo",
-          "placeholder": "Limite de custo",
-          "unit": "(USD)"
-        },
-        "disabledTooltip": "Os limites de taxa de tokens estão disponíveis apenas na [versão Enterprise do Yahont](/admin/billing).",
-        "section": {
-          "description": "Limite o número de tokens que este grupo pode usar dentro de um período de tempo.",
-          "title": "Limite de taxa de tokens"
-        },
-        "timeWindow": {
-          "header": "Janela de tempo",
-          "unit": "(dias UTC)"
-        },
-        "tokenLimit": {
-          "header": "Limite de tokens",
-          "placeholder": "Limite de tokens (milhares)",
-          "unit": "(milhares)"
-        }
+        "disabledTooltip": "Os limites de taxa de tokens estão disponíveis apenas na [versão Enterprise do Yahont](/admin/billing)."
       },
       "builtIn": {
         "admin": {
@@ -6628,9 +6719,6 @@
           "name": "Básico",
           "description": "Grupo padrão para todos os usuários com permissões básicas."
         }
-      },
-      "placeholders": {
-        "tokenBudget": "1"
       }
     },
     "hooks": {
@@ -6910,11 +6998,29 @@
       }
     },
     "imageGeneration": {
+      "providerGroups": {
+        "worksInRussia": {
+          "title": "{name} — Funciona na Rússia sem VPN"
+        }
+      },
+      "availableModels": {
+        "description": "Modelos de imagem dos seus provedores de LLM conectados. Conecte um para usá-lo no chat.",
+        "title": "Modelos disponíveis"
+      },
       "configureSuccess": {
         "message": "Provedor configurado com sucesso"
       },
+      "connectButton": {
+        "label": "Conectar"
+      },
+      "connectedModels": {
+        "title": "Modelos conectados"
+      },
       "deselectError": {
         "message": "Falha ao desmarcar"
+      },
+      "disconnectButton": {
+        "ariaLabel": "Desconectar {title}"
       },
       "disconnectError": {
         "message": "Falha ao desconectar"
@@ -6932,6 +7038,9 @@
         "header": {
           "description": "Isso vai remover as credenciais armazenadas deste provedor.",
           "title": "Desconectar *{title}*"
+        },
+        "linkedHeader": {
+          "description": "O provedor de LLM e suas credenciais continuam conectados."
         },
         "noDefaultOption": {
           "description": "(Desativar a geração de imagens)",
@@ -6954,10 +7063,16 @@
       "disconnectSuccess": {
         "message": "{title} desconectado"
       },
+      "editButton": {
+        "ariaLabel": "Editar {title}"
+      },
       "emptyState": {
         "title": "Conecte um modelo de geração de imagens para usar no chat."
       },
       "form": {
+        "gatewayApiKey": {
+          "idle": "Insira sua <link>chave de API</link> do {gateway}."
+        },
         "apiKey": {
           "idle": "Insira sua chave de API.",
           "label": "Chave de API",
@@ -7005,9 +7120,6 @@
         "editHeader": {
           "title": "Editar {title}"
         },
-        "gatewayApiKey": {
-          "idle": "Insira sua <link>chave de API</link> do {gateway}."
-        },
         "loading": {
           "placeholder": "Carregando..."
         },
@@ -7035,19 +7147,38 @@
         "description": "Configurações da geração de imagens no chat.",
         "title": "Geração de imagens"
       },
+      "linkError": {
+        "message": "Falha ao conectar o modelo"
+      },
+      "linkSuccess": {
+        "message": "{title} conectado"
+      },
+      "linkedModel": {
+        "description": "De {provider}"
+      },
       "loadError": {
         "message": "Falha ao carregar a configuração. Atualize a página."
       },
       "model": {
         "description": "Selecione um modelo para gerar imagens no chat.",
+        "placeholder": "Selecione um modelo padrão",
         "title": "Modelo de geração de imagens"
       },
-      "providerGroups": {
-        "worksInRussia": {
-          "title": "{name} — Funciona na Rússia sem VPN"
-        }
+      "modelFilter": {
+        "all": "Todos",
+        "recommended": "Recomendados"
+      },
+      "noImageModels": {
+        "description": "Conecte na página Modelos de linguagem um provedor de LLM que ofereça modelos de imagem. Para ver todos os modelos dos seus provedores conectados, abra a guia Todos.",
+        "title": "Nenhum modelo de imagem disponível"
       },
       "providers": {
+        "gemini31FlashImage": {
+          "description": "Gemini 3.1 Flash Image (Nano Banana 2): geração e edição rápidas de imagens, boa com texto nas imagens."
+        },
+        "geminiNanoBanana21": {
+          "description": "Google Nano Banana 2.1: cria e edita imagens a partir de texto e imagens de referência."
+        },
         "azureGptImage1": {
           "description": "Modelo de geração de imagens GPT Image 1 hospedado no Microsoft Azure."
         },
@@ -7071,12 +7202,6 @@
         },
         "gemini3ProImagePreview": {
           "description": "Descontinuado pelo Google Cloud em 17 de julho de 2026. Mude para o Gemini 3 Pro Image."
-        },
-        "gemini31FlashImage": {
-          "description": "Gemini 3.1 Flash Image (Nano Banana 2): geração e edição rápidas de imagens, boa com texto nas imagens."
-        },
-        "geminiNanoBanana21": {
-          "description": "Google Nano Banana 2.1: cria e edita imagens a partir de texto e imagens de referência."
         },
         "openaiGptImage1": {
           "description": "Um modelo de geração de imagens competente da OpenAI, com forte aderência ao prompt."
@@ -7332,11 +7457,6 @@
           "description": "O {appName} vai se conectar a este modelo no seu proxy {provider}."
         }
       },
-      "maxImageSize": {
-        "description": "Imagens acima deste tamanho serão ignoradas para limitar o uso de recursos.",
-        "suffix": "(MB)",
-        "title": "Tamanho máximo de imagem para análise"
-      },
       "modal": {
         "cancelButton": {
           "label": "Cancelar"
@@ -7367,7 +7487,6 @@
           "tag": "GPU recomendada"
         },
         "legacy": {
-          "tag": "Legado",
           "tooltip": "Você não pode selecionar este modelo para um novo índice. Ele continua funcionando até você trocar de modelo."
         },
         "selectButton": {
@@ -7382,11 +7501,6 @@
         "addCustomModel": {
           "label": "Adicionar modelo personalizado"
         },
-        "bringYourOwn": {
-          "cloudDescription": "Conecte um proxy LiteLLM, uma implantação do Azure OpenAI ou um gateway Bifrost. Você informa o nome do modelo. Para LiteLLM e Azure, você também informa a dimensão.",
-          "selfHostedDescription": "Execute um modelo de embeddings do Hugging Face que não está na lista acima. Você informa o nome, a dimensão e os prefixos do modelo.",
-          "title": "Avançado: use seu próprio modelo ou proxy"
-        },
         "cloudTab": {
           "label": "Na nuvem"
         },
@@ -7394,6 +7508,7 @@
           "title": "Configure um modelo de embedding personalizado."
         },
         "customModels": {
+          "hint": "Use um modelo compatível com [SentenceTransformers](https://www.sbert.net/) disponível no [Hugging Face](https://huggingface.co/models?library=sentence-transformers&sort=trending). O {appName} vai baixar o modelo para configurá-lo em auto-hospedagem. A compatibilidade não é garantida.",
           "title": "Modelos personalizados"
         },
         "foldModels": {
@@ -7424,10 +7539,21 @@
       "multipass": {
         "description": "Indexe documentos como chunks de tamanhos variados para identificar melhor as fontes relevantes.",
         "disabledTooltip": "A indexação multipass está desativada temporariamente e ficará disponível no futuro.",
-        "tag": {
-          "label": "temporariamente indisponível"
-        },
         "title": "Indexação multipass"
+      },
+      "openaiCompatible": {
+        "apiUrl": {
+          "description": "A URL base do seu endpoint compatível com OpenAI, por exemplo http://localhost:8000/v1. O {appName} adiciona o caminho /embeddings.",
+          "title": "URL base da API"
+        },
+        "modelName": {
+          "description": "O {appName} se conectará a este modelo no seu endpoint compatível com OpenAI."
+        },
+        "reducedDimension": {
+          "description": "Solicite vetores mais curtos. Apenas modelos treinados com Matryoshka Representation Learning oferecem suporte a isso. Vetores mais curtos usam menos armazenamento e buscam mais rápido. Deixe vazio para usar o tamanho completo do modelo.",
+          "placeholder": "ex.: 1024",
+          "title": "Dimensões do embedding"
+        }
       },
       "progressBanner": {
         "attentionButton": {
@@ -7555,6 +7681,7 @@
         "modelDimPositive": "Deve ser um número inteiro positivo",
         "modelDimRequired": "A dimensão do modelo é obrigatória",
         "modelNameRequired": "O nome do modelo é obrigatório",
+        "reducedDimensionTooLarge": "Deve ser menor que a dimensão do modelo",
         "serviceAccountJsonInvalid": "Deve ser um arquivo JSON de conta de serviço do Google válido",
         "serviceAccountJsonRequired": "O JSON da conta de serviço é obrigatório",
         "targetUrlRequired": "A URL de destino é obrigatória",
@@ -7563,6 +7690,7 @@
       },
       "vectorQuantization": {
         "description": "Armazene os vetores dos documentos com menos bits para que a pesquisa vetorial use menos memória. Menos bits podem reduzir a qualidade da pesquisa. Se você alterar apenas esta configuração, o índice será reconstruído a partir dos vetores armazenados, sem gerar embeddings novamente.",
+        "needsVersion": "Requer OpenSearch {version}+",
         "none": {
           "description": "Precisão completa de 32 bits.",
           "label": "Nenhuma"
@@ -7575,7 +7703,8 @@
           "description": "Cerca de 4 vezes menos memória para a pesquisa vetorial. Quase nenhuma perda na qualidade da pesquisa.",
           "label": "7 bits"
         },
-        "title": "Quantização de vetores"
+        "title": "Quantização de vetores",
+        "unsupportedTooltip": "Este cluster usa o OpenSearch {current}. Atualize o OpenSearch para {version} ou posterior para usar este nível."
       },
       "wontPortConsentModal": {
         "title": "{count, plural, one {Este conector será excluído} other {Estes # conectores serão excluídos}}",
@@ -7619,11 +7748,11 @@
             "off": "Todos os fragmentos do índice de pesquisa têm seus IDs de conector. A pesquisa usa as listas de acesso dos documentos. O acesso por conector está desativado.",
             "shadow": "Todos os fragmentos do índice de pesquisa têm seus IDs de conector. A pesquisa usa as listas de acesso dos documentos e as compara com o acesso por conector."
           },
-          "title": "Atualização do acesso por conector concluída"
+          "title": "Atualização do acesso por conector concluída."
         },
         "notStarted": {
           "description": "Um trabalho em segundo plano adicionará os IDs de conector aos fragmentos existentes do índice de pesquisa. Ele começa em alguns minutos.",
-          "title": "A atualização do acesso por conector ainda não começou"
+          "title": "A atualização do acesso por conector ainda não começou."
         },
         "progress": {
           "ariaLabel": "Progresso da atualização do acesso por conector"
@@ -7664,7 +7793,7 @@
         },
         "loadError": {
           "description": "Recarregue a página para tentar novamente.",
-          "title": "Não foi possível carregar a atualização do acesso por conector"
+          "title": "Não foi possível carregar a atualização do acesso por conector."
         }
       },
       "embeddingRateLimit": {
@@ -7672,18 +7801,14 @@
         "description": "Limita quantas requisições de embedding a indexação envia em uma janela de tempo, entre todos os workers de indexação. No limite, a indexação espera e tenta novamente em vez de falhar, então os workers pegam menos trabalho novo. Um lote só falha se esperar demais. Consultas de pesquisa não têm limite.",
         "requests": {
           "title": "Requisições por janela",
-          "description": "Deixe vazio para não ter limite.",
-          "placeholder": "Sem limite"
+          "description": "O máximo de requisições de embedding que a indexação pode enviar em uma janela. Deixe vazio para não ter limite.",
+          "placeholder": "Sem limite",
+          "suffix": "requisições"
         },
         "period": {
           "title": "Duração da janela",
-          "description": "Por exemplo, 60 para um limite por minuto.",
-          "suffix": "(segundos)"
-        },
-        "restoreDefault": "Restaurar padrão",
-        "validation": {
-          "requests": "Insira um número inteiro de 1 a {max, number}, ou deixe o campo vazio para não ter limite.",
-          "period": "Insira um número inteiro de segundos de 1 a {max, number}."
+          "description": "Quanto tempo dura uma janela. Use 60 para um limite por minuto.",
+          "suffix": "segundos"
         },
         "toasts": {
           "failed": "Não foi possível salvar o limite."
@@ -7694,37 +7819,26 @@
       }
     },
     "indexing": {
+      "addConnector": "Adicionar conector",
       "connectorCreated": {
         "toast": "Conector criado com sucesso"
       },
       "overview": {
-        "connectors": {
-          "caption": "Indexando / ativos",
-          "label": "Conectores"
-        },
-        "documents": {
-          "caption": "No índice",
-          "label": "Documentos",
-          "tooltip": "Soma os documentos de cada conector, então um documento que dois conectores têm conta duas vezes."
-        },
-        "ratio": {
-          "whole": "/ {whole}"
-        },
-        "loadError": "Não foi possível carregar a visão geral.",
-        "processed": {
-          "caption": "Processados no período",
-          "label": "Documentos",
-          "tooltip": "Uma estimativa, pois a contagem de cada execução é distribuída igualmente pelo tempo em que ela rodou. Um documento conta cada vez que uma execução o processa, incluindo os que falharam, então o número pode passar dos documentos no índice."
-        }
+        "activeConnectors": "Conectores ativos",
+        "pausedConnectors": "Conectores pausados",
+        "indexingConnectors": "Conectores indexando",
+        "loadError": "Não foi possível carregar a visão geral."
       },
       "activities": {
         "title": "Atividades",
-        "history": "Histórico completo de atividades",
-        "viewLogs": "Ver registros",
         "panel": {
-          "title": "Histórico de atividades",
+          "title": "Atividades",
           "close": "Fechar painel",
           "pairTitle": "Histórico de atividades de {name}"
+        },
+        "panelButton": {
+          "show": "Mostrar atividades",
+          "hide": "Ocultar atividades"
         }
       },
       "list": {
@@ -7733,21 +7847,22 @@
         },
         "statusFilter": {
           "label": "Status",
-          "all": "Todos os status"
+          "all": "Todos os status",
+          "running": "Em andamento"
         },
         "counts": {
           "indexed": "{count, plural, one {# conector indexado} other {# conectores indexados}}",
-          "indexing": "{count, plural, one {# conector indexando} other {# conectores indexando}}",
+          "running": "{indexing, plural, other {# indexando}}, {syncing, plural, other {# sincronizando}}",
           "failed": "{count, plural, one {# conector com falha} other {# conectores com falha}}",
           "paused": "{count, plural, one {# conector pausado} other {# conectores pausados}}",
           "scheduled": "{count, plural, one {# conector agendado} other {# conectores agendados}}",
           "deleting": "{count, plural, one {# conector sendo excluído} other {# conectores sendo excluídos}}"
         },
         "access": {
-          "public": "Organização",
-          "private": "Privado",
-          "sync": "Sincronização automática",
-          "sync_restricted": "Sincronização automática, restrita"
+          "public": "Público para sua organização",
+          "private": "{count, plural, =0 {Privado} one {Compartilhado com # grupo} other {Compartilhado com # grupos}}",
+          "sync": "Sincronização automática de permissões",
+          "sync_restricted": "Sincronização automática de permissões"
         },
         "detail": {
           "queued": "{position, selectordinal, other {#º}} na fila",
@@ -7756,7 +7871,7 @@
         },
         "docs": {
           "label": "docs",
-          "processed": "{count, number} processados",
+          "processed": "{count, number} processados recentemente",
           "processedTooltip": {
             "running": "Documentos que a execução atual processou até agora, incluindo os que falharam. Um documento que a execução processa duas vezes conta duas vezes, então o número pode passar dos documentos do conector.",
             "finished": "Documentos que a última execução processou, incluindo os que falharam. Um documento que a execução processou duas vezes conta duas vezes, e documentos removidos desde então não contam mais para o conector, então o número pode passar dos documentos do conector."
@@ -7767,6 +7882,8 @@
           "manageFederated": "Gerenciar conector federado",
           "expand": "Ver detalhes",
           "collapse": "Ocultar detalhes",
+          "viewErrors": "Ver erros",
+          "viewAllRuns": "Ver todas as execuções",
           "pause": "Pausar",
           "resume": "Retomar"
         },
@@ -7779,11 +7896,17 @@
           "filteredTitle": "Nenhum conector corresponde a esses filtros."
         },
         "loadError": "Não foi possível carregar os conectores.",
-        "units": "{count, plural, one {conector} other {conectores}}"
+        "units": "{count, plural, one {conector} other {conectores}}",
+        "sourceGroup": "{source} ({count, number})"
       },
       "title": "Status de indexação dos conectores"
     },
     "languageModels": {
+      "imageCaptioningBanner": {
+        "action": "Ir para Configurações de índice",
+        "description": "Até que um modelo seja escolhido, o texto de digitalizações e imagens em arquivos PDF e DOCX não é indexado para busca. Escolha um modelo de visão em Configurações de índice.",
+        "title": "Nenhum modelo escolhido para descrever imagens"
+      },
       "availableProviders": {
         "title": "Provedores disponíveis"
       },
@@ -7820,12 +7943,26 @@
         "description": "Mostre todos os modelos em uma única lista ao escolher modelos no chat. Ideal para um conjunto pequeno de modelos.",
         "title": "Ocultar agrupamento por provedor"
       },
-      "imageCaptioningBanner": {
-        "action": "Ir para Configurações de índice",
-        "description": "Até que um modelo seja escolhido, o texto de digitalizações e imagens em arquivos PDF e DOCX não é indexado para busca. Escolha um modelo de visão em Configurações de índice.",
-        "title": "Nenhum modelo escolhido para descrever imagens"
-      },
       "modals": {
+        "polza": {
+          "apiBaseField": {
+            "description": "URL do endpoint do Polza.ai (incluindo a versão da API)."
+          },
+          "apiKeyField": {
+            "description": "Cole sua chave de API do [Polza.ai]({url}) para carregar os modelos disponíveis."
+          }
+        },
+        "routerAi": {
+          "apiBaseField": {
+            "description": "URL do endpoint do RouterAI (incluindo a versão da API)."
+          },
+          "apiKeyField": {
+            "description": "Cole sua chave de API do [RouterAI]({url}) para carregar os modelos disponíveis."
+          }
+        },
+        "yahont": {
+          "description": "Modelos fornecidos pela plataforma. Escolha quais o seu espaço de trabalho pode usar."
+        },
         "access": {
           "admin": {
             "sharedNote": "Sempre compartilhado",
@@ -8090,7 +8227,6 @@
           "row": {
             "defaultLabel": "Modelo padrão",
             "decisionTag": {
-              "label": "Decisão",
               "decisionOnly": "Modelo de decisão. Não está disponível no seletor de modelos de chat.",
               "chatAndDecision": "Suporta tarefas de chat e de decisão."
             },
@@ -8099,9 +8235,6 @@
             },
             "setDefaultButton": {
               "label": "Definir como padrão"
-            },
-            "visionMarker": {
-              "title": "Visão"
             }
           },
           "selectAllButton": {
@@ -8144,21 +8277,10 @@
           },
           "description": "Conecte outros modelos na nuvem ou auto-hospedados por endpoints compatíveis com OpenAI."
         },
-        "yahont": {
-          "description": "Modelos fornecidos pela plataforma. Escolha quais o seu espaço de trabalho pode usar."
-        },
         "openRouter": {
           "apiBaseField": {
             "description": "Cole a URL do seu endpoint compatível com OpenRouter ou use a API do OpenRouter diretamente.",
             "placeholder": "A URL base do seu OpenRouter"
-          }
-        },
-        "polza": {
-          "apiBaseField": {
-            "description": "URL do endpoint do Polza.ai (incluindo a versão da API)."
-          },
-          "apiKeyField": {
-            "description": "Cole sua chave de API do [Polza.ai]({url}) para carregar os modelos disponíveis."
           }
         },
         "portkey": {
@@ -8192,14 +8314,6 @@
           "restoreDefaultButton": {
             "ariaLabel": "Restaurar a URL base padrão da API",
             "tooltip": "Restaurar padrão"
-          }
-        },
-        "routerAi": {
-          "apiBaseField": {
-            "description": "URL do endpoint do RouterAI (incluindo a versão da API)."
-          },
-          "apiKeyField": {
-            "description": "Cole sua chave de API do [RouterAI]({url}) para carregar os modelos disponíveis."
           }
         },
         "vercelAiGateway": {
@@ -8307,21 +8421,18 @@
         }
       },
       "newProviderCard": {
+        "worksInRussia": {
+          "caption": "Funciona na Rússia sem VPN"
+        },
         "ariaLabel": "Adicionar {company} {product}",
         "connectButton": {
           "label": "Conectar"
-        },
-        "worksInRussia": {
-          "caption": "Funciona na Rússia sem VPN"
         }
       },
       "noProviders": {
         "title": "Configure um provedor de LLM para começar a conversar."
       },
       "providerCard": {
-        "defaultTag": {
-          "label": "Padrão"
-        },
         "deleteButton": {
           "ariaLabel": "Excluir {provider}"
         },
@@ -9235,27 +9346,6 @@
         "setDefaultButton": {
           "label": "Definir como padrão"
         }
-      }
-    },
-    "telegramBots": {
-      "inDevelopment": {
-        "title": "A integração com o Telegram está em desenvolvimento",
-        "description": "Os bots do Telegram estarão disponíveis em uma próxima atualização. Ainda não é possível criar bots; avisaremos quando o recurso estiver pronto."
-      },
-      "intro": {
-        "description": "Conecte bots do Telegram ao {appName}. Sua equipe poderá fazer perguntas ao {appName} diretamente no Telegram. Além disso, será possível:",
-        "autoAnswer": {
-          "item": "Configurar o YahontBot para responder automaticamente nos grupos e canais selecionados."
-        },
-        "documentSets": {
-          "item": "Escolher de quais conjuntos de documentos o YahontBot responde, de acordo com o grupo ou canal."
-        },
-        "directMessage": {
-          "item": "Enviar mensagens diretas ao YahontBot para pesquisar, como na interface web."
-        }
-      },
-      "newBotButton": {
-        "label": "Novo bot do Telegram"
       }
     },
     "slackBots": {
@@ -10188,169 +10278,6 @@
         "helpUrl": "https://docs.yahont.ai"
       }
     },
-    "tokenRateLimits": {
-      "limits": {
-        "budget": {
-          "both": "Até {cost} ou {tokens} tokens",
-          "cost": "Até {cost}",
-          "none": "Nenhum orçamento definido",
-          "tokens": "Até {tokens} tokens"
-        },
-        "cadence": {
-          "label": "{days, plural, one {Reinicia todo dia à meia-noite UTC} other {Reinicia a cada # dias à meia-noite UTC}}"
-        },
-        "deleteFailed": {
-          "error": "Falha ao excluir o limite de taxa de tokens"
-        },
-        "empty": {
-          "message": "Nenhum limite ainda. Crie um limite de gastos para restringir o uso."
-        },
-        "loadFailed": {
-          "error": "Falha ao carregar os limites de taxa de tokens"
-        },
-        "row": {
-          "delete": {
-            "ariaLabel": "Excluir {label}",
-            "tooltip": "Excluir limite"
-          },
-          "disable": {
-            "ariaLabel": "Desativar {label}"
-          },
-          "enable": {
-            "ariaLabel": "Ativar {label}"
-          },
-          "label": "{budget}, {cadence}"
-        },
-        "updateFailed": {
-          "error": "Falha ao atualizar o limite de taxa de tokens"
-        }
-      },
-      "modal": {
-        "cancel": {
-          "label": "Cancelar"
-        },
-        "costBudget": {
-          "description": "Gasto máximo por período de reinício. Defina um orçamento de custo, um orçamento de tokens ou ambos.",
-          "placeholder": "Sem limite de custo",
-          "title": "Orçamento de custo",
-          "unit": "USD"
-        },
-        "errors": {
-          "budgetRequired": "Digite um orçamento de custo, um orçamento de tokens ou ambos",
-          "costMax": "O orçamento de custo máximo é US$ {amount, number}",
-          "costMinCents": "O orçamento de custo precisa ser de pelo menos US$ 0,01",
-          "costMoreThanZero": "O orçamento de custo precisa ser maior que 0",
-          "groupRequired": "Selecione um grupo de usuários",
-          "periodInteger": "Digite um número inteiro de dias",
-          "periodMin": "Use pelo menos 1 dia",
-          "periodRequired": "Digite um período de reinício",
-          "scopeRequired": "O escopo de destino é um campo obrigatório",
-          "tokenIncrement": "Use incrementos de 1.000 tokens",
-          "tokenInteger": "Digite um número inteiro de tokens",
-          "tokenMax": "O orçamento máximo é de 1 trilhão de tokens",
-          "tokenMin": "Use pelo menos 1.000 tokens"
-        },
-        "groupMenu": {
-          "empty": "Nenhum grupo de usuários ainda. Crie um em Usuários e grupos."
-        },
-        "groupPicker": {
-          "placeholder": "Escolha um grupo"
-        },
-        "header": {
-          "title": "Criar limite de gastos"
-        },
-        "period": {
-          "description": "Os orçamentos reiniciam à meia-noite UTC",
-          "title": "Período de reinício",
-          "unit": "dias"
-        },
-        "scope": {
-          "caption": {
-            "global": "Todos no espaço de trabalho compartilham um orçamento.",
-            "group": "Os membros de {group} compartilham um orçamento.",
-            "groupUnchosen": "Os membros do grupo escolhido compartilham um orçamento.",
-            "user": "Cada usuário tem o próprio orçamento."
-          },
-          "title": "Aplica-se a"
-        },
-        "scopeOptions": {
-          "global": {
-            "title": "Espaço de trabalho"
-          },
-          "user": {
-            "title": "Por usuário"
-          },
-          "userGroup": {
-            "title": "Grupo de usuários"
-          }
-        },
-        "submit": {
-          "label": "Criar limite"
-        },
-        "summary": {
-          "budget": {
-            "both": "{cost} ou {tokens} tokens",
-            "tokens": "{tokens} tokens"
-          },
-          "global": "{days, plural, one {Todos no espaço de trabalho compartilham até {budget} por dia. O uso fica bloqueado até o período reiniciar.} other {Todos no espaço de trabalho compartilham até {budget} a cada # dias. O uso fica bloqueado até o período reiniciar.}}",
-          "group": "{days, plural, one {Os membros de {group} compartilham até {budget} por dia. O uso fica bloqueado até o período reiniciar.} other {Os membros de {group} compartilham até {budget} a cada # dias. O uso fica bloqueado até o período reiniciar.}}",
-          "groupUnchosen": "{days, plural, one {Os membros do grupo escolhido compartilham até {budget} por dia. O uso fica bloqueado até o período reiniciar.} other {Os membros do grupo escolhido compartilham até {budget} a cada # dias. O uso fica bloqueado até o período reiniciar.}}",
-          "user": "{days, plural, one {Cada usuário pode gastar até {budget} por dia. O uso fica bloqueado até o período reiniciar.} other {Cada usuário pode gastar até {budget} a cada # dias. O uso fica bloqueado até o período reiniciar.}}"
-        },
-        "tokenBudget": {
-          "description": "Máximo de tokens por período de reinício",
-          "placeholder": "Sem limite de tokens",
-          "title": "Orçamento de tokens",
-          "unit": "tokens"
-        },
-        "userGroup": {
-          "description": "Escolha qual grupo compartilha este orçamento",
-          "title": "Grupo de usuários"
-        }
-      },
-      "panel": {
-        "create": {
-          "label": "Criar limite de gastos"
-        },
-        "createFailed": {
-          "error": "Falha ao criar o limite de gastos"
-        },
-        "created": {
-          "message": "Limite de gastos criado!"
-        },
-        "embedded": {
-          "description": "Defina limites de proteção para o uso do espaço de trabalho, dos usuários e dos grupos. Os limites podem ser ativados ou desativados sem excluir a configuração deles.",
-          "title": "Gerenciar os limites de gastos"
-        },
-        "global": {
-          "description": "Os limites globais se aplicam a todos os usuários, grupos de usuários e chaves de API. Quando o limite global é atingido, não é possível gastar mais tokens."
-        },
-        "intro": {
-          "description": "Os limites de gastos ajudam você a controlar quantos tokens podem ser gastos em um determinado período.",
-          "groupLimit": "Defina limites para grupos de usuários para controlar os gastos das equipes.",
-          "toggleLimit": "Ative e desative os limites conforme a necessidade.",
-          "userLimit": "Defina limites para os usuários para que nenhum usuário gaste demais.",
-          "workspaceLimit": "Defina um limite para todo o espaço de trabalho e controle os gastos totais da sua equipe."
-        },
-        "tabs": {
-          "global": {
-            "name": "Global"
-          },
-          "groups": {
-            "name": "Grupos"
-          },
-          "users": {
-            "name": "Usuários"
-          }
-        },
-        "user": {
-          "description": "Os limites de usuário se aplicam a cada usuário individualmente. Quando um usuário atinge um limite, ele fica temporariamente impedido de gastar tokens."
-        },
-        "userGroup": {
-          "description": "Os limites de grupo se aplicam a todos os usuários de um grupo. Se um usuário pertence a vários grupos, vale o limite mais permissivo."
-        }
-      }
-    },
     "tracing": {
       "disconnectModal": {
         "body": "Os rastreamentos de chamadas de LLM não serão mais enviados para **{label}**. Os rastreamentos já enviados não são afetados.",
@@ -10706,13 +10633,6 @@
         },
         "title": "Usuários e solicitações"
       },
-      "permissionsNotice": {
-        "description": "O {appName} usa permissões baseadas em grupos. O acesso é configurado por grupos, com gerentes por grupo para administração delimitada.",
-        "learnMoreButton": {
-          "label": "Saiba mais"
-        },
-        "title": "Permissões baseadas em grupos"
-      },
       "resetPasswordModal": {
         "copyButton": {
           "label": "Copiar senha"
@@ -10853,6 +10773,11 @@
       }
     },
     "voice": {
+      "providerGroups": {
+        "worksInRussia": {
+          "title": "{name} — Funciona na Rússia sem VPN"
+        }
+      },
       "disconnectModal": {
         "body": {
           "description": "Os modelos **{label}** não serão mais usados para conversão de fala em texto nem para conversão de texto em fala, e não serão mais o seu padrão. O histórico das sessões será preservado."
@@ -10879,6 +10804,18 @@
         "title": "Voz"
       },
       "models": {
+        "elevenV4": {
+          "subtitle": "O modelo de conversão de texto em fala mais expressivo da ElevenLabs."
+        },
+        "elevenV4Turbo": {
+          "subtitle": "O modelo de conversão de texto em fala da ElevenLabs otimizado para baixa latência."
+        },
+        "gpt4oTranscribe": {
+          "subtitle": "O modelo de reconhecimento de fala da OpenAI baseado no GPT-4o."
+        },
+        "scribeV2": {
+          "subtitle": "O modelo de reconhecimento de fala da ElevenLabs."
+        },
         "azureSpeechStt": {
           "subtitle": "Conversão de fala em texto no Microsoft Foundry Tools."
         },
@@ -10902,23 +10839,6 @@
         },
         "whisper": {
           "subtitle": "O modelo de reconhecimento de fala de uso geral da OpenAI."
-        },
-        "scribeV2": {
-          "subtitle": "O modelo de reconhecimento de fala da ElevenLabs."
-        },
-        "gpt4oTranscribe": {
-          "subtitle": "O modelo de reconhecimento de fala da OpenAI baseado no GPT-4o."
-        },
-        "elevenV4": {
-          "subtitle": "O modelo de conversão de texto em fala mais expressivo da ElevenLabs."
-        },
-        "elevenV4Turbo": {
-          "subtitle": "O modelo de conversão de texto em fala da ElevenLabs otimizado para baixa latência."
-        }
-      },
-      "providerGroups": {
-        "worksInRussia": {
-          "title": "{name} — Funciona na Rússia sem VPN"
         }
       },
       "setupModal": {
@@ -11104,6 +11024,9 @@
         "message": "Ocorreu um erro inesperado."
       },
       "contentProviders": {
+        "srezai": {
+          "subtitle": "Funciona na Rússia sem VPN"
+        },
         "onyxWebCrawler": {
           "subtitle": "Rastreador web integrado. Funciona na maioria das páginas, mas tem desempenho menor em casos extremos."
         },
@@ -11115,9 +11038,6 @@
         },
         "tavily": {
           "subtitle": "Tavily AI"
-        },
-        "srezai": {
-          "subtitle": "Funciona na Rússia sem VPN"
         }
       },
       "configFields": {
@@ -11499,6 +11419,200 @@
         "scoped": "Apenas itens adicionados ou alterados",
         "failures": "{count, plural, one {# falha} other {# falhas}}"
       }
+    },
+    "spendingLimits": {
+      "page": {
+        "description": "Defina limites de gastos para controlar os gastos com LLM da sua organização.",
+        "loadFailed": "Não foi possível carregar os limites de gastos."
+      },
+      "workspace": {
+        "title": "Limites do espaço de trabalho",
+        "description": "Aplicam-se a todos os usuários e contas desta organização.",
+        "pool": {
+          "title": "Orçamento compartilhado",
+          "description": "Limite compartilhado entre todos por período de redefinição. Defina um limite de custo ou de tokens, ou ambos.",
+          "empty": "Sem limite global do espaço de trabalho",
+          "target": "Limite global do espaço de trabalho",
+          "emptyDescription": "Limite compartilhado entre todos por período de redefinição."
+        },
+        "perUser": {
+          "title": "Limite por usuário",
+          "description": "Limite individual para cada usuário da organização. Defina um limite de custo ou de tokens, ou ambos.",
+          "empty": "Sem limite por usuário",
+          "target": "Limite global por usuário",
+          "emptyDescription": "Limite individual para cada usuário da organização."
+        }
+      },
+      "groups": {
+        "title": "Limites de grupo",
+        "description": "Aplicam-se a determinados grupos desta organização.",
+        "add": {
+          "label": "Adicionar limite de grupo"
+        },
+        "picker": {
+          "placeholder": "Selecione um grupo",
+          "limitSet": "Limite definido:"
+        },
+        "members": "{count, plural, one {# membro} other {# membros}}",
+        "empty": "Defina limites de custo/tokens para o uso do espaço de trabalho, dos usuários e dos grupos.",
+        "pool": {
+          "title": "Orçamento compartilhado do grupo",
+          "description": "Limite compartilhado para todos neste grupo. Defina um limite de custo ou de tokens, ou ambos.",
+          "empty": "Sem orçamento compartilhado do grupo",
+          "target": "Limite de grupo",
+          "emptyDescription": "Limite compartilhado para todos neste grupo.",
+          "members": "{count, plural, one {# membro} other {# membros}}"
+        },
+        "perMember": {
+          "title": "Limite por membro",
+          "description": "Limite individual para cada membro deste grupo. Defina um limite de custo ou de tokens, ou ambos.",
+          "adminOnly": "Só um administrador pode alterar limites por membro, porque eles podem elevar um membro acima do limite do espaço de trabalho.",
+          "empty": "Sem limite por membro",
+          "target": "Limite de grupo por membro",
+          "emptyDescription": "Limite individual para cada membro deste grupo.",
+          "members": "Limite por membro • {count, plural, one {# membro} other {# membros}}"
+        },
+        "kind": {
+          "placeholder": "Selecione um tipo de limite"
+        },
+        "field": {},
+        "new": {
+          "title": "Novo limite de grupo",
+          "pool": {
+            "description": "Limite compartilhado para todos em um grupo específico. Defina um limite de custo ou de tokens, ou ambos."
+          },
+          "perMember": {
+            "description": "Limite individual para cada membro de um grupo específico. Defina um limite de custo ou de tokens, ou ambos."
+          }
+        }
+      },
+      "groupPage": {
+        "title": "Limites de gastos",
+        "description": "Limite o que este grupo pode gastar com uso de LLM."
+      },
+      "card": {
+        "addLimit": "Adicionar limite",
+        "addModelBudget": "Adicionar orçamento de modelo",
+        "modelBudget": {
+          "title": "Orçamento de modelo",
+          "description": "Limite os gastos com modelos específicos. Eles também contam para o orçamento compartilhado."
+        },
+        "cancel": "Cancelar",
+        "save": "Salvar alterações",
+        "saved": "Limites de gastos salvos",
+        "saveFailed": "Não foi possível salvar os limites de gastos: {error}",
+        "create": "Criar limite",
+        "reenable": "Reativar",
+        "disable": {
+          "tooltip": "Desativar todos os limites"
+        },
+        "expand": {
+          "tooltip": "Gerenciar"
+        },
+        "collapse": {
+          "tooltip": "Recolher"
+        },
+        "summary": {
+          "both": "<b>{cost}</b> ou <b>{tokens}</b> tokens / {period}",
+          "cost": "<b>{cost}</b> / {period}",
+          "tokens": "<b>{tokens}</b> tokens / {period}",
+          "period": {
+            "DAILY": "dia",
+            "WEEKLY": "semana",
+            "MONTHLY": "mês"
+          },
+          "separator": " • ",
+          "target": "{target} • {count, plural, one {# orçamento de modelo} other {# orçamentos de modelo}}",
+          "nextReset": "Próxima redefinição: {at}",
+          "inactive": "Limite inativo",
+          "used": "<b>{percent}%</b> usado",
+          "prefix": "{name} - "
+        }
+      },
+      "alerts": {
+        "title": "Alertas",
+        "description": "Limites só de alerta definidos pela API. Eles não bloqueiam o uso e continuam inalterados ao salvar aqui.",
+        "row": "{model}, {period}: {target}",
+        "allModels": "Todos os modelos",
+        "percent": "{percent}% do limite",
+        "tokens": "{tokens} tokens"
+      },
+      "row": {
+        "model": {
+          "title": "Modelo",
+          "placeholder": "Pesquisar modelos…"
+        },
+        "period": {
+          "title": "Período de reinício",
+          "options": {
+            "DAILY": {
+              "title": "Limite diário",
+              "description": "Redefine todos os dias",
+              "helper": "Redefine todos os dias às 00:00 UTC."
+            },
+            "WEEKLY": {
+              "title": "Limite semanal",
+              "description": "Redefine toda segunda-feira",
+              "helper": "Redefine toda segunda-feira às 00:00 UTC."
+            },
+            "MONTHLY": {
+              "title": "Limite mensal",
+              "description": "Redefine no dia 1 de cada mês",
+              "helper": "Redefine no dia 1 de cada mês às 00:00 UTC."
+            }
+          }
+        },
+        "nextReset": "Próxima redefinição",
+        "resetUsage": {
+          "label": "Redefinir o uso do limite agora",
+          "done": "Uso redefinido. Este limite conta a partir de agora até a próxima redefinição.",
+          "failed": "Não foi possível redefinir o uso: {error}"
+        },
+        "remove": {
+          "tooltip": "Remover limite"
+        },
+        "cost": {
+          "title": "Limite de custo",
+          "placeholder": "Sem limite de custo",
+          "suffix": "USD"
+        },
+        "tokens": {
+          "title": "Limite de tokens",
+          "placeholder": "Sem limite de tokens",
+          "suffix": "mil",
+          "unit": "tokens"
+        },
+        "usage": {
+          "spent": "<mono>{amount}</mono> gastos",
+          "tokens": "<mono>{tokens}</mono> tokens usados",
+          "percent": "{percent}%",
+          "blocked": {
+            "all": "O uso ficará bloqueado até a próxima redefinição.",
+            "model": "O uso do modelo ficará bloqueado até a próxima redefinição."
+          }
+        },
+        "whenReached": {
+          "title": "Quando este limite for atingido",
+          "blockAll": {
+            "title": "Bloquear todo o uso ao atingir o limite",
+            "description": "O uso de todos os modelos, incluindo chat, pesquisa, bot e chamadas de API, para até a próxima redefinição."
+          },
+          "blockModel": {
+            "title": "Bloquear o uso do modelo no limite",
+            "description": "O uso deste modelo, incluindo chat, bot e chamadas de API, para até a próxima redefinição.",
+            "summary": "Bloquear o uso do modelo no limite"
+          }
+        },
+        "errors": {
+          "budgetOutOfRange": "Defina um custo de pelo menos US$ 0,01 e no máximo 1 trilhão de tokens.",
+          "budgetRequired": "Defina um limite de custo, de tokens ou ambos.",
+          "duplicate": "Outro limite já usa este período.",
+          "modelRequired": "Escolha um modelo."
+        },
+        "edit": {
+          "tooltip": "Editar"
+        }
+      }
     }
   },
   "agents": {
@@ -11511,6 +11625,9 @@
       },
       "pin": {
         "tooltip": "Fixar na barra lateral"
+      },
+      "pinFailed": {
+        "message": "Não foi possível atualizar a fixação. Tente novamente."
       },
       "share": {
         "tooltip": "Compartilhar agente"
@@ -11908,10 +12025,12 @@
     },
     "navigation": {
       "countSeparator": {
-        "label": "{count, plural, one {Agente} other {Agentes}}"
+        "label": "{count, plural, one {# Agente} other {# Agentes}}"
       },
       "empty": {
-        "description": "Nenhum agente encontrado"
+        "description": "Os agentes que você cria e os compartilhados com você aparecem aqui.",
+        "filteredDescription": "Nenhum agente corresponde à guia e aos filtros selecionados.",
+        "item": "agentes"
       },
       "header": {
         "description": "Personalize o comportamento e o conhecimento da IA para os casos de uso seus e da sua equipe.",
@@ -11925,9 +12044,6 @@
       },
       "page": {
         "ariaLabel": "Página de agentes"
-      },
-      "search": {
-        "placeholder": "Pesquisar agentes..."
       },
       "sections": {
         "all": {
@@ -12500,6 +12616,12 @@
       "failedFiles": {
         "toast": "{count, plural, one {Um arquivo falhou e foi removido: {names}} other {Alguns arquivos falharam e foram removidos: {names}}}"
       },
+      "firstOpenLoader": {
+        "ariaLabel": "Carregando o chat"
+      },
+      "olderMessagesLoader": {
+        "ariaLabel": "Carregando mensagens anteriores"
+      },
       "newChatButton": {
         "label": "Iniciar um novo chat"
       },
@@ -12734,7 +12856,9 @@
           "speakingPlaceholder": "O {appName} está falando..."
         },
         "sendButton": {
-          "processingFilesTooltip": "Aguardando o processamento dos arquivos anexados"
+          "processingFilesTooltip": "Aguardando o processamento dos arquivos anexados",
+          "stoppingLabel": "Parando…",
+          "reloadLabel": "Verificar novamente"
         },
         "tabReadingButton": {
           "readLabel": "Ler esta aba",
@@ -12948,9 +13072,17 @@
       }
     },
     "messages": {
+      "markdownTable": {
+        "copyButton": {
+          "label": "Copiar tabela"
+        }
+      },
       "agentMessage": {
         "stoppedGeneration": {
           "text": "O usuário interrompeu a geração"
+        },
+        "timedOut": {
+          "text": "A resposta parou porque atingiu o limite de tempo."
         }
       },
       "codeBlock": {
@@ -13086,9 +13218,6 @@
         }
       },
       "imageTool": {
-        "defaultStatus": {
-          "text": "Geração de imagens"
-        },
         "emptyState": {
           "text": "Nenhuma imagem gerada"
         },
@@ -13098,16 +13227,11 @@
         "generatedStatus": {
           "text": "{count, plural, one {# imagem gerada} other {# imagens geradas}}"
         },
-        "generatingImagesStatus": {
-          "text": "Gerando imagens..."
-        },
         "generatingStatus": {
           "text": "Gerando imagem..."
-        }
-      },
-      "markdownTable": {
-        "copyButton": {
-          "label": "Copiar tabela"
+        },
+        "stoppedStatus": {
+          "text": "Geração de imagens interrompida"
         }
       },
       "memoizedLink": {
@@ -13172,6 +13296,9 @@
         },
         "tryAgainNow": {
           "text": "Você já pode tentar novamente."
+        },
+        "otherModels": {
+          "text": "Os outros modelos continuam disponíveis."
         }
       },
       "resubmit": {
@@ -13191,6 +13318,9 @@
         "codingAgent": {
           "bashExit": {
             "header": "Bash · saída {exitCode}"
+          },
+          "bashFailed": {
+            "header": "Bash · falhou"
           },
           "bashRequest": {
             "label": "Solicitação"
@@ -13268,9 +13398,6 @@
           },
           "executingTool": {
             "label": "Executando ferramenta"
-          },
-          "generatingImage": {
-            "label": "Gerando imagem..."
           },
           "generatingImages": {
             "label": "Gerando imagens"
@@ -14044,6 +14171,10 @@
       "incognito": {
         "title": "Você está no modo anônimo"
       }
+    },
+    "readiness": {
+      "stopFailed": "Não foi possível parar a resposta. Tente novamente.",
+      "checkFailed": "Não foi possível confirmar o fim da resposta. Verifique novamente antes de enviar outra mensagem."
     }
   },
   "common": {
@@ -14527,6 +14658,11 @@
       "completeFailed": {
         "message": "Falha ao concluir a autorização"
       },
+      "desktopHandoff": {
+        "button": "Abrir o Yahont",
+        "description": "Seu navegador abre o aplicativo de desktop do Yahont para concluir a conexão. Você pode fechar esta guia depois que o aplicativo abrir.",
+        "title": "Voltar ao Yahont"
+      },
       "genericError": {
         "description": "Ocorreu um erro durante o processo de OAuth. Tente novamente.",
         "title": "Algo deu errado"
@@ -14583,10 +14719,7 @@
       "upgrade": {
         "label": "Fazer upgrade do plano"
       },
-      "availableFor": "Disponível no {plan}",
-      "beta": {
-        "title": "beta"
-      }
+      "availableFor": "Disponível no {plan}"
     },
     "placeholders": {
       "email": "email@suaempresa.com",
@@ -14620,6 +14753,38 @@
     },
     "appFooter": {
       "slogan": "Com tecnologia [Onyx](https://github.com/onyx-dot-app/onyx)"
+    },
+    "states": {
+      "noItems": {
+        "itemTitle": "Não há {item}",
+        "title": "Nenhum item"
+      },
+      "noResults": {
+        "description": "Nenhum resultado correspondente a esse termo de pesquisa foi encontrado.",
+        "itemTitle": "Nenhum resultado em {item}",
+        "title": "Nenhum resultado encontrado"
+      }
+    },
+    "gridSearch": {
+      "itemPlaceholder": "Pesquise {item} ou pressione \"/\" para focar...",
+      "placeholder": "Pesquise ou pressione \"/\" para focar..."
+    },
+    "badges": {
+      "lifecycle": {
+        "alpha": "alfa",
+        "beta": "beta",
+        "comingSoon": "em breve",
+        "deprecated": "obsoleto",
+        "temporarilyUnavailable": "temporariamente indisponível",
+        "legacy": "legado"
+      },
+      "labels": {
+        "default": "Padrão"
+      },
+      "modelTypes": {
+        "decision": "Decisão",
+        "vision": "Visão"
+      }
     }
   },
   "craft": {
@@ -15141,6 +15306,10 @@
       },
       "plusMenu": {
         "tooltip": "Adicionar arquivos ou habilidades"
+      },
+      "contextRing": {
+        "label": "Uso da janela de contexto",
+        "tooltip": "{percent}% do contexto usado"
       }
     },
     "interruptHint": {
@@ -15152,9 +15321,6 @@
       }
     },
     "intro": {
-      "beta": {
-        "badge": "BETA"
-      },
       "returnHome": {
         "button": "Voltar ao início"
       },
@@ -15655,6 +15821,10 @@
         "trigger": {
           "runNow": "Executar uma vez",
           "schedule": "Agendamento"
+        },
+        "markAllViewed": {
+          "label": "Marcar todos como vistos",
+          "error": "Não foi possível marcar as execuções como vistas. Tente novamente."
         }
       },
       "scheduleEditor": {
@@ -15686,7 +15856,8 @@
           "tue": "Ter",
           "wed": "Qua"
         }
-      }
+      },
+      "unviewedResults": "Novos resultados"
     },
     "todoList": {
       "empty": {
@@ -16082,6 +16253,9 @@
       "loadingMore": {
         "description": "Carregando mais..."
       },
+      "parentHidden": {
+        "description": "Exibido aqui porque você não pode abrir a pasta que o contém."
+      },
       "selectedCount": {
         "label": "{count, plural, one {# item selecionado} other {# itens selecionados}}"
       },
@@ -16246,6 +16420,12 @@
       }
     },
     "header": {
+      "finishButton": {
+        "label": "Concluir configuração"
+      },
+      "nextButton": {
+        "label": "Próxima"
+      },
       "progress": {
         "label": "Etapa {current} de {total}"
       }
@@ -16257,13 +16437,16 @@
       "connectedCount": {
         "label": "{count, plural, one {# modelo conectado} other {# modelos conectados}}"
       },
-      "customProvider": {
-        "subtitle": "APIs compatíveis com LiteLLM",
-        "title": "Provedor de LLM personalizado"
-      },
       "description": "O {appName} é compatível com modelos auto-hospedados e com provedores populares.",
       "edit": {
         "ariaLabel": "Editar provedores de LLM"
+      },
+      "moreProviders": {
+        "button": {
+          "label": "Ver"
+        },
+        "description": "Configurar no painel de administração",
+        "title": "Mais provedores"
       },
       "providerCard": {
         "connect": {
@@ -16271,7 +16454,8 @@
         },
         "settingsButton": {
           "ariaLabel": "Configurações do provedor"
-        }
+        },
+        "settingsLoadError": "Não foi possível carregar as configurações deste provedor. Tente novamente."
       },
       "title": "Conecte seus modelos de LLM"
     },
@@ -16298,28 +16482,19 @@
       }
     },
     "steps": {
-      "complete": {
-        "button": {
-          "label": "Concluir configuração"
-        },
-        "title": "Tudo pronto: revise as configurações opcionais ou clique em Concluir configuração"
-      },
       "llmSetup": {
-        "button": {
-          "label": "Próxima"
-        },
-        "title": "Quase lá! Conecte seus modelos para começar a conversar."
+        "title": "Conecte um modelo para começar a conversar."
       },
       "name": {
-        "button": {
-          "label": "Próxima"
-        },
-        "title": "Vamos dedicar um momento para configurar tudo."
+        "title": "Diga como devemos chamar você."
       },
-      "welcome": {
-        "button": {
-          "label": "Vamos lá"
-        },
+      "optionalSetup": {
+        "title": "Configure alguns extras opcionais."
+      },
+      "postStep": {
+        "title": "Tudo pronto."
+      },
+      "preStep": {
         "title": "Vamos dedicar um momento para configurar tudo."
       }
     }
@@ -16398,14 +16573,16 @@
     "inputMultiUpload": {
       "placeholder": "Adicionar arquivos…",
       "dropToAdd": "Solte os arquivos aqui para adicionar",
-      "dropToAddMore": "Solte aqui para adicionar mais arquivos"
+      "dropToAddMore": "Solte aqui para adicionar mais arquivos",
+      "select": "Selecionar arquivos"
     },
     "inputUpload": {
       "placeholder": "Adicionar um arquivo…",
       "pasted": "Texto colado",
       "attached": "Arquivo anexado",
       "dropToAdd": "Solte o arquivo aqui para adicionar",
-      "dropToReplace": "Solte aqui para substituir o arquivo"
+      "dropToReplace": "Solte aqui para substituir o arquivo",
+      "select": "Selecionar arquivo"
     },
     "inputImage": {
       "alt": "Imagem",
@@ -16949,6 +17126,9 @@
         }
       },
       "items": {
+        "telegramIntegration": {
+          "label": "Integração com Telegram"
+        },
         "connectors": {
           "label": "Conectores"
         },
@@ -17039,9 +17219,6 @@
         "slackIntegration": {
           "label": "Integração com Slack"
         },
-        "telegramIntegration": {
-          "label": "Integração com Telegram"
-        },
         "ssoProviders": {
           "label": "Provedores de SSO"
         },
@@ -17065,6 +17242,9 @@
         },
         "skills": {
           "label": "Habilidades"
+        },
+        "spendingLimits": {
+          "label": "Limites de gastos"
         }
       },
       "sections": {

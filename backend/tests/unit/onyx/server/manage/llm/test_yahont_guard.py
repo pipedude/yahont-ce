@@ -213,8 +213,10 @@ def test_catalog_model_properties_cannot_be_changed() -> None:
 
     kept = next(m for m in request.model_configurations if m.name == "a/model-a")
     assert kept.max_input_tokens == 131072
-    assert kept.supports_image_input is False
-    assert kept.supports_reasoning is True
+    # Capability flags are stripped to None: in the upsert an omitted flag keeps
+    # the stored flows, so the catalog capabilities survive whatever was sent.
+    assert kept.supports_image_input is None
+    assert kept.supports_reasoning is None
     assert kept.display_name == "a/model-a display"
 
 

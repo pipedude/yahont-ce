@@ -133,7 +133,6 @@ export function GatewayImageGenForm(props: ImageGenFormBaseProps) {
   function transformValues(values: GatewayFormValues): ImageGenSubmitPayload {
     return {
       modelName: imageProvider.model_name,
-      imageProviderId: imageProvider.image_provider_id,
       provider: imageProvider.provider_name,
       apiKey: values.api_key,
       apiBase: values.api_base || undefined,

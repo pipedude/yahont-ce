@@ -552,16 +552,6 @@ if not MULTI_TENANT:
                     "queue": OnyxCeleryQueues.MONITORING,
                 },
             },
-            {
-                "name": "celery-beat-heartbeat",
-                "task": OnyxCeleryTask.CELERY_BEAT_HEARTBEAT,
-                "schedule": timedelta(minutes=1),
-                "options": {
-                    "priority": OnyxCeleryPriority.HIGHEST,
-                    "expires": BEAT_EXPIRES_DEFAULT,
-                    "queue": OnyxCeleryQueues.PRIMARY,
-                },
-            },
         ]
     )
 
@@ -574,6 +564,27 @@ if not MULTI_TENANT:
         _self_hosted_template["options"].pop("skip_gated", None)
         _self_hosted_template["options"].pop("work_gated", None)
         tasks_to_schedule.append(_self_hosted_template)
+
+
+# Beat liveness for the supervisord watchdog: one deployment-global signal,
+# never fanned out per tenant. Docker-compose cloud deployments keep their
+# processes under supervisord too, so the heartbeat must exist in both modes.
+_heartbeat_task: dict[str, Any] = {
+    "name": f"{ONYX_CLOUD_CELERY_TASK_PREFIX}_celery-beat-heartbeat"
+    if MULTI_TENANT
+    else "celery-beat-heartbeat",
+    "task": OnyxCeleryTask.CELERY_BEAT_HEARTBEAT,
+    "schedule": timedelta(minutes=1),
+    "options": {
+        "priority": OnyxCeleryPriority.HIGHEST,
+        "expires": BEAT_EXPIRES_DEFAULT,
+        "queue": OnyxCeleryQueues.PRIMARY,
+    },
+}
+if MULTI_TENANT:
+    beat_cloud_tasks.append(_heartbeat_task)
+else:
+    tasks_to_schedule.append(_heartbeat_task)
 
 
 if not DISABLE_VECTOR_DB:

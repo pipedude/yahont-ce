@@ -1,5 +1,6 @@
 "use client";
 
+import { useNavigation, useSearchParams } from "@opal/navigation";
 import {
   type ReactNode,
   useCallback,
@@ -22,7 +23,6 @@ import {
 } from "@/lib/connectors/utils";
 import { Formik, type FormikErrors } from "formik";
 import * as Yup from "yup";
-import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { PageLoader, IconLoader } from "@opal/loaders";
 import {
@@ -36,7 +36,7 @@ import {
 } from "@opal/layouts";
 import { SvgPlugBroken } from "@opal/illustrations";
 import { escapeMarkdown, markdown } from "@opal/utils";
-import { Button, Divider, MessageCard } from "@opal/components";
+import { Button, Divider, MessageCard, useCreateModal } from "@opal/components";
 import { SvgAlertCircle, SvgArrowExchange } from "@opal/icons";
 import { Disabled } from "@opal/core";
 import { usePermissionAuthority } from "@/lib/permissions/hooks";
@@ -277,7 +277,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
   const oneDriveT = useTranslations("admin.connectorsList.oneDrive");
   // The string-pair editor (InputKeyValue) shows these same messages.
   const keyValueT = useTranslations("opal.keyValue");
-  const router = useRouter();
+  const navigation = useNavigation();
   const settings = useSettings();
   // Whether the source's checks can run on a schedule (Run Checks Every).
   const [hasNamedChecks, setHasNamedChecks] = useState(false);
@@ -334,7 +334,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
   const [uploading, setUploading] = useState(false);
   const [creatingConnector, setCreatingConnector] = useState(false);
   // Create warns of failed non-required checks before it runs.
-  const [advisoryOpen, setAdvisoryOpen] = useState(false);
+  const advisoryModal = useCreateModal();
   // Counts View Failed Checks clicks, so the checks card opens and scrolls into view.
   const [expandChecksRequest, setExpandChecksRequest] = useState(0);
   // Edit mode: the plan shown for review, with the proposal it was computed
@@ -344,6 +344,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
     proposal: ConnectorEditProposal;
     plan: ConnectorEditPlanResponse;
   } | null>(null);
+  const editPlanModal = useCreateModal();
 
   const planEdit = async (
     target: ConnectorEditTarget,
@@ -357,6 +358,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
         return;
       }
       setEditPlan({ proposal, plan: outcome.plan });
+      editPlanModal.toggle(true);
     } finally {
       setPlanning(false);
     }
@@ -493,7 +495,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
   // the pair's id, the status page lists it.
   const onSuccess = (ccPairId: number | null) => {
     toast.success(indexingT("connectorCreated.toast"));
-    router.push(
+    navigation.go(
       ccPairId === null
         ? "/admin/indexing-status"
         : `/admin/connector/${ccPairId}`
@@ -627,11 +629,8 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
 
     setCreatingConnector(true);
     try {
-      const timeoutPromise = new Promise<{ isTimeout: true }>((resolve) =>
-        setTimeout(
-          () => resolve({ isTimeout: true }),
-          CONNECTOR_CREATION_TIMEOUT_MS
-        )
+      const timeoutPromise = new Promise<"timeout">((resolve) =>
+        setTimeout(() => resolve("timeout"), CONNECTOR_CREATION_TIMEOUT_MS)
       );
 
       const connectorData: ConnectorBase<any> = {
@@ -715,14 +714,12 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
         return;
       })();
 
-      const result = (await Promise.race([
-        connectorCreationPromise,
+      const result = await Promise.race([
+        connectorCreationPromise.then(() => "created" as const),
         timeoutPromise,
-      ])) as {
-        isTimeout?: true;
-      };
+      ]);
 
-      if (result.isTimeout) {
+      if (result === "timeout") {
         timeoutErrorHappenedRef.current = true;
         toast.error(
           t("add.timeout.toast", {
@@ -860,9 +857,11 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
               // fields and the checks hold back Create, not the form, so a
               // check run never locks the field that started it.
               const formUnlocked: boolean = canCreate;
-              const formLockReason: string | undefined = formUnlocked
-                ? undefined
-                : (selectAccountMessage ?? undefined);
+              // The same reason whether or not the form is locked: Disabled
+              // only shows it while locked, and a steady tooltip keeps the
+              // form mounted across a lock toggle.
+              const formLockReason: string | undefined =
+                selectAccountMessage ?? undefined;
               // Non-required checks never block Create.
               const createReady: boolean =
                 configUnlocked && (noCredentials || checks.createReady);
@@ -922,7 +921,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
                         prominence="secondary"
                         disabled={busy}
                         onClick={() =>
-                          router.push(
+                          navigation.go(
                             edit
                               ? `/admin/connector/${edit.ccPair.id}`
                               : "/admin/connectors"
@@ -942,7 +941,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
                           if (blockingErrorsEmpty(errors)) {
                             // Edit mode's plan lists failed checks itself.
                             if (!edit && checks.optionalFailedCount > 0) {
-                              setAdvisoryOpen(true);
+                              advisoryModal.toggle(true);
                               return;
                             }
                             // Formik's own submit stops at any error.
@@ -973,7 +972,7 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
                           <Button
                             prominence="secondary"
                             onClick={() =>
-                              router.push(
+                              navigation.go(
                                 `/admin/connectors/${connector}?mode=federated`
                               )
                             }
@@ -1160,40 +1159,46 @@ export function AddConnectorForm({ connector, edit }: AddConnectorFormProps) {
                         </StickyBox.Root>
                       </>
                     )}
-                    {!edit && advisoryOpen && (
-                      <FailedChecksAdvisoryModal
-                        failedCount={checks.optionalFailedCount}
-                        canCreate={!createDisabled}
-                        onClose={() => setAdvisoryOpen(false)}
-                        onViewChecks={() => {
-                          setAdvisoryOpen(false);
-                          setExpandChecksRequest((count) => count + 1);
-                        }}
-                        onProceed={async () => {
-                          setAdvisoryOpen(false);
-                          await submitForm(formikProps.values);
-                        }}
-                      />
-                    )}
-                    {edit && editPlan && (
-                      <EditPlanModal
-                        key={editPlan.plan.plan_id}
-                        planResponse={editPlan.plan}
-                        onApply={async (request) => {
-                          const outcome = await applyConnectorEdit(
-                            edit.ccPair.id,
-                            request
-                          );
-                          if (outcome.kind === "applied") {
-                            toast.success(editT("applied.toast"));
-                            router.push(`/admin/connector/${edit.ccPair.id}`);
-                          }
-                          return outcome;
-                        }}
-                        onReplan={() => planEdit(edit, editPlan.proposal)}
-                        onClose={() => setEditPlan(null)}
-                      />
-                    )}
+                    <advisoryModal.Provider>
+                      {!edit && (
+                        <FailedChecksAdvisoryModal
+                          failedCount={checks.optionalFailedCount}
+                          canCreate={!createDisabled}
+                          onClose={() => advisoryModal.toggle(false)}
+                          onViewChecks={() => {
+                            advisoryModal.toggle(false);
+                            setExpandChecksRequest((count) => count + 1);
+                          }}
+                          onProceed={async () => {
+                            advisoryModal.toggle(false);
+                            await submitForm(formikProps.values);
+                          }}
+                        />
+                      )}
+                    </advisoryModal.Provider>
+                    <editPlanModal.Provider>
+                      {edit && editPlan && (
+                        <EditPlanModal
+                          key={editPlan.plan.plan_id}
+                          planResponse={editPlan.plan}
+                          onApply={async (request) => {
+                            const outcome = await applyConnectorEdit(
+                              edit.ccPair.id,
+                              request
+                            );
+                            if (outcome.kind === "applied") {
+                              toast.success(editT("applied.toast"));
+                              navigation.go(
+                                `/admin/connector/${edit.ccPair.id}`
+                              );
+                            }
+                            return outcome;
+                          }}
+                          onReplan={() => planEdit(edit, editPlan.proposal)}
+                          onClose={() => editPlanModal.toggle(false)}
+                        />
+                      )}
+                    </editPlanModal.Provider>
                   </SettingsLayouts.Body>
                 </SettingsLayouts.Root>
               );
@@ -1213,9 +1218,9 @@ export default function AddConnectorWrapper({
   connector,
 }: AddConnectorWrapperProps) {
   const t = useTranslations("admin.connectorsList");
-  const router = useRouter();
+  const navigation = useNavigation();
   const searchParams = useSearchParams();
-  const mode = searchParams?.get("mode"); // 'federated' or 'regular'
+  const mode = searchParams.get("mode"); // 'federated' or 'regular'
 
   useToastFromQuery({
     oauth_failed: {
@@ -1233,7 +1238,7 @@ export default function AddConnectorWrapper({
         />
         <SettingsLayouts.Body>
           <div className="me-auto">
-            <Button onClick={() => router.push("/admin/indexing-status")}>
+            <Button onClick={() => navigation.go("/admin/indexing-status")}>
               {t("invalidConnector.homeButton.label")}
             </Button>
           </div>

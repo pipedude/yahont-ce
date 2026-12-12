@@ -4,15 +4,15 @@ from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+from pydantic import JsonValue
 
-from onyx.tools.models import ToolCallException
+from onyx.agents.tools import ToolInvocation
+from onyx.llm.cancellation import CancellationSignal
+from onyx.llm.models import ToolResult, UserMessage
+from onyx.tools.models import ToolCallException, ToolContext
 from onyx.tools.tool_implementations.search.search_tool import (
     SearchTool,
     _coerce_llm_queries,
-)
-
-SESSION = (
-    "onyx.tools.tool_implementations.search.search_tool.get_session_with_current_tenant"
 )
 
 
@@ -62,22 +62,43 @@ def test_other_shapes_raise_with_a_format_hint(raw: Any) -> None:
     assert "array" in hint
 
 
+def _invocation(arguments: dict[str, JsonValue]) -> ToolInvocation:
+    return ToolInvocation(
+        call_id="search",
+        arguments=arguments,
+        cancellation=CancellationSignal(),
+        update=lambda _: None,
+        messages=[UserMessage(content="question")],
+    )
+
+
 def test_run_rejects_a_malformed_value_before_the_database() -> None:
     tool = _make_tool()
 
-    with patch(SESSION, side_effect=AssertionError("database was opened")):
-        with pytest.raises(ToolCallException):
-            tool.run(placement=MagicMock(), override_kwargs=MagicMock(), queries=42)
+    # The runtime turns a rejected call into an error result for the model;
+    # the search body (and with it the database) must stay unreached.
+    with patch.object(
+        SearchTool, "search", side_effect=AssertionError("search body was reached")
+    ):
+        outcome = tool.run(
+            invocation=_invocation({"queries": 42}), context=ToolContext()
+        )
+
+    assert isinstance(outcome, ToolResult)
+    assert outcome.is_error
+    assert '"queries"' in outcome.content
 
 
 def test_run_lets_a_bare_string_reach_the_search_body() -> None:
     tool = _make_tool()
 
-    sentinel = RuntimeError("reached the search body")
-    with patch(SESSION, side_effect=sentinel):
-        with pytest.raises(RuntimeError, match="reached the search body"):
-            tool.run(
-                placement=MagicMock(),
-                override_kwargs=MagicMock(),
-                queries="договор поставки",
-            )
+    with patch.object(
+        SearchTool, "search", return_value=MagicMock(spec=ToolResult)
+    ) as search:
+        tool.run(
+            invocation=_invocation({"queries": "договор поставки"}),
+            context=ToolContext(),
+        )
+
+    search.assert_called_once()
+    assert search.call_args.args[0] == ["договор поставки"]

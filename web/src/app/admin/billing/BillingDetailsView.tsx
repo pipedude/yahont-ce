@@ -1,19 +1,18 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useNavigation } from "@opal/navigation";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { markdown } from "@opal/utils";
-import { Section } from "@/layouts/general-layouts";
+import { markdown, richNodes } from "@opal/utils";
 import {
   ContentAction,
   InputErrorText,
   InputVertical,
   toast,
+  Section,
 } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
-import { Button, MessageCard } from "@opal/components";
-import Text from "@/refresh-components/texts/Text";
+import { Button, MessageCard, Text } from "@opal/components";
 import InfoBlock from "@/refresh-components/messages/InfoBlock";
 import {
   SvgUsers,
@@ -180,6 +179,7 @@ function SubscriptionCard({
   onRefresh?: () => Promise<void>;
 }) {
   const t = useTranslations("admin.billing");
+  const navigation = useNavigation();
   const locale = useLocale();
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -248,7 +248,7 @@ function SubscriptionCard({
 
   const handleManagePlan = () => {
     // The Stripe portal is gone. Manage Plan is its own page.
-    window.location.href = "/admin/billing/manage";
+    navigation.go("/admin/billing/manage");
   };
 
   const handleSyncLicense = async () => {
@@ -325,7 +325,7 @@ function SubscriptionCard({
       // The return polls this charge — the id is created during this
       // request, so it travels through sessionStorage.
       rememberPendingCharge(result.charge_id);
-      window.location.href = result.confirmation_url;
+      navigation.load(result.confirmation_url);
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -363,7 +363,7 @@ function SubscriptionCard({
         throw new Error(t("manage.toasts.reactivateFailed"));
       }
       rememberPendingCharge(charge_id);
-      window.location.href = confirmation_url;
+      navigation.load(confirmation_url);
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -380,8 +380,7 @@ function SubscriptionCard({
         icon={PlanIcon}
         title={planName}
         description={subtitle}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
         responsive
         rightChildren={
@@ -396,18 +395,25 @@ function SubscriptionCard({
             width="full"
           >
             {isManualLicenseOnly ? (
-              <Text secondaryBody text03 className="text-end">
-                {t.rich("subscription.managedBySales.text", {
-                  br: () => <br />,
-                  link: (chunks) => (
-                    <a
-                      href="mailto:support@yahont.ai?subject=Billing%20change%20request"
-                      className="underline"
-                    >
-                      {chunks}
-                    </a>
-                  ),
-                })}
+              <Text
+                font="secondary-body"
+                color="text-03"
+                as="p"
+                textPosition="text-end"
+              >
+                {richNodes(
+                  t.rich("subscription.managedBySales.text", {
+                    br: () => <br />,
+                    link: (chunks) => (
+                      <a
+                        href="mailto:support@yahont.ai?subject=Billing%20change%20request"
+                        className="underline"
+                      >
+                        {chunks}
+                      </a>
+                    ),
+                  })
+                )}
               </Text>
             ) : (
               <Section
@@ -514,7 +520,7 @@ function SeatsCard({
   hideUpdateSeats?: boolean;
 }) {
   const t = useTranslations("admin.billing");
-  const router = useRouter();
+  const navigation = useNavigation();
   const { data: usersData } = useUsers({ includeApiKeys: false });
   // occupied_seats comes from the unified backend predicate.
   const { data: occupiedSeatsData } = useOccupiedSeats();
@@ -559,8 +565,7 @@ function SeatsCard({
           pending: pendingSeats,
           remaining: remainingSeats,
         })}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
         responsive
         rightChildren={
@@ -573,7 +578,7 @@ function SeatsCard({
           >
             <Button
               prominence="tertiary"
-              href="/admin/users"
+              {...navigation.linkTo("/admin/users")}
               icon={SvgExternalLink}
             >
               {t("seats.viewUsers.label")}
@@ -583,7 +588,7 @@ function SeatsCard({
                 disabled={updateDisabled}
                 prominence="secondary"
                 onClick={() =>
-                  router.push("/admin/billing/manage?wizard=seats")
+                  navigation.go("/admin/billing/manage?wizard=seats")
                 }
                 icon={SvgPlus}
               >

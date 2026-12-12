@@ -53,7 +53,6 @@ export interface Settings {
 
   // Image processing settings
   image_extraction_and_analysis_enabled?: boolean;
-  image_analysis_max_size_mb?: number | null;
 
   // Global limit on indexing embedding requests; null means no limit
   embedding_rate_limit_requests?: number | null;
@@ -124,6 +123,10 @@ export interface Settings {
 
   // Application version from the ONYX_VERSION env var on the server.
   version?: string | null;
+  // Git details of the server's build: commit, ISO 8601 commit date, tag or branch.
+  commit?: string | null;
+  commit_date?: string | null;
+  git_ref?: string | null;
   // Hard ceiling for user_file_max_upload_size_mb, derived from env var.
   max_allowed_upload_size_mb?: number;
 

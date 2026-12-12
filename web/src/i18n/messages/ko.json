@@ -36,6 +36,25 @@
     }
   },
   "accountPopover": {
+    "about": {
+      "commit": {
+        "label": "커밋"
+      },
+      "commitDate": {
+        "label": "커밋 날짜"
+      },
+      "instanceUrl": {
+        "label": "인스턴스 URL"
+      },
+      "label": "정보",
+      "ref": {
+        "label": "Ref"
+      },
+      "unavailable": "사용할 수 없음",
+      "version": {
+        "label": "버전"
+      }
+    },
     "accountFallback": {
       "label": "계정"
     },
@@ -120,6 +139,9 @@
       },
       "selectSearchSources": {
         "label": "검색 소스 선택"
+      },
+      "preference": {
+        "tooltip": "{description}\n이 채팅에서 이 도구를 우선 사용합니다. 에이전트가 도구 없이 답변할 수도 있습니다."
       }
     },
     "addMcpModal": {
@@ -167,7 +189,6 @@
           "description": "관리하는 그룹을 하나 이상 선택하세요."
         },
         "retainedUsers": "{count, plural, other {사용자 #명과도 직접 공유됩니다.}}",
-        "planTag": "Business",
         "planNote": "그룹 액세스에는 Business 요금제가 필요합니다."
       },
       "defaultChat": {
@@ -332,7 +353,7 @@
         "clientMetadataRejected": "공급자가 클라이언트 메타데이터 문서를 사용할 수 없습니다. 이 인스턴스가 공용 인터넷에서 접근할 수 없다면 ‘클라이언트 메타데이터 문서 사용’을 끄고 다시 연결하세요.",
         "discoveryFailed": "OAuth 로그인 설정을 찾을 수 없습니다. 서버 URL을 확인하거나 공급자의 엔드포인트를 입력하세요.",
         "connectionFailed": "서버에 연결할 수 없습니다. 서버 URL을 확인하고 다시 시도하세요.",
-        "oauthFailed": "OAuth 로그인을 시작할 수 없습니다. 클라이언트 설정을 확인하고 다시 시도하세요.",
+        "oauthFailed": "OAuth 로그인에 실패했습니다. 다시 시도하거나 서버의 OAuth 설정을 확인하세요.",
         "oauthInitFailed": "OAuth를 시작하지 못했습니다: {detail}"
       },
       "header": {
@@ -412,8 +433,7 @@
       },
       "cimd": {
         "label": "클라이언트 메타데이터 문서 사용",
-        "description": "켜면 공급자가 공용 인터넷을 통해 {appName}의 클라이언트 메타데이터 문서를 가져옵니다. 이 {appName} 인스턴스가 비공개이면 끄세요. 그러면 {appName}은(는) 자동 클라이언트 등록을 사용합니다.",
-        "turnOff": "클라이언트 메타데이터 문서 끄기"
+        "description": "켜면 공급자가 공용 인터넷을 통해 {appName}의 클라이언트 메타데이터 문서를 가져옵니다. 이 {appName} 인스턴스가 비공개이면 끄세요. 그러면 {appName}은(는) 자동 클라이언트 등록을 사용합니다."
       },
       "discovery": {
         "checking": "자동 설정 확인 중…",
@@ -1241,6 +1261,27 @@
     }
   },
   "admin": {
+    "telegramBots": {
+      "inDevelopment": {
+        "description": "Telegram 봇은 향후 업데이트에서 제공될 예정입니다. 아직 봇을 만들 수 없으며, 기능이 준비되면 알려 드리겠습니다.",
+        "title": "Telegram 연동 기능을 개발하고 있습니다"
+      },
+      "intro": {
+        "autoAnswer": {
+          "item": "선택한 그룹과 채널에서 YahontBot이 자동으로 답변하도록 설정합니다."
+        },
+        "description": "Telegram 봇을 {appName}에 연결하세요. 팀원들이 Telegram에서 바로 {appName}에 질문할 수 있습니다. 또한 다음을 할 수 있습니다:",
+        "directMessage": {
+          "item": "웹 UI에서처럼 YahontBot에게 직접 메시지를 보내 검색합니다."
+        },
+        "documentSets": {
+          "item": "그룹이나 채널에 따라 YahontBot이 답변에 사용할 문서 세트를 선택합니다."
+        }
+      },
+      "newBotButton": {
+        "label": "새 Telegram 봇"
+      }
+    },
     "decisionModels": {
       "sharedModelSettings": "언어 모델에서 채팅 설정 관리",
       "decisionModel": {
@@ -1314,6 +1355,18 @@
         }
       },
       "sources": {
+        "mailruMail": {
+          "description": "Mail.ru 이메일"
+        },
+        "s3Compatible": {
+          "description": "S3 호환 스토리지(Yandex Object Storage, VK Cloud, Selectel 등)"
+        },
+        "yandexDisk": {
+          "description": "공유 폴더를 포함한 Yandex Disk 파일"
+        },
+        "yandexMail": {
+          "description": "Yandex Mail 및 Yandex 360"
+        },
         "web": {
           "description": "공개 URL 연결"
         },
@@ -1437,6 +1490,9 @@
         "s3": {
           "description": "AWS 스토리지 버킷"
         },
+        "azureDatalake": {
+          "description": "Azure Data Lake Storage 컨테이너의 파일"
+        },
         "r2": {
           "description": "클라우드 스토리지 버킷"
         },
@@ -1448,9 +1504,6 @@
         },
         "ociStorage": {
           "description": "OCI 오브젝트 스토리지"
-        },
-        "s3Compatible": {
-          "description": "S3 호환 스토리지(Yandex Object Storage, VK Cloud, Selectel 등)"
         },
         "notApplicable": {
           "description": "소스 없음"
@@ -1481,15 +1534,6 @@
         },
         "imap": {
           "description": "IMAP 이메일 소스"
-        },
-        "yandexMail": {
-          "description": "Yandex Mail 및 Yandex 360"
-        },
-        "yandexDisk": {
-          "description": "공유 폴더를 포함한 Yandex Disk 파일"
-        },
-        "mailruMail": {
-          "description": "Mail.ru 이메일"
         },
         "bitbucket": {
           "description": "Atlassian 소스 관리"
@@ -1824,15 +1868,259 @@
       }
     },
     "billing": {
+      "chargePending": {
+        "description": "The webhook may still be on its way. Refresh the page in a minute.",
+        "title": "Payment is processing"
+      },
+      "declineReasons": {
+        "3d_secure_failed": "3-D Secure 인증에 실패했습니다. 결제를 다시 시도하거나 은행에 문의하세요.",
+        "call_issuer": "은행에서 결제를 거절했습니다. 발급 은행에 문의하세요.",
+        "card_expired": "카드가 만료되었습니다. 새 카드를 등록하세요.",
+        "country_forbidden": "이 국가에서 발급된 카드는 사용할 수 없습니다. 다른 카드를 사용하세요.",
+        "expired_on_confirmation": "결제 가능 시간이 만료되었습니다. 결제를 다시 시작하세요.",
+        "fallback": "결제가 완료되지 않았습니다. 다른 결제 수단을 시도하세요.",
+        "fraud_suspected": "보안 시스템에서 결제를 차단했습니다. 다른 결제 수단을 사용하세요.",
+        "general_decline": "결제가 거절되었습니다. 다른 결제 수단을 시도하세요.",
+        "identification_required": "ЮMoney 지갑 한도를 초과했습니다. 지갑을 확인하거나 다른 방법을 선택하세요.",
+        "insufficient_funds": "잔액이 부족합니다. 계정을 충전하거나 다른 결제 수단을 사용하세요.",
+        "internal_timeout": "결제 서비스 오류가 발생했습니다. 다시 시도하세요.",
+        "invalid_card_number": "카드 번호가 올바르지 않습니다. 정보를 확인하세요.",
+        "invalid_csc": "CVV/CVC 코드가 올바르지 않습니다. 정보를 확인하세요.",
+        "issuer_unavailable": "은행이 일시적으로 이용할 수 없습니다. 나중에 다시 시도하거나 다른 결제 수단을 사용하세요.",
+        "payment_method_limit_exceeded": "결제 한도에 도달했습니다. 내일 다시 시도하거나 다른 결제 수단을 사용하세요.",
+        "payment_method_restricted": "이 카드로는 거래할 수 없습니다. 은행에 문의하거나 다른 카드를 등록하세요.",
+        "permission_revoked": "정기 결제 권한이 취소되었습니다. 결제 수단을 다시 등록하세요."
+      },
+      "manage": {
+        "account": {
+          "cancel": "Cancel",
+          "edit": "Edit",
+          "email": "Email (for receipts)",
+          "inn": "INN",
+          "kind": "Type",
+          "kindIndividual": "Individual",
+          "kindLegalEntity": "Legal entity",
+          "kpp": "KPP",
+          "legalAddress": "Legal address",
+          "name": "Name",
+          "phone": "Phone",
+          "save": "Save",
+          "title": "Payer Details"
+        },
+        "banners": {
+          "activateNow": "Activate subscription now",
+          "cancelPending": "Subscription canceled. Access until {date}",
+          "canceled": "구독이 취소되었습니다 — 액세스가 제한됩니다",
+          "pastDue": "Payment failed: {reason}. Access is kept until {date}",
+          "payAndRestore": "결제하여 액세스 복원",
+          "payNow": "Pay now",
+          "resubscribe": "구독 재개",
+          "resume": "Resume subscription",
+          "trialEnds": "Free trial ends {date}",
+          "trialEndsSoon": "Activate before {date}, or access will be restricted",
+          "unpaid": "Access is restricted",
+          "updateCard": "Update card",
+          "upgrade": "Upgrade now"
+        },
+        "cancelModal": {
+          "accessUntil": "Access is kept until {date}. You can resume any time before that date without losing data.",
+          "back": "Back",
+          "continue": "Continue cancellation",
+          "otherPlaceholder": "Tell us more",
+          "reasonLabel": "Reason",
+          "reasons": {
+            "missing_features": "기능 부족",
+            "not_using": "사용하지 않음",
+            "other": "기타",
+            "switched_service": "다른 서비스로 이동",
+            "technical_issues": "기술적 문제",
+            "temporary_pause": "일시 중지",
+            "too_expensive": "너무 비쌈"
+          },
+          "surveyLabel": "Why are you leaving?",
+          "title": "Cancel subscription"
+        },
+        "chargePending": {
+          "description": "The webhook may still be on its way. Refresh the page in a minute.",
+          "title": "Payment is processing"
+        },
+        "currentSubscription": {
+          "label": "Current Subscription"
+        },
+        "invoices": {
+          "attempts": "Payment attempts",
+          "checkSent": "Receipt sent to {email}",
+          "close": "Close",
+          "completePayment": "결제 완료하기",
+          "declined": "Declined",
+          "detail": "Invoice details",
+          "empty": "No invoices yet",
+          "pay": "Pay",
+          "positions": "Positions",
+          "refunded": "Refunded {amount}",
+          "status": {
+            "attemptCanceled": "Declined",
+            "attemptPending": "Pending",
+            "attemptSucceeded": "Paid",
+            "declined": "Declined",
+            "draft": "Draft",
+            "open": "Awaiting payment",
+            "paid": "Paid",
+            "uncollectible": "Uncollectible",
+            "void": "Void"
+          },
+          "title": "Invoice History"
+        },
+        "llm": {
+          "buy": "Buy · {amount}",
+          "cancelPending": "The subscription is canceling at the period end",
+          "canceled": "구독이 취소되었습니다",
+          "crediting": "The package will be credited within a minute",
+          "description": "A credit package for managed LLM · the usage is on the [Usage page]({usageUrl})",
+          "dunningHint": "Update the payment method first",
+          "quantity": "Quantity",
+          "title": "LLM Packages",
+          "trialHint": "Packages are available after the subscription activation"
+        },
+        "paymentMethods": {
+          "bindModal": {
+            "back": "뒤로",
+            "continue": "계속",
+            "hints": {
+              "bank_card": "청구 없이 연결됩니다 — YooKassa 페이지에서 확인합니다.",
+              "sbp": "청구 없이 연결됩니다 — 은행 앱에서 확인합니다."
+            },
+            "methodLabel": "결제 수단",
+            "options": {
+              "bank_card": "은행 카드",
+              "sbp": "SBP 계정"
+            },
+            "title": "결제 수단 변경"
+          },
+          "detach": "Detach",
+          "detachModal": {
+            "back": "뒤로",
+            "bodyNoCharge": "유일하게 등록된 결제 수단입니다. 결제하려면 새 수단을 등록해야 합니다.",
+            "bodyScheduled": "유일하게 등록된 결제 수단입니다. {date} 갱신 시 청구할 수단이 없어 14일 유예 기간이 시작되고 이후 접근이 차단됩니다.",
+            "detach": "해제",
+            "replace": "대신 교체",
+            "title": "결제 수단을 해제할까요?"
+          },
+          "empty": "No payment methods yet — the first one is bound with the first payment.",
+          "expiry": "until {value}",
+          "replace": "Replace payment method",
+          "replaceHint": "The binding is confirmed without a charge; the new method becomes the default.",
+          "title": "Payment Methods"
+        },
+        "pendingChange": {
+          "cancelDecrease": "좌석 감소 취소",
+          "cutoffWarning": "{planned}개 좌석을 예정했지만 {occupied}개가 사용 중입니다. 해제하지 않으면 {occupied}개가 청구됩니다.",
+          "description": "{date}부터 {planned}개 좌석이 청구됩니다.",
+          "title": "{date}부터 좌석 변경 예정"
+        },
+        "refunds": {
+          "amount": "Amount",
+          "cancelHint": "To cancel the service, use the subscription cancel — the access stays until the paid period ends, the period is not refunded.",
+          "commentLabel": "Comment",
+          "created": "Created",
+          "empty": "No refund requests",
+          "number": "No.",
+          "reasonLabel": "Reason",
+          "reasons": {
+            "erroneousPayment": "잘못되거나 중복된 결제",
+            "other": "기타",
+            "serviceQuality": "서비스 품질 문제"
+          },
+          "request": "Request a refund",
+          "sameMethodHint": "The refund goes to the original payment method. The crediting time depends on the bank — usually up to 10 business days.",
+          "status": "Status",
+          "submit": "Submit request",
+          "title": "Refund Requests"
+        },
+        "subscription": {
+          "cancel": "Cancel subscription",
+          "cancelPendingHint": "취소가 이미 예정되어 있습니다. 구독을 유지하려면 재개를 사용하세요.",
+          "cancelTrialHint": "Nothing to cancel yet — the trial ends on its own and no charge follows.",
+          "changeSeats": "Change seats",
+          "changeSeatsCancelPendingHint": "구독 취소가 예정된 동안에는 좌석을 변경할 수 없습니다. 먼저 구독을 재개하세요.",
+          "changeSeatsPastDueHint": "연체된 청구서를 결제한 후 이용할 수 있습니다 — 좌석 변경에는 활성 구독이 필요합니다.",
+          "changeSeatsTrialHint": "Available after the subscription is activated — a trial sets its seats at checkout.",
+          "nextCharge": "Next charge: {date}",
+          "pricePerSeat": "{price} per seat / month",
+          "resume": "Resume subscription",
+          "seatsLine": "Seats paid: {paid}   Occupied: {occupied}   of them invitations: {invitations}",
+          "title": "Yahont Cloud · Business"
+        },
+        "title": "Manage Plan",
+        "toasts": {
+          "accountSaved": "청구 정보가 저장되었습니다",
+          "cancelScheduled": "구독은 기간 종료 시 해지됩니다",
+          "decreaseCanceled": "예정된 좌석 감소가 취소되었습니다",
+          "decreaseScheduled": "좌석 감소가 예약되었습니다",
+          "detachFailed": "결제 수단 해제에 실패했습니다",
+          "paid": "결제 완료",
+          "payInvoiceFailed": "결제를 시작하지 못했습니다.",
+          "pmDetached": "결제 수단이 해제되었습니다",
+          "pmUpdated": "결제 수단이 업데이트되었습니다",
+          "reactivateFailed": "결제를 시작하지 못했습니다",
+          "refundRequested": "환불 요청이 접수되었습니다",
+          "resumeFailed": "구독을 재개하지 못했습니다.",
+          "resumed": "구독이 재개되었습니다"
+        },
+        "wallet": {
+          "balance": "LLM credit balance: {balance} of {granted}"
+        },
+        "wizard": {
+          "anchorNote": "Only the rest of the current period is charged. The next charge date does not change: {date} — then {amount} per month.",
+          "back": "Back",
+          "becomes": "Becomes",
+          "blocked": {
+            "cta": "플랜으로 돌아가기",
+            "description": "먼저 결제 문제를 해결하세요. 작업은 플랜 페이지의 배너에 있습니다. 구독이 다시 활성화되면 마법사가 열립니다.",
+            "title": "활성 구독에서만 좌석을 변경할 수 있습니다"
+          },
+          "blockedCancel": {
+            "description": "취소가 예정된 동안에는 좌석을 변경할 수 없습니다. 먼저 구독을 재개하세요. 버튼은 플랜 페이지의 배너에 있습니다.",
+            "title": "구독 취소가 예정되어 있습니다"
+          },
+          "calculation": "Calculation",
+          "cancelDecrease": "감소 취소",
+          "cancelDecreaseNote": "{planned}석으로의 감소가 이미 예정되어 있습니다 — 확인하면 취소되고 {was}석이 계속 결제됩니다.",
+          "consent": "I agree to the subscription terms and recurring charges (required for auto-payments)",
+          "currentCharge": "Charged {amount} per month",
+          "decreaseNote": "From {date} {planned} seats will be paid instead of {was}.",
+          "footerHint": "You can plan fewer seats than are occupied — if they are still occupied at the period end, the charge follows the occupancy.",
+          "next": "Next: calculation",
+          "noChangeHint": "다른 좌석 수를 선택하세요 — 현재 수로는 아무것도 변경되지 않습니다.",
+          "occupiedNow": "Paid {paid}, occupied {occupied}",
+          "occupiedWarning": "{occupied, plural, one {# seat is} other {# seats are}} occupied. If they stay occupied by {date}, the new period bills {occupied} seats, not the {planned} you plan.",
+          "paid": "Paid {amount}",
+          "pay": "Pay {amount}",
+          "planCard": "Business · monthly",
+          "schedule": "Schedule",
+          "seatsTitle": "Seats",
+          "seatsWithPrice": "{seats, plural, one {# seat} other {# seats}} · {amount} / month",
+          "step1Title": "Change subscription",
+          "step2Title": "Review your changes",
+          "toPayNow": "To pay now",
+          "trialBlocked": {
+            "description": "A trial converts through the checkout: the payment activates the plan and sets its seats. This wizard opens right after.",
+            "title": "Seats change after activation"
+          },
+          "trialNoCharge": "Trial — the charge starts after conversion",
+          "vatNote": "VAT is not charged",
+          "was": "Was"
+        }
+      },
       "activatingBanner": {
         "description": "라이선스를 처리하는 중입니다. 확인이 끝나면 결제 세부 정보로 자동 이동합니다.",
         "title": "라이선스를 아직 활성화하는 중입니다"
       },
-      "chargePending": {
-        "title": "Payment is processing",
-        "description": "The webhook may still be on its way. Refresh the page in a minute."
-      },
       "banners": {
+        "billingUnreachable": {
+          "description": "인터넷 연결을 확인하거나 라이선스를 직접 입력하세요.",
+          "title": "결제 서비스에 연결할 수 없습니다."
+        },
         "airGapped": {
           "description": "온라인 결제 관리가 비활성화되어 있습니다. 구독을 변경하려면 지원팀에 문의하세요.",
           "title": "에어갭 배포"
@@ -1853,13 +2141,21 @@
         },
         "graceSync": {
           "title": "갱신된 라이선스를 확인하는 중…"
-        },
-        "billingUnreachable": {
-          "description": "인터넷 연결을 확인하거나 라이선스를 직접 입력하세요.",
-          "title": "결제 서비스에 연결할 수 없습니다."
         }
       },
       "checkout": {
+        "consent": {
+          "label": "I agree to the subscription terms and recurring charges"
+        },
+        "multiSeats": {
+          "label": "월간 다중 시트"
+        },
+        "nextCharge": {
+          "text": "오늘 결제하면 요금제가 즉시 활성화됩니다. 다음 청구일은 <value>{date}</value>입니다."
+        },
+        "soloSeat": {
+          "label": "월간 단일 시트"
+        },
         "adjustPlan": {
           "label": "요금제 조정"
         },
@@ -1876,12 +2172,6 @@
         "loading": {
           "label": "불러오는 중..."
         },
-        "multiSeats": {
-          "label": "월간 다중 시트"
-        },
-        "soloSeat": {
-          "label": "월간 단일 시트"
-        },
         "perSeatMonth": {
           "label": "시트당/월"
         },
@@ -1894,12 +2184,6 @@
         "seats": {
           "description": "{count, plural, one {현재 사용자와 Slack 계정에는 최소 # 시트가 필요합니다.} other {현재 사용자와 Slack 계정에는 최소 # 시트가 필요합니다.}}",
           "title": "시트 수"
-        },
-        "nextCharge": {
-          "text": "오늘 결제하면 요금제가 즉시 활성화됩니다. 다음 청구일은 <value>{date}</value>입니다."
-        },
-        "consent": {
-          "label": "I agree to the subscription terms and recurring charges"
         }
       },
       "downgrade": {
@@ -2165,6 +2449,24 @@
         }
       },
       "subscription": {
+        "pastDue": {
+          "subtitle": "결제 연체 — {date}까지 접근 유지"
+        },
+        "payAndRestore": {
+          "label": "결제하여 액세스 복원"
+        },
+        "payNow": {
+          "label": "Pay now"
+        },
+        "resubscribe": {
+          "label": "구독 재개"
+        },
+        "resume": {
+          "label": "구독 재개"
+        },
+        "unpaid": {
+          "subtitle": "액세스가 제한됨 — 갱신하여 복원하세요"
+        },
         "businessPlan": {
           "name": "Business 플랜"
         },
@@ -2198,20 +2500,8 @@
         "trialTomorrow": {
           "subtitle": "체험이 내일 끝납니다. {date}에 결제가 필요합니다"
         },
-        "payAndRestore": {
-          "label": "결제하여 액세스 복원"
-        },
-        "unpaid": {
-          "subtitle": "액세스가 제한됨 — 갱신하여 복원하세요"
-        },
-        "pastDue": {
-          "subtitle": "결제 연체 — {date}까지 접근 유지"
-        },
         "upgradeNow": {
           "label": "지금 업그레이드"
-        },
-        "resubscribe": {
-          "label": "구독 재개"
         },
         "upgrading": {
           "label": "업그레이드 중..."
@@ -2221,257 +2511,11 @@
         },
         "viewPlanDetails": {
           "label": "요금제 상세 보기"
-        },
-        "payNow": {
-          "label": "Pay now"
-        },
-        "resume": {
-          "label": "구독 재개"
         }
       },
       "toasts": {
         "licenseSyncFailed": "라이선스 동기화에 실패했습니다",
         "syncLicenseFailed": "라이선스를 동기화하지 못했습니다"
-      },
-      "manage": {
-        "title": "Manage Plan",
-        "currentSubscription": {
-          "label": "Current Subscription"
-        },
-        "subscription": {
-          "title": "Yahont Cloud · Business",
-          "pricePerSeat": "{price} per seat / month",
-          "seatsLine": "Seats paid: {paid}   Occupied: {occupied}   of them invitations: {invitations}",
-          "nextCharge": "Next charge: {date}",
-          "changeSeats": "Change seats",
-          "cancel": "Cancel subscription",
-          "resume": "Resume subscription",
-          "changeSeatsTrialHint": "Available after the subscription is activated — a trial sets its seats at checkout.",
-          "changeSeatsPastDueHint": "연체된 청구서를 결제한 후 이용할 수 있습니다 — 좌석 변경에는 활성 구독이 필요합니다.",
-          "cancelTrialHint": "Nothing to cancel yet — the trial ends on its own and no charge follows.",
-          "changeSeatsCancelPendingHint": "구독 취소가 예정된 동안에는 좌석을 변경할 수 없습니다. 먼저 구독을 재개하세요.",
-          "cancelPendingHint": "취소가 이미 예정되어 있습니다. 구독을 유지하려면 재개를 사용하세요."
-        },
-        "banners": {
-          "trialEnds": "Free trial ends {date}",
-          "trialEndsSoon": "Activate before {date}, or access will be restricted",
-          "activateNow": "Activate subscription now",
-          "pastDue": "Payment failed: {reason}. Access is kept until {date}",
-          "unpaid": "Access is restricted",
-          "payNow": "Pay now",
-          "updateCard": "Update card",
-          "payAndRestore": "결제하여 액세스 복원",
-          "cancelPending": "Subscription canceled. Access until {date}",
-          "resume": "Resume subscription",
-          "upgrade": "Upgrade now",
-          "canceled": "구독이 취소되었습니다 — 액세스가 제한됩니다",
-          "resubscribe": "구독 재개"
-        },
-        "pendingChange": {
-          "title": "{date}부터 좌석 변경 예정",
-          "description": "{date}부터 {planned}개 좌석이 청구됩니다.",
-          "cutoffWarning": "{planned}개 좌석을 예정했지만 {occupied}개가 사용 중입니다. 해제하지 않으면 {occupied}개가 청구됩니다.",
-          "cancelDecrease": "좌석 감소 취소"
-        },
-        "paymentMethods": {
-          "title": "Payment Methods",
-          "empty": "No payment methods yet — the first one is bound with the first payment.",
-          "detach": "Detach",
-          "replace": "Replace payment method",
-          "replaceHint": "The binding is confirmed without a charge; the new method becomes the default.",
-          "expiry": "until {value}",
-          "bindModal": {
-            "title": "결제 수단 변경",
-            "methodLabel": "결제 수단",
-            "options": {
-              "bank_card": "은행 카드",
-              "sbp": "SBP 계정"
-            },
-            "hints": {
-              "bank_card": "청구 없이 연결됩니다 — YooKassa 페이지에서 확인합니다.",
-              "sbp": "청구 없이 연결됩니다 — 은행 앱에서 확인합니다."
-            },
-            "back": "뒤로",
-            "continue": "계속"
-          },
-          "detachModal": {
-            "title": "결제 수단을 해제할까요?",
-            "bodyScheduled": "유일하게 등록된 결제 수단입니다. {date} 갱신 시 청구할 수단이 없어 14일 유예 기간이 시작되고 이후 접근이 차단됩니다.",
-            "bodyNoCharge": "유일하게 등록된 결제 수단입니다. 결제하려면 새 수단을 등록해야 합니다.",
-            "back": "뒤로",
-            "replace": "대신 교체",
-            "detach": "해제"
-          }
-        },
-        "account": {
-          "title": "Payer Details",
-          "kind": "Type",
-          "kindIndividual": "Individual",
-          "kindLegalEntity": "Legal entity",
-          "email": "Email (for receipts)",
-          "name": "Name",
-          "phone": "Phone",
-          "inn": "INN",
-          "kpp": "KPP",
-          "legalAddress": "Legal address",
-          "edit": "Edit",
-          "save": "Save",
-          "cancel": "Cancel"
-        },
-        "invoices": {
-          "title": "Invoice History",
-          "empty": "No invoices yet",
-          "checkSent": "Receipt sent to {email}",
-          "declined": "Declined",
-          "detail": "Invoice details",
-          "positions": "Positions",
-          "attempts": "Payment attempts",
-          "refunded": "Refunded {amount}",
-          "pay": "Pay",
-          "completePayment": "결제 완료하기",
-          "close": "Close",
-          "status": {
-            "paid": "Paid",
-            "open": "Awaiting payment",
-            "void": "Void",
-            "uncollectible": "Uncollectible",
-            "draft": "Draft",
-            "declined": "Declined",
-            "attemptSucceeded": "Paid",
-            "attemptCanceled": "Declined",
-            "attemptPending": "Pending"
-          }
-        },
-        "cancelModal": {
-          "title": "Cancel subscription",
-          "surveyLabel": "Why are you leaving?",
-          "reasonLabel": "Reason",
-          "otherPlaceholder": "Tell us more",
-          "accessUntil": "Access is kept until {date}. You can resume any time before that date without losing data.",
-          "back": "Back",
-          "continue": "Continue cancellation",
-          "reasons": {
-            "too_expensive": "너무 비쌈",
-            "missing_features": "기능 부족",
-            "switched_service": "다른 서비스로 이동",
-            "not_using": "사용하지 않음",
-            "technical_issues": "기술적 문제",
-            "temporary_pause": "일시 중지",
-            "other": "기타"
-          }
-        },
-        "refunds": {
-          "title": "Refund Requests",
-          "empty": "No refund requests",
-          "request": "Request a refund",
-          "reasonLabel": "Reason",
-          "commentLabel": "Comment",
-          "submit": "Submit request",
-          "amount": "Amount",
-          "status": "Status",
-          "number": "No.",
-          "created": "Created",
-          "reasons": {
-            "erroneousPayment": "잘못되거나 중복된 결제",
-            "serviceQuality": "서비스 품질 문제",
-            "other": "기타"
-          },
-          "cancelHint": "To cancel the service, use the subscription cancel — the access stays until the paid period ends, the period is not refunded.",
-          "sameMethodHint": "The refund goes to the original payment method. The crediting time depends on the bank — usually up to 10 business days."
-        },
-        "chargePending": {
-          "title": "Payment is processing",
-          "description": "The webhook may still be on its way. Refresh the page in a minute."
-        },
-        "toasts": {
-          "paid": "결제 완료",
-          "pmUpdated": "결제 수단이 업데이트되었습니다",
-          "accountSaved": "청구 정보가 저장되었습니다",
-          "cancelScheduled": "구독은 기간 종료 시 해지됩니다",
-          "resumed": "구독이 재개되었습니다",
-          "refundRequested": "환불 요청이 접수되었습니다",
-          "decreaseScheduled": "좌석 감소가 예약되었습니다",
-          "decreaseCanceled": "예정된 좌석 감소가 취소되었습니다",
-          "pmDetached": "결제 수단이 해제되었습니다",
-          "detachFailed": "결제 수단 해제에 실패했습니다",
-          "reactivateFailed": "결제를 시작하지 못했습니다",
-          "payInvoiceFailed": "결제를 시작하지 못했습니다.",
-          "resumeFailed": "구독을 재개하지 못했습니다."
-        },
-        "wizard": {
-          "step1Title": "Change subscription",
-          "step2Title": "Review your changes",
-          "currentCharge": "Charged {amount} per month",
-          "trialNoCharge": "Trial — the charge starts after conversion",
-          "planCard": "Business · monthly",
-          "seatsTitle": "Seats",
-          "occupiedNow": "Paid {paid}, occupied {occupied}",
-          "occupiedWarning": "{occupied, plural, one {# seat is} other {# seats are}} occupied. If they stay occupied by {date}, the new period bills {occupied} seats, not the {planned} you plan.",
-          "was": "Was",
-          "becomes": "Becomes",
-          "calculation": "Calculation",
-          "toPayNow": "To pay now",
-          "vatNote": "VAT is not charged",
-          "anchorNote": "Only the rest of the current period is charged. The next charge date does not change: {date} — then {amount} per month.",
-          "decreaseNote": "From {date} {planned} seats will be paid instead of {was}.",
-          "consent": "I agree to the subscription terms and recurring charges (required for auto-payments)",
-          "pay": "Pay {amount}",
-          "schedule": "Schedule",
-          "back": "Back",
-          "next": "Next: calculation",
-          "footerHint": "You can plan fewer seats than are occupied — if they are still occupied at the period end, the charge follows the occupancy.",
-          "paid": "Paid {amount}",
-          "seatsWithPrice": "{seats, plural, one {# seat} other {# seats}} · {amount} / month",
-          "trialBlocked": {
-            "title": "Seats change after activation",
-            "description": "A trial converts through the checkout: the payment activates the plan and sets its seats. This wizard opens right after."
-          },
-          "blocked": {
-            "title": "활성 구독에서만 좌석을 변경할 수 있습니다",
-            "description": "먼저 결제 문제를 해결하세요. 작업은 플랜 페이지의 배너에 있습니다. 구독이 다시 활성화되면 마법사가 열립니다.",
-            "cta": "플랜으로 돌아가기"
-          },
-          "blockedCancel": {
-            "title": "구독 취소가 예정되어 있습니다",
-            "description": "취소가 예정된 동안에는 좌석을 변경할 수 없습니다. 먼저 구독을 재개하세요. 버튼은 플랜 페이지의 배너에 있습니다."
-          },
-          "noChangeHint": "다른 좌석 수를 선택하세요 — 현재 수로는 아무것도 변경되지 않습니다.",
-          "cancelDecrease": "감소 취소",
-          "cancelDecreaseNote": "{planned}석으로의 감소가 이미 예정되어 있습니다 — 확인하면 취소되고 {was}석이 계속 결제됩니다."
-        },
-        "llm": {
-          "title": "LLM Packages",
-          "description": "A credit package for managed LLM · the usage is on the [Usage page]({usageUrl})",
-          "quantity": "Quantity",
-          "buy": "Buy · {amount}",
-          "trialHint": "Packages are available after the subscription activation",
-          "dunningHint": "Update the payment method first",
-          "cancelPending": "The subscription is canceling at the period end",
-          "canceled": "구독이 취소되었습니다",
-          "crediting": "The package will be credited within a minute"
-        },
-        "wallet": {
-          "balance": "LLM credit balance: {balance} of {granted}"
-        }
-      },
-      "declineReasons": {
-        "fallback": "결제가 완료되지 않았습니다. 다른 결제 수단을 시도하세요.",
-        "insufficient_funds": "잔액이 부족합니다. 계정을 충전하거나 다른 결제 수단을 사용하세요.",
-        "card_expired": "카드가 만료되었습니다. 새 카드를 등록하세요.",
-        "payment_method_restricted": "이 카드로는 거래할 수 없습니다. 은행에 문의하거나 다른 카드를 등록하세요.",
-        "permission_revoked": "정기 결제 권한이 취소되었습니다. 결제 수단을 다시 등록하세요.",
-        "issuer_unavailable": "은행이 일시적으로 이용할 수 없습니다. 나중에 다시 시도하거나 다른 결제 수단을 사용하세요.",
-        "payment_method_limit_exceeded": "결제 한도에 도달했습니다. 내일 다시 시도하거나 다른 결제 수단을 사용하세요.",
-        "3d_secure_failed": "3-D Secure 인증에 실패했습니다. 결제를 다시 시도하거나 은행에 문의하세요.",
-        "invalid_card_number": "카드 번호가 올바르지 않습니다. 정보를 확인하세요.",
-        "invalid_csc": "CVV/CVC 코드가 올바르지 않습니다. 정보를 확인하세요.",
-        "fraud_suspected": "보안 시스템에서 결제를 차단했습니다. 다른 결제 수단을 사용하세요.",
-        "country_forbidden": "이 국가에서 발급된 카드는 사용할 수 없습니다. 다른 카드를 사용하세요.",
-        "call_issuer": "은행에서 결제를 거절했습니다. 발급 은행에 문의하세요.",
-        "general_decline": "결제가 거절되었습니다. 다른 결제 수단을 시도하세요.",
-        "expired_on_confirmation": "결제 가능 시간이 만료되었습니다. 결제를 다시 시작하세요.",
-        "internal_timeout": "결제 서비스 오류가 발생했습니다. 다시 시도하세요.",
-        "identification_required": "ЮMoney 지갑 한도를 초과했습니다. 지갑을 확인하거나 다른 방법을 선택하세요."
       }
     },
     "chatPreferences": {
@@ -2479,9 +2523,10 @@
         "description": "세션 제목을 생성합니다. 빠르고 저렴한 모델이 적합합니다.",
         "title": "채팅 이름 지정 모델"
       },
-      "searchSelectionModel": {
-        "description": "검색된 문서를 선택하고 확인합니다. 빠르고 저렴한 모델은 검색 비용을 줄일 수 있지만 답변 품질에 영향을 줄 수 있습니다.",
-        "title": "검색 문서 선택 모델"
+      "searchDecisionModel": {
+        "description": "검색된 문서를 선택하고 추가할 컨텍스트의 양을 결정합니다. 판단 모델은 한 번의 호출로 순위를 매깁니다. 언어 모델은 이전처럼 선택합니다.",
+        "title": "검색 판단 모델",
+        "decisionSection": "판단 모델"
       },
       "taskModels": {
         "loadFailed": "작업 모델을 불러오지 못했습니다",
@@ -2662,7 +2707,7 @@
       "toasts": {
         "chatNamingUpdateFailed": "채팅 이름 생성 모델을 업데이트하지 못했습니다",
         "providerResolveFailed": "제공자를 확인할 수 없습니다",
-        "searchSelectionUpdateFailed": "검색 선택 모델을 업데이트하지 못했습니다",
+        "searchDecisionUpdateFailed": "검색 판단 모델을 업데이트하지 못했습니다",
         "settingsUpdateFailed": "설정을 업데이트하지 못했습니다",
         "systemPromptUpdateFailed": "시스템 프롬프트를 업데이트하지 못했습니다",
         "toolsUpdateFailed": "도구를 업데이트하지 못했습니다",
@@ -2892,7 +2937,8 @@
       },
       "manageMenu": {
         "delete": {
-          "label": "삭제"
+          "label": "커넥터 삭제",
+          "description": "인덱싱된 모든 문서를 영구적으로 제거합니다."
         },
         "reIndex": {
           "tooltip": {
@@ -2931,7 +2977,7 @@
         },
         "syncPermissions": {
           "label": "권한 동기화",
-          "description": "각 문서를 읽을 수 있는 사용자를 지금 소스에서 가져옵니다.",
+          "description": "소스에서 문서 권한을 가져옵니다.",
           "tooltip": {
             "syncing": "권한 동기화가 이미 대기 중이거나 실행 중입니다"
           }
@@ -3058,20 +3104,22 @@
         }
       },
       "statusCard": {
-        "indexingSpeed": "분당 {speed}개 문서",
-        "indexingSpeedTooltip": "커넥터 생성 이후 분당 인덱싱된 문서 수",
         "lastIndexed": {
           "value": "마지막 인덱싱 {when}"
         },
+        "deletionStarted": {
+          "value": "시작 {when}"
+        },
         "documents": {
           "totalLabel": "전체 인덱싱 완료 문서",
-          "recentLabel": "최근 처리된 문서",
-          "syncedPermissionsLabel": "동기화된 권한",
-          "syncedMembershipsLabel": "동기화된 그룹 멤버십"
+          "recentLabel": "최근에 처리된 문서",
+          "indexedLabel": "인덱싱된 문서"
         },
         "throughput": {
           "ariaLabel": "시간별 인덱싱된 문서",
           "tooltip": "{count, plural, one {문서 #개} other {문서 #개}}",
+          "lineTooltip": "{failures, plural, one {실패 #건} other {실패 #건}}, {errors, plural, one {오류 #건} other {오류 #건}}",
+          "barLabel": "{count, plural, one {문서 #개} other {문서 #개}}, {range}",
           "loadError": "차트를 불러올 수 없습니다.",
           "rangeFilter": "차트의 이 구간에 생성된 실행"
         },
@@ -3087,13 +3135,33 @@
         "title": "인덱싱 상태",
         "sync": {
           "permissionsTitle": "권한 동기화 상태",
-          "groupsTitle": "그룹 멤버십 동기화 상태",
           "last": "마지막 동기화 {when}",
           "never": "아직 동기화되지 않음",
-          "neverTooltip": "인덱싱된 문서는 권한이 동기화될 때까지 검색되지 않을 수 있습니다.",
-          "waitingForFirstIndex": "첫 인덱싱 대기 중"
+          "neverTooltip": "인덱싱된 문서는 권한이 동기화될 때까지 검색되지 않습니다.",
+          "waitingForFirstIndex": "첫 인덱싱 대기 중",
+          "docsLabel": "권한이 동기화된 문서",
+          "groupsLabel": "그룹 멤버십"
         },
-        "accessTitle": "커넥터 문서 액세스"
+        "actions": {
+          "showActivities": "활동 표시",
+          "hideActivities": "활동 숨기기",
+          "viewDetails": "세부 정보 보기",
+          "hideDetails": "세부 정보 숨기기",
+          "viewIndexingRun": "인덱싱 실행 보기",
+          "viewPruningRun": "정리 실행 보기",
+          "viewChecksRun": "검사 실행 보기"
+        },
+        "types": {
+          "count": "{count, plural, other {문서 유형}}",
+          "header": "문서 유형",
+          "indexed": "인덱싱됨",
+          "size": "크기",
+          "other": "기타",
+          "countWithSize": "{count} ({size})",
+          "bytes": "바이트",
+          "loadError": "문서 유형을 불러오지 못했습니다.",
+          "sizeValue": "{value} {unit}"
+        }
       },
       "toasts": {
         "completeReindexStarted": "전체 재인덱싱을 시작했습니다",
@@ -3223,6 +3291,7 @@
           "all": "모든 유형",
           "indexing": "문서 인덱스",
           "backfill": "문서 백필",
+          "retry": "문서 인덱스 - 재시도",
           "doc_permission_sync": "권한 동기화",
           "group_sync": "그룹 멤버십 동기화",
           "pruning": "문서 정리",
@@ -3230,9 +3299,10 @@
         },
         "detail": {
           "queued": "대기 중",
+          "starting": "동기화 시작 중",
           "running": "실행 중",
           "rate": "분당 {rate}개 문서",
-          "finished": "{time} ({duration})",
+          "runtime": "실행 시간 {duration}",
           "rateFinished": "분당 {rate}개 문서 ({duration})",
           "membershipRate": "{rate} 멤버십/분",
           "membershipRateFinished": "{rate} 멤버십/분 ({duration})"
@@ -3241,6 +3311,7 @@
           "stages": "단계별 지표 보기",
           "cancel": "취소",
           "logs": "로그 보기",
+          "noLogs": "기록된 로그 없음",
           "checks": "검사 결과 보기"
         },
         "warnings": {
@@ -3275,16 +3346,12 @@
           "skippedChecks": "{count, plural, one {검사 #개 건너뜀} other {검사 #개 건너뜀}}",
           "syncedDocs": "{count, plural, other {문서 #개 동기화됨}}"
         },
-        "search": {
-          "placeholder": "실행 오류 검색…"
-        },
         "window": {
           "label": "기간",
           "all": "전체 기간",
           "h1": "최근 1시간",
           "h24": "최근 24시간",
-          "d7": "최근 7일",
-          "d30": "최근 30일"
+          "d7": "최근 7일"
         },
         "statusGroups": {
           "label": "상태",
@@ -3295,14 +3362,13 @@
           "canceled": "취소됨"
         },
         "loadError": {
-          "title": "실행 목록을 불러오지 못했습니다."
+          "title": "실행 목록을 불러오지 못했습니다.",
+          "retry": "다시 시도"
         },
         "empty": {
           "title": "최근 인덱싱 실행이 없습니다",
           "filteredTitle": "이 필터와 일치하는 실행이 없습니다.",
           "pastRuns": "{count, plural, other {지난 실행 #개}}",
-          "view": "보기",
-          "viewAria": "{count, plural, other {지난 실행 #개 보기}}",
           "description": "실행은 백그라운드에서 예약되며 표시되기까지 잠시 걸릴 수 있습니다."
         },
         "units": "{count, plural, other {실행}}",
@@ -3337,15 +3403,24 @@
           "all": "전체 수준",
           "failures": "실패",
           "errors": "오류",
-          "other": "기타",
+          "running": "실행 중",
+          "success": "성공",
+          "canceled": "취소됨",
           "resolved": "해결됨",
-          "toggle": "필터"
+          "connectors": "커넥터",
+          "connectorsLoading": "커넥터 불러오는 중…",
+          "connectorsLoadError": "커넥터를 불러올 수 없습니다.",
+          "connectorsRetry": "다시 시도",
+          "toggleShow": "필터 표시",
+          "toggleHide": "필터 숨기기"
         },
         "groups": {
           "failures": "{count, plural, =0 {실패} other {실패 #개}}",
           "errors": "{count, plural, =0 {오류} other {오류 #개}}",
-          "other": "기타",
-          "resolved": "{count, plural, other {해결됨 #개}}"
+          "running": "실행 중 {count, number}개",
+          "resolved": "해결됨",
+          "success": "성공",
+          "canceled": "취소됨"
         },
         "title": {
           "indexing": {
@@ -3356,9 +3431,8 @@
             "errors": "오류와 함께 인덱싱 완료.",
             "resolved": "인덱싱 오류 해결됨.",
             "succeeded": "인덱싱이 성공적으로 완료됨.",
-            "queued": "인덱싱 대기 중.",
             "inProgress": "인덱싱 진행 중.",
-            "canceled": "인덱싱 중지됨."
+            "canceled": "인덱싱 취소됨."
           },
           "doc_permission_sync": {
             "failed": "권한 동기화 실패.",
@@ -3368,9 +3442,8 @@
             "errors": "오류와 함께 권한 동기화됨.",
             "resolved": "권한 동기화 오류 해결됨.",
             "succeeded": "권한 동기화가 성공적으로 완료됨.",
-            "queued": "권한 동기화 대기 중.",
             "inProgress": "권한 동기화 중.",
-            "canceled": "권한 동기화 중지됨."
+            "canceled": "권한 동기화 취소됨."
           },
           "group_sync": {
             "failed": "그룹 멤버십 동기화 실패.",
@@ -3380,9 +3453,8 @@
             "errors": "오류와 함께 그룹 멤버십 동기화됨.",
             "resolved": "그룹 멤버십 동기화 오류 해결됨.",
             "succeeded": "그룹 멤버십 동기화가 성공적으로 완료됨.",
-            "queued": "그룹 멤버십 동기화 대기 중.",
             "inProgress": "그룹 멤버십 동기화 중.",
-            "canceled": "그룹 동기화 중지됨."
+            "canceled": "그룹 동기화 취소됨."
           },
           "pruning": {
             "failed": "정리 실패.",
@@ -3392,9 +3464,8 @@
             "errors": "오류와 함께 정리 완료됨.",
             "resolved": "정리 오류 해결됨.",
             "succeeded": "정리가 성공적으로 완료됨.",
-            "queued": "정리 대기 중.",
             "inProgress": "정리 진행 중.",
-            "canceled": "정리 중지됨."
+            "canceled": "정리 취소됨."
           },
           "checks": {
             "failed": "커넥터 검사 실패.",
@@ -3404,9 +3475,8 @@
             "errors": "오류와 함께 커넥터 검사 완료됨.",
             "resolved": "커넥터 검사 오류 해결됨.",
             "succeeded": "커넥터 검사 통과.",
-            "queued": "커넥터 검사 대기 중.",
             "inProgress": "커넥터 검사 진행 중.",
-            "canceled": "커넥터 검사 중지됨."
+            "canceled": "커넥터 검사 취소됨."
           }
         },
         "description": {
@@ -3421,22 +3491,18 @@
           "stackTrace": "스택 트레이스",
           "indexing": "{count, plural, other {문서 #개 실패}}",
           "indexingItems": "{count, plural, other {항목 #개 실패}}",
-          "doc_permission_sync": "{count, plural, other {문서 #개의 권한 동기화 실패}}",
-          "group_sync": "{count, plural, other {그룹 #개 동기화 실패}}",
           "pruning": "{count, plural, one {문서 #개 실패} other {문서 #개 실패}}",
           "checks": "{count, plural, one {검사 #개 실패} other {검사 #개 실패}}",
+          "users": "{count, plural, one {사용자 #명 동기화 실패} other {사용자 #명 동기화 실패}}",
+          "groups": "{count, plural, one {그룹 #개 동기화 실패} other {그룹 #개 동기화 실패}}",
           "resolved": "해결됨",
-          "resolvedDocs": "{count, plural, other {항목 #개 해결됨}}",
           "superseded": "대체됨"
         },
         "more": "더 보기",
         "empty": {
           "title": "최근 활동이 없습니다",
-          "resolved": "해결된 실행이 없습니다",
-          "filtered": "이 검색과 일치하는 항목이 없습니다.",
-          "failures": "실패가 없습니다",
-          "errors": "오류가 없습니다",
-          "other": "다른 실행이 없습니다"
+          "past": "이전 활동",
+          "filtered": "이 검색과 일치하는 항목이 없습니다."
         },
         "loadError": {
           "title": "활동을 불러올 수 없습니다."
@@ -3444,19 +3510,32 @@
         "docs": {
           "title": "실패한 항목",
           "search": {
-            "placeholder": "항목 검색…"
+            "placeholder": "문서 검색…"
           },
-          "resolveAll": "모두 다시 시도",
-          "resolveAllTooltip": "이 실행에서 실패한 모든 문서를 다시 색인",
-          "resolveAllUnsupported": "이 커넥터는 개별 문서를 다시 색인할 수 없습니다. 다시 시도하려면 커넥터를 다시 색인하세요.",
-          "resolveOne": "이 문서 다시 시도",
-          "retry": "{count, plural, other {문서 #개 다시 시도}}",
+          "resolveAll": "모든 문서 재시도",
+          "resolveOne": "문서 재시도",
+          "resolveWithoutRetry": "재시도 없이 해결",
           "more": "더 보기",
           "less": "접기",
           "unknownDocument": "알 수 없는 문서",
-          "empty": "미해결 오류가 없습니다",
+          "empty": "실패한 문서가 없습니다",
           "loadError": "실패한 항목을 불러올 수 없습니다.",
-          "open": "문서 열기"
+          "open": "문서 열기",
+          "resolvedGroup": "해결된 오류",
+          "resolvedWithoutRetry": "재시도 없이 해결됨",
+          "resolvedByLaterRun": "이후 실행에서 해결됨"
+        },
+        "syncErrors": {
+          "users": {
+            "title": "실패한 사용자",
+            "search": "사용자 검색…",
+            "empty": "실패한 사용자가 없습니다"
+          },
+          "groups": {
+            "title": "실패한 그룹",
+            "search": "그룹 검색…",
+            "empty": "실패한 그룹이 없습니다"
+          }
         },
         "trace": {
           "header": "스택 트레이스 • 실행 ID: {id}",
@@ -3464,17 +3543,18 @@
           "runId": "실행 ID: {id}"
         },
         "actions": {
-          "resolve": "해결"
+          "resolve": "해결",
+          "resolveWithoutRetry": "재시도 없이 해결",
+          "retryDocs": "문서 재시도"
         },
         "resolveAll": {
-          "button": "표시된 항목 모두 해결",
-          "title": "표시된 실행을 모두 해결할까요?",
-          "description": "현재 필터와 일치하는 {count, plural, other {실행 #개}}를 해결됨으로 표시합니다. 상태는 그대로 유지되며 해결됨 아래로 이동합니다.",
-          "fleetDescription": "관리 권한이 있는 커넥터에서 현재 필터와 일치하는 {count, plural, other {실행 #개}}를 해결됨으로 표시합니다. 상태는 그대로 유지되며 해결됨 아래로 이동합니다.",
+          "button": "모두 해결",
+          "title": "표시된 활동 모두 해결",
+          "body": "{count, plural, other {현재 필터와 일치하는 활동 #개({failures}, {errors})를 해결합니다. Yahont는 실패한 항목을 재시도하지 않습니다. 활동은 상태를 유지한 채 해결됨으로 이동합니다.}}",
+          "body2": "아직 실행 중인 실행은 새 오류를 보고할 수 있으며, 이 오류는 다시 열린 상태로 표시됩니다. 해결된 문서는 나중에 실패한 문서 목록에서 재시도할 수 있습니다.",
+          "failures": "{count, plural, =0 {실패 없음} other {실패 #개}}",
+          "errors": "{count, plural, =0 {오류가 있는 실행 없음} other {오류가 있는 실행 #개}}",
           "confirm": "모두 해결"
-        },
-        "resolved": {
-          "label": "해결됨"
         }
       },
       "stageDetails": {
@@ -3486,10 +3566,22 @@
         "calls": "배치",
         "averageTime": "평균 시간",
         "maxTime": "최대 시간",
+        "noDocs": "인덱싱을 완료한 문서가 없습니다",
+        "laterCanceled": "이후 단계가 취소됨",
+        "retry": "다시 시도",
         "uneven": {
           "tooltip": "이 단계의 배치 시간 편차가 큽니다"
         },
         "close": "단계 세부 정보 닫기"
+      },
+      "tabs": {
+        "configurations": "커넥터 구성",
+        "indexing": "인덱싱",
+        "indexingDisabled": "첫 실행이 시작되면 사용할 수 있습니다."
+      },
+      "indexingTab": {
+        "chartHeading": "문서 인덱싱",
+        "runsHeading": "인덱싱 실행"
       }
     },
     "connectorTitle": {
@@ -3989,6 +4081,64 @@
         "placeholder": "목록에서 {label} 선택 또는 입력"
       },
       "connectors": {
+        "mailru_mail": {
+          "description": "Mail.ru 커넥터 구성",
+          "fields": {
+            "mailboxes": {
+              "description": "인덱싱할 폴더(예: INBOX, Sent). 비워 두면 스팸과 휴지통을 제외한 모든 폴더를 인덱싱합니다.",
+              "label": "폴더"
+            }
+          }
+        },
+        "s3_compatible": {
+          "description": "S3 호환 스토리지 커넥터 구성",
+          "fields": {
+            "addressing_style": {
+              "description": "auto, path 또는 virtual. 스토리지에 특정 값이 필요하지 않으면 auto로 두세요.",
+              "label": "버킷 주소 지정"
+            },
+            "bucket_name": {
+              "label": "버킷 이름"
+            },
+            "bucket_type": {
+              "label": "버킷 유형"
+            },
+            "endpoint_url": {
+              "description": "스토리지 API 주소입니다. 제공업체별 주소:\nYandex Object Storage: `https://storage.yandexcloud.net`\nVK Cloud: `https://hb.ru-msk.vkcloud-storage.ru`\nSelectel: `https://s3.ru-1.storage.selcloud.ru`(버킷 풀에 따라 `ru-7`, `gis-1`)\nCloud.ru: `https://s3.cloud.ru`\nTimeweb Cloud: `https://s3.twcstorage.ru`\n자체 서버(MinIO 등): 서버 주소.",
+              "label": "API 엔드포인트"
+            },
+            "prefix": {
+              "label": "접두사"
+            },
+            "region_name": {
+              "description": "스토리지 리전입니다. 예: Yandex Object Storage의 ru-central1. 대부분의 자체 호스팅 서버(MinIO 등)에는 필요하지 않습니다.",
+              "label": "리전"
+            }
+          }
+        },
+        "yandex_disk": {
+          "description": "Yandex Disk 커넥터 구성",
+          "fields": {
+            "max_file_size_mb": {
+              "description": "이보다 큰 파일은 건너뜁니다. 1~100MB.",
+              "label": "최대 파일 크기(MB)"
+            },
+            "root_path": {
+              "description": "Disk 루트부터의 폴더 경로로, Disk에 표시된 이름 그대로 입력합니다(예: Documents/Contracts). 브라우저의 폴더 주소를 붙여 넣어도 됩니다. 비워 두면 공유 폴더를 포함해 Disk 전체를 인덱싱합니다.",
+              "label": "폴더",
+              "placeholder": "Documents/Contracts"
+            }
+          }
+        },
+        "yandex_mail": {
+          "description": "Yandex Mail 커넥터 구성",
+          "fields": {
+            "mailboxes": {
+              "description": "인덱싱할 폴더(예: INBOX, Sent). 비워 두면 스팸과 휴지통을 제외한 모든 폴더를 인덱싱합니다.",
+              "label": "폴더"
+            }
+          }
+        },
         "shared": {
           "fields": {
             "include_attachments": {
@@ -4832,64 +4982,6 @@
         "dropbox": {
           "description": "Dropbox 커넥터 구성"
         },
-        "s3_compatible": {
-          "description": "S3 호환 스토리지 커넥터 구성",
-          "fields": {
-            "endpoint_url": {
-              "label": "API 엔드포인트",
-              "description": "스토리지 API 주소입니다. 제공업체별 주소:\nYandex Object Storage: `https://storage.yandexcloud.net`\nVK Cloud: `https://hb.ru-msk.vkcloud-storage.ru`\nSelectel: `https://s3.ru-1.storage.selcloud.ru`(버킷 풀에 따라 `ru-7`, `gis-1`)\nCloud.ru: `https://s3.cloud.ru`\nTimeweb Cloud: `https://s3.twcstorage.ru`\n자체 서버(MinIO 등): 서버 주소."
-            },
-            "bucket_name": {
-              "label": "버킷 이름"
-            },
-            "region_name": {
-              "label": "리전",
-              "description": "스토리지 리전입니다. 예: Yandex Object Storage의 ru-central1. 대부분의 자체 호스팅 서버(MinIO 등)에는 필요하지 않습니다."
-            },
-            "prefix": {
-              "label": "접두사"
-            },
-            "bucket_type": {
-              "label": "버킷 유형"
-            },
-            "addressing_style": {
-              "label": "버킷 주소 지정",
-              "description": "auto, path 또는 virtual. 스토리지에 특정 값이 필요하지 않으면 auto로 두세요."
-            }
-          }
-        },
-        "yandex_mail": {
-          "description": "Yandex Mail 커넥터 구성",
-          "fields": {
-            "mailboxes": {
-              "label": "폴더",
-              "description": "인덱싱할 폴더(예: INBOX, Sent). 비워 두면 스팸과 휴지통을 제외한 모든 폴더를 인덱싱합니다."
-            }
-          }
-        },
-        "yandex_disk": {
-          "description": "Yandex Disk 커넥터 구성",
-          "fields": {
-            "root_path": {
-              "label": "폴더",
-              "description": "Disk 루트부터의 폴더 경로로, Disk에 표시된 이름 그대로 입력합니다(예: Documents/Contracts). 브라우저의 폴더 주소를 붙여 넣어도 됩니다. 비워 두면 공유 폴더를 포함해 Disk 전체를 인덱싱합니다.",
-              "placeholder": "Documents/Contracts"
-            },
-            "max_file_size_mb": {
-              "label": "최대 파일 크기(MB)",
-              "description": "이보다 큰 파일은 건너뜁니다. 1~100MB."
-            }
-          }
-        },
-        "mailru_mail": {
-          "description": "Mail.ru 커넥터 구성",
-          "fields": {
-            "mailboxes": {
-              "label": "폴더",
-              "description": "인덱싱할 폴더(예: INBOX, Sent). 비워 두면 스팸과 휴지통을 제외한 모든 폴더를 인덱싱합니다."
-            }
-          }
-        },
         "s3": {
           "description": "S3 커넥터 구성",
           "fields": {
@@ -4905,6 +4997,23 @@
             },
             "bucket_type": {
               "label": "버킷 유형"
+            }
+          }
+        },
+        "azure_datalake": {
+          "description": "Azure Data Lake Storage 커넥터 구성",
+          "fields": {
+            "account_name": {
+              "label": "스토리지 계정 이름",
+              "description": "스토리지 계정의 이름(예: contosodata). 계정에 계층 구조 네임스페이스가 있어야 합니다."
+            },
+            "container_name": {
+              "label": "컨테이너 이름",
+              "description": "인덱싱할 컨테이너(파일 시스템)입니다."
+            },
+            "path_prefix": {
+              "label": "경로 접두사",
+              "description": "컨테이너의 디렉터리(예: reports/2026). 전체 컨테이너를 인덱싱하려면 비워 두세요."
             }
           }
         },
@@ -5478,6 +5587,9 @@
         "confirmTitle": "*{name}* 삭제"
       },
       "displayNames": {
+        "appPassword": "앱 비밀번호",
+        "mailLogin": "로그인",
+        "oauthToken": "OAuth 토큰",
         "accessKeyId": "{source} 액세스 키 ID",
         "secretAccessKey": "{source} 시크릿 액세스 키",
         "accountId": "{source} 계정 ID",
@@ -5496,9 +5608,6 @@
         "botToken": "{source} 봇 토큰",
         "username": "{source} 사용자 이름",
         "apiUsername": "{source} API 사용자 이름",
-        "mailLogin": "로그인",
-        "oauthToken": "OAuth 토큰",
-        "appPassword": "앱 비밀번호",
         "userEmail": "{source} 사용자 이메일",
         "accountEmail": "{source} 계정 이메일",
         "password": "{source} 비밀번호",
@@ -5513,6 +5622,8 @@
         "integrationToken": "{source} 통합 토큰",
         "accessKey": "{source} 액세스 키",
         "accessKeySecret": "{source} 액세스 키 시크릿",
+        "storageAccountName": "스토리지 계정 이름",
+        "accountKey": "{source} 계정 키",
         "key": "{source} 키",
         "secret": "{source} 시크릿",
         "roleArn": "{source} 역할 ARN",
@@ -5528,17 +5639,18 @@
         "personalAccessToken": "개인 액세스 토큰"
       },
       "hints": {
-        "boxUserEmail": "선택 사항입니다. 대신 접근할 Box 사용자입니다.",
-        "yandexMailLogin": "@yandex.ru 주소는 @ 앞부분을 입력합니다. 자체 도메인 메일은 전체 주소를 입력합니다.",
-        "yandexMailAppPassword": "Yandex ID → 앱 비밀번호 → 메일에서 만듭니다. Yandex Mail 설정의 메일 클라이언트에서 IMAP 접근과 앱 비밀번호를 허용하세요.",
-        "yandexDiskToken": "oauth.yandex.ru에서 \"Read all of Disk\"(cloud_api:disk.read) 권한으로 앱을 등록한 뒤 그 앱의 OAuth 토큰을 발급하세요. Yandex가 토큰을 거부하면 새 토큰을 발급하세요.",
-        "mailruMailLogin": "전체 주소입니다(예: name@mail.ru).",
         "mailruMailAppPassword": "설정 → 모든 설정 → 보안 → 외부 앱용 비밀번호에서 만듭니다. 일반 메일 비밀번호는 사용할 수 없습니다.",
+        "mailruMailLogin": "전체 주소입니다(예: name@mail.ru).",
+        "yandexDiskToken": "oauth.yandex.ru에서 \"Read all of Disk\"(cloud_api:disk.read) 권한으로 앱을 등록한 뒤 그 앱의 OAuth 토큰을 발급하세요. Yandex가 토큰을 거부하면 새 토큰을 발급하세요.",
+        "yandexMailAppPassword": "Yandex ID → 앱 비밀번호 → 메일에서 만듭니다. Yandex Mail 설정의 메일 클라이언트에서 IMAP 접근과 앱 비밀번호를 허용하세요.",
+        "yandexMailLogin": "@yandex.ru 주소는 @ 앞부분을 입력합니다. 자체 도메인 메일은 전체 주소를 입력합니다.",
+        "boxUserEmail": "선택 사항입니다. 대신 접근할 Box 사용자입니다.",
         "githubBaseUrl": "선택 사항입니다. 서버 호스트를 입력하세요(예: https://github.example.com). github.com을 사용하려면 비워 두세요.",
         "gongBaseUrl": "선택 사항입니다. 미국 외 지역의 데이터는 해당 리전의 호스트를 입력하세요(예: https://[region].api.gong.io).",
         "jiraUserEmail": "Jira Cloud에 필요합니다.",
         "lumappsServiceUser": "대신 인덱싱할 사용자입니다.",
         "youtrackToken": "인덱싱할 모든 프로젝트를 읽을 수 있는 YouTrack 사용자의 영구 토큰입니다. YouTrack 프로필의 계정 보안에서 만드세요.",
+        "azureDatalakeAccountKey": "Azure Portal에서 스토리지 계정을 열고 보안 + 네트워킹, 액세스 키를 차례로 엽니다.",
         "outlineBaseUrl": "예: https://app.getoutline.com 또는 자체 호스팅 URL.",
         "pfxFile": "앱 등록의 개인 키가 포함된 `.pfx` 파일을 업로드하세요. 10KB 미만이어야 합니다.",
         "testrailBaseUrl": "예: https://yourcompany.testrail.io.",
@@ -5551,6 +5663,7 @@
           "certificateAuthentication": "인증서 인증",
           "certificate": "인증서",
           "accessKeyAndSecret": "액세스 키 및 시크릿",
+          "accountKey": "계정 키",
           "iamRole": "IAM 역할",
           "assumeRole": "역할 수임",
           "serviceAccount": "서비스 계정",
@@ -5563,6 +5676,9 @@
           "teamsCertificate": "커넥터가 앱 등록에 업로드된 인증서로 로그인합니다. 클라이언트 ID, 디렉터리 ID, PFX 번들과 그 비밀번호를 입력하세요. 첨부 파일 포함에 필요하며, 이 기능은 SharePoint에서 채널 파일과 해당 열람자를 읽습니다.",
           "outlookClientSecret": "커넥터가 앱 등록의 클라이언트 시크릿으로 로그인합니다. 클라이언트 ID, 디렉터리 ID, 시크릿을 입력하세요.",
           "outlookCertificate": "커넥터가 앱 등록에 업로드된 인증서로 로그인합니다. 클라이언트 ID, 디렉터리 ID, PFX 번들과 그 비밀번호를 입력하세요.",
+          "azureDatalakeClientSecret": "커넥터는 앱 등록의 클라이언트 암호로 로그인합니다. 클라이언트 ID, 디렉터리 ID, 암호를 입력하세요. 컨테이너에서 앱에 Storage Blob Data Reader 역할을 부여하세요.",
+          "azureDatalakeCertificate": "커넥터는 앱 등록에 업로드된 인증서로 로그인합니다. 클라이언트 ID, 디렉터리 ID, PFX 번들과 그 암호를 입력하세요. 컨테이너에서 앱에 Storage Blob Data Reader 역할을 부여하세요.",
+          "azureDatalakeAccountKey": "커넥터는 스토리지 계정의 키로 각 요청에 서명합니다. 계정 이름과 액세스 키 중 하나를 입력하세요.",
           "s3AssumeRole": "이 모드를 선택하면 Amazon EC2 인스턴스가 기존 역할을 수임하여 S3에 액세스합니다. 추가 자격 증명은 필요하지 않습니다."
         }
       },
@@ -6131,6 +6247,9 @@
         },
         "uploaded": {
           "label": "{count, plural, one {파일 #개 업로드됨} other {파일 #개 업로드됨}}"
+        },
+        "uploadedWithWarning": {
+          "label": "{count, plural, one {파일 #개 업로드됨} other {파일 #개 업로드됨}}, 불완전: {error}"
         }
       },
       "sensitiveWarning": {
@@ -6540,13 +6659,6 @@
           "title": "그룹 권한"
         }
       },
-      "permissionsChanged": {
-        "description": "{appName}는 그룹 기반 권한을 사용합니다. 접근 권한은 그룹별로 설정하므로, 사용자의 권한은 그 사용자가 속한 모든 그룹의 권한을 합친 것입니다.",
-        "learnMore": {
-          "label": "자세히 알아보기"
-        },
-        "title": "그룹 기반 권한"
-      },
       "sharedResources": {
         "agent": {
           "description": "에이전트"
@@ -6596,28 +6708,7 @@
         }
       },
       "tokenLimits": {
-        "addLimit": {
-          "label": "한도 추가"
-        },
-        "costLimit": {
-          "header": "비용 한도",
-          "placeholder": "비용 한도",
-          "unit": "(USD)"
-        },
-        "disabledTooltip": "Token 사용량 제한은 [Yahont 엔터프라이즈 버전](/admin/billing)에서만 사용할 수 있습니다.",
-        "section": {
-          "description": "이 그룹이 지정된 기간 동안 사용할 수 있는 token 수를 제한합니다.",
-          "title": "Token 사용량 제한"
-        },
-        "timeWindow": {
-          "header": "시간 범위",
-          "unit": "(UTC 기준 일수)"
-        },
-        "tokenLimit": {
-          "header": "Token 한도",
-          "placeholder": "Token 한도(천 단위)",
-          "unit": "(천 단위)"
-        }
+        "disabledTooltip": "Token 사용량 제한은 [Yahont 엔터프라이즈 버전](/admin/billing)에서만 사용할 수 있습니다."
       },
       "builtIn": {
         "admin": {
@@ -6628,9 +6719,6 @@
           "name": "기본",
           "description": "기본 권한을 가진 모든 사용자의 기본 그룹입니다."
         }
-      },
-      "placeholders": {
-        "tokenBudget": "1"
       }
     },
     "hooks": {
@@ -6910,11 +6998,29 @@
       }
     },
     "imageGeneration": {
+      "providerGroups": {
+        "worksInRussia": {
+          "title": "{name} — VPN 없이 러시아에서 사용 가능"
+        }
+      },
+      "availableModels": {
+        "description": "연결된 LLM 공급자의 이미지 모델입니다. 채팅에서 사용하려면 연결하세요.",
+        "title": "사용 가능한 모델"
+      },
       "configureSuccess": {
         "message": "제공업체를 설정했습니다"
       },
+      "connectButton": {
+        "label": "연결"
+      },
+      "connectedModels": {
+        "title": "연결된 모델"
+      },
       "deselectError": {
         "message": "선택 해제에 실패했습니다"
+      },
+      "disconnectButton": {
+        "ariaLabel": "{title} 연결 해제"
       },
       "disconnectError": {
         "message": "연결 해제에 실패했습니다"
@@ -6932,6 +7038,9 @@
         "header": {
           "description": "이 제공업체에 저장된 자격 증명을 삭제합니다.",
           "title": "*{title}* 연결 해제"
+        },
+        "linkedHeader": {
+          "description": "LLM 공급자와 해당 자격 증명은 연결된 상태로 유지됩니다."
         },
         "noDefaultOption": {
           "description": "(이미지 생성 비활성화)",
@@ -6954,10 +7063,16 @@
       "disconnectSuccess": {
         "message": "{title} 연결을 해제했습니다"
       },
+      "editButton": {
+        "ariaLabel": "{title} 편집"
+      },
       "emptyState": {
         "title": "채팅에서 사용할 이미지 생성 모델을 연결하세요."
       },
       "form": {
+        "gatewayApiKey": {
+          "idle": "{gateway} <link>API 키</link>를 입력하세요."
+        },
         "apiKey": {
           "idle": "API 키를 입력하세요.",
           "label": "API 키",
@@ -7005,9 +7120,6 @@
         "editHeader": {
           "title": "{title} 편집"
         },
-        "gatewayApiKey": {
-          "idle": "{gateway} <link>API 키</link>를 입력하세요."
-        },
         "loading": {
           "placeholder": "불러오는 중..."
         },
@@ -7035,19 +7147,38 @@
         "description": "채팅 내 이미지 생성 설정입니다.",
         "title": "이미지 생성"
       },
+      "linkError": {
+        "message": "모델을 연결하지 못했습니다"
+      },
+      "linkSuccess": {
+        "message": "{title} 연결됨"
+      },
+      "linkedModel": {
+        "description": "{provider}에서 제공"
+      },
       "loadError": {
         "message": "구성을 불러오지 못했습니다. 페이지를 새로고침하세요."
       },
       "model": {
         "description": "채팅에서 이미지를 생성할 모델을 선택하세요.",
+        "placeholder": "기본 모델 선택",
         "title": "이미지 생성 모델"
       },
-      "providerGroups": {
-        "worksInRussia": {
-          "title": "{name} — VPN 없이 러시아에서 사용 가능"
-        }
+      "modelFilter": {
+        "all": "전체",
+        "recommended": "추천"
+      },
+      "noImageModels": {
+        "description": "언어 모델 페이지에서 이미지 모델을 제공하는 LLM 공급자를 연결하세요. 연결된 공급자의 모든 모델을 보려면 전체 탭을 여세요.",
+        "title": "사용 가능한 이미지 모델이 없습니다"
       },
       "providers": {
+        "gemini31FlashImage": {
+          "description": "Gemini 3.1 Flash Image(Nano Banana 2): 빠른 이미지 생성과 편집, 이미지 속 텍스트 표현에 강합니다."
+        },
+        "geminiNanoBanana21": {
+          "description": "Google Nano Banana 2.1: 텍스트와 참조 이미지로 이미지를 생성하고 편집합니다."
+        },
         "azureGptImage1": {
           "description": "Microsoft Azure에서 호스팅되는 GPT Image 1 이미지 생성 모델입니다."
         },
@@ -7071,12 +7202,6 @@
         },
         "gemini3ProImagePreview": {
           "description": "Google Cloud에서 2026년 7월 17일에 지원을 종료합니다. Gemini 3 Pro Image로 전환하세요."
-        },
-        "gemini31FlashImage": {
-          "description": "Gemini 3.1 Flash Image(Nano Banana 2): 빠른 이미지 생성과 편집, 이미지 속 텍스트 표현에 강합니다."
-        },
-        "geminiNanoBanana21": {
-          "description": "Google Nano Banana 2.1: 텍스트와 참조 이미지로 이미지를 생성하고 편집합니다."
         },
         "openaiGptImage1": {
           "description": "프롬프트 준수도가 높은 OpenAI의 강력한 이미지 생성 모델입니다."
@@ -7332,11 +7457,6 @@
           "description": "{appName}가 {provider} 프록시에서 이 모델에 연결합니다."
         }
       },
-      "maxImageSize": {
-        "description": "이 크기를 초과하는 이미지는 리소스 사용을 제한하기 위해 건너뜁니다.",
-        "suffix": "(MB)",
-        "title": "분석할 최대 이미지 크기"
-      },
       "modal": {
         "cancelButton": {
           "label": "취소"
@@ -7367,7 +7487,6 @@
           "tag": "GPU 권장"
         },
         "legacy": {
-          "tag": "레거시",
           "tooltip": "이 모델은 새 인덱스에 선택할 수 없습니다. 모델을 변경하기 전까지는 계속 작동합니다."
         },
         "selectButton": {
@@ -7382,11 +7501,6 @@
         "addCustomModel": {
           "label": "사용자 지정 모델 추가"
         },
-        "bringYourOwn": {
-          "cloudDescription": "LiteLLM 프록시, Azure OpenAI 배포 또는 Bifrost 게이트웨이를 연결합니다. 모델 이름은 직접 입력합니다. LiteLLM과 Azure는 차원도 입력합니다.",
-          "selfHostedDescription": "위 목록에 없는 Hugging Face 임베딩 모델을 실행합니다. 모델 이름, 차원, 접두사는 직접 입력합니다.",
-          "title": "고급: 자체 모델 또는 프록시 사용"
-        },
         "cloudTab": {
           "label": "클라우드 기반"
         },
@@ -7394,6 +7508,7 @@
           "title": "사용자 지정 embedding 모델을 설정하세요."
         },
         "customModels": {
+          "hint": "[Hugging Face](https://huggingface.co/models?library=sentence-transformers&sort=trending)에서 제공되는 [SentenceTransformers](https://www.sbert.net/) 호환 모델을 사용하세요. {appName}이(가) 셀프 호스팅을 위해 모델을 다운로드합니다. 호환성은 보장되지 않습니다.",
           "title": "사용자 지정 모델"
         },
         "foldModels": {
@@ -7424,10 +7539,21 @@
       "multipass": {
         "description": "문서를 다양한 크기의 청크로 인덱싱하여 관련 소스를 더 정확하게 찾습니다.",
         "disabledTooltip": "멀티패스 인덱싱은 일시적으로 사용할 수 없으며 추후 제공될 예정입니다.",
-        "tag": {
-          "label": "일시적으로 사용 불가"
-        },
         "title": "멀티패스 인덱싱"
+      },
+      "openaiCompatible": {
+        "apiUrl": {
+          "description": "OpenAI 호환 엔드포인트의 기본 URL입니다(예: http://localhost:8000/v1). {appName}이(가) /embeddings 경로를 추가합니다.",
+          "title": "API 기본 URL"
+        },
+        "modelName": {
+          "description": "{appName}이(가) OpenAI 호환 엔드포인트의 이 모델에 연결합니다."
+        },
+        "reducedDimension": {
+          "description": "더 짧은 벡터를 요청합니다. Matryoshka Representation Learning으로 학습된 모델만 지원합니다. 짧은 벡터는 저장 공간을 덜 쓰고 검색이 더 빠릅니다. 모델의 전체 크기를 사용하려면 비워 두세요.",
+          "placeholder": "예: 1024",
+          "title": "임베딩 차원"
+        }
       },
       "progressBanner": {
         "attentionButton": {
@@ -7555,6 +7681,7 @@
         "modelDimPositive": "양의 정수여야 합니다",
         "modelDimRequired": "모델 차원은 필수입니다",
         "modelNameRequired": "모델 이름은 필수입니다",
+        "reducedDimensionTooLarge": "모델 차원보다 작아야 합니다",
         "serviceAccountJsonInvalid": "유효한 Google 서비스 계정 JSON 파일이어야 합니다",
         "serviceAccountJsonRequired": "서비스 계정 JSON은 필수입니다",
         "targetUrlRequired": "대상 URL은 필수입니다",
@@ -7563,6 +7690,7 @@
       },
       "vectorQuantization": {
         "description": "문서 벡터를 더 적은 비트로 저장하여 벡터 검색의 메모리 사용량을 줄입니다. 비트 수가 적을수록 검색 품질이 낮아질 수 있습니다. 이 설정만 변경하면 저장된 벡터로 인덱스를 다시 구축하며, 다시 임베딩하지 않습니다.",
+        "needsVersion": "OpenSearch {version} 이상 필요",
         "none": {
           "description": "32비트 전체 정밀도.",
           "label": "없음"
@@ -7575,7 +7703,8 @@
           "description": "벡터 검색 메모리 사용량 약 4배 감소. 검색 품질 저하가 거의 없습니다.",
           "label": "7비트"
         },
-        "title": "벡터 양자화"
+        "title": "벡터 양자화",
+        "unsupportedTooltip": "이 클러스터는 OpenSearch {current}을(를) 실행 중입니다. 이 수준을 사용하려면 OpenSearch를 {version} 이상으로 업그레이드하세요."
       },
       "wontPortConsentModal": {
         "title": "{count, plural, one {이 커넥터는 삭제됩니다} other {이 # 개의 커넥터는 삭제됩니다}}",
@@ -7619,11 +7748,11 @@
             "off": "검색 인덱스의 모든 청크에 커넥터 ID가 있습니다. 검색은 문서 액세스 목록을 사용합니다. 커넥터 수준 액세스는 꺼져 있습니다.",
             "shadow": "검색 인덱스의 모든 청크에 커넥터 ID가 있습니다. 검색은 문서 액세스 목록을 사용하고 커넥터 수준 액세스와 비교합니다."
           },
-          "title": "커넥터 액세스 업데이트 완료"
+          "title": "커넥터 액세스 업데이트 완료."
         },
         "notStarted": {
           "description": "백그라운드 작업이 검색 인덱스의 기존 청크에 커넥터 ID를 추가합니다. 몇 분 안에 시작됩니다.",
-          "title": "커넥터 액세스 업데이트가 시작되지 않았습니다"
+          "title": "커넥터 액세스 업데이트가 시작되지 않았습니다."
         },
         "progress": {
           "ariaLabel": "커넥터 액세스 업데이트 진행률"
@@ -7664,7 +7793,7 @@
         },
         "loadError": {
           "description": "페이지를 새로 고쳐 다시 시도하세요.",
-          "title": "커넥터 액세스 업데이트를 불러올 수 없습니다"
+          "title": "커넥터 액세스 업데이트를 불러올 수 없습니다."
         }
       },
       "embeddingRateLimit": {
@@ -7672,18 +7801,14 @@
         "description": "인덱싱이 일정 시간 동안 보내는 임베딩 요청 수를 모든 인덱싱 워커에 걸쳐 제한합니다. 한도에 도달하면 인덱싱은 실패하지 않고 대기한 후 다시 시도하므로 워커는 새 작업을 덜 가져갑니다. 배치는 너무 오래 기다린 경우에만 실패합니다. 검색 쿼리는 제한되지 않습니다.",
         "requests": {
           "title": "시간 범위당 요청 수",
-          "description": "비워 두면 한도가 없습니다.",
-          "placeholder": "한도 없음"
+          "description": "인덱싱이 한 시간 범위 동안 보낼 수 있는 임베딩 요청의 최대 개수입니다. 비워 두면 한도가 없습니다.",
+          "placeholder": "한도 없음",
+          "suffix": "요청"
         },
         "period": {
           "title": "시간 범위 길이",
-          "description": "예: 분당 한도는 60.",
-          "suffix": "(초)"
-        },
-        "restoreDefault": "기본값 복원",
-        "validation": {
-          "requests": "1부터 {max, number}까지의 정수를 입력하거나, 한도를 없애려면 비워 두세요.",
-          "period": "1부터 {max, number}까지의 정수 초를 입력하세요."
+          "description": "한 시간 범위의 길이입니다. 분당 한도를 두려면 60을 입력하세요.",
+          "suffix": "초"
         },
         "toasts": {
           "failed": "요청 한도를 저장하지 못했습니다."
@@ -7694,37 +7819,26 @@
       }
     },
     "indexing": {
+      "addConnector": "커넥터 추가",
       "connectorCreated": {
         "toast": "커넥터를 생성했습니다"
       },
       "overview": {
-        "connectors": {
-          "caption": "인덱싱 중 / 활성",
-          "label": "커넥터"
-        },
-        "documents": {
-          "caption": "인덱스에 있음",
-          "label": "문서",
-          "tooltip": "각 커넥터의 문서 수를 더하므로 두 커넥터에 있는 문서는 두 번 계산됩니다."
-        },
-        "ratio": {
-          "whole": "/ {whole}"
-        },
-        "loadError": "개요를 불러올 수 없습니다.",
-        "processed": {
-          "caption": "기간 내 처리됨",
-          "label": "문서",
-          "tooltip": "추정치입니다. 각 실행의 수는 실행 시간 전체에 고르게 나누어집니다. 문서는 실행이 처리할 때마다 계산되며 실패한 문서도 포함되므로 인덱스에 있는 문서 수보다 많을 수 있습니다."
-        }
+        "activeConnectors": "활성 커넥터",
+        "pausedConnectors": "일시 중지된 커넥터",
+        "indexingConnectors": "인덱싱 중인 커넥터",
+        "loadError": "개요를 불러올 수 없습니다."
       },
       "activities": {
         "title": "활동",
-        "history": "전체 활동 기록",
-        "viewLogs": "로그 보기",
         "panel": {
-          "title": "활동 기록",
+          "title": "활동",
           "close": "패널 닫기",
           "pairTitle": "{name} 활동 기록"
+        },
+        "panelButton": {
+          "show": "활동 표시",
+          "hide": "활동 숨기기"
         }
       },
       "list": {
@@ -7733,21 +7847,22 @@
         },
         "statusFilter": {
           "label": "상태",
-          "all": "모든 상태"
+          "all": "모든 상태",
+          "running": "진행 중"
         },
         "counts": {
           "indexed": "{count, plural, other {커넥터 #개 인덱싱 완료}}",
-          "indexing": "{count, plural, other {커넥터 #개 인덱싱 중}}",
+          "running": "{indexing, plural, other {인덱싱 중 #개}}, {syncing, plural, other {동기화 중 #개}}",
           "failed": "{count, plural, other {커넥터 #개 실패}}",
           "paused": "{count, plural, other {커넥터 #개 일시 중지됨}}",
           "scheduled": "{count, plural, other {커넥터 #개 예약됨}}",
           "deleting": "{count, plural, other {커넥터 #개 삭제 중}}"
         },
         "access": {
-          "public": "조직",
-          "private": "비공개",
-          "sync": "자동 동기화",
-          "sync_restricted": "자동 동기화(제한됨)"
+          "public": "조직 전체에 공개",
+          "private": "{count, plural, =0 {비공개} other {그룹 #개와 공유됨}}",
+          "sync": "권한 자동 동기화",
+          "sync_restricted": "권한 자동 동기화"
         },
         "detail": {
           "queued": "대기열 {position, selectordinal, other {#}}번째",
@@ -7756,7 +7871,7 @@
         },
         "docs": {
           "label": "문서",
-          "processed": "{count, number}개 처리됨",
+          "processed": "최근 {count, number}개 처리됨",
           "processedTooltip": {
             "running": "현재 실행이 지금까지 처리한 문서 수이며 실패한 문서도 포함됩니다. 실행이 두 번 처리한 문서는 두 번 계산되므로 커넥터의 문서 수보다 많을 수 있습니다.",
             "finished": "마지막 실행이 처리한 문서 수이며 실패한 문서도 포함됩니다. 실행이 두 번 처리한 문서는 두 번 계산되고 그 후 삭제된 문서는 커넥터 수에서 빠지므로 커넥터의 문서 수보다 많을 수 있습니다."
@@ -7767,6 +7882,8 @@
           "manageFederated": "페더레이션 커넥터 관리",
           "expand": "세부 정보 보기",
           "collapse": "세부 정보 숨기기",
+          "viewErrors": "오류 보기",
+          "viewAllRuns": "모든 실행 보기",
           "pause": "일시 중지",
           "resume": "재개"
         },
@@ -7779,11 +7896,17 @@
           "filteredTitle": "이 필터와 일치하는 커넥터가 없습니다."
         },
         "loadError": "커넥터를 불러올 수 없습니다.",
-        "units": "{count, plural, other {개 커넥터}}"
+        "units": "{count, plural, other {개 커넥터}}",
+        "sourceGroup": "{source} ({count, number})"
       },
       "title": "커넥터 인덱싱 상태"
     },
     "languageModels": {
+      "imageCaptioningBanner": {
+        "action": "인덱스 설정으로 이동",
+        "description": "모델을 선택하기 전까지는 PDF 및 DOCX 파일의 스캔본과 이미지에 포함된 텍스트가 검색용으로 색인되지 않습니다. 인덱스 설정에서 비전 모델을 선택하세요.",
+        "title": "이미지 설명용 모델이 선택되지 않았습니다"
+      },
       "availableProviders": {
         "title": "사용 가능한 제공자"
       },
@@ -7820,12 +7943,26 @@
         "description": "채팅에서 모델을 선택할 때 모든 모델을 하나의 목록으로 표시합니다. 모델 수가 적을 때 적합합니다.",
         "title": "제공업체 그룹화 숨기기"
       },
-      "imageCaptioningBanner": {
-        "action": "인덱스 설정으로 이동",
-        "description": "모델을 선택하기 전까지는 PDF 및 DOCX 파일의 스캔본과 이미지에 포함된 텍스트가 검색용으로 색인되지 않습니다. 인덱스 설정에서 비전 모델을 선택하세요.",
-        "title": "이미지 설명용 모델이 선택되지 않았습니다"
-      },
       "modals": {
+        "polza": {
+          "apiBaseField": {
+            "description": "Polza.ai 엔드포인트 URL입니다(API 버전 포함)."
+          },
+          "apiKeyField": {
+            "description": "사용 가능한 모델을 불러오려면 [Polza.ai]({url})에서 발급한 API 키를 붙여넣으세요."
+          }
+        },
+        "routerAi": {
+          "apiBaseField": {
+            "description": "RouterAI 엔드포인트 URL입니다(API 버전 포함)."
+          },
+          "apiKeyField": {
+            "description": "사용 가능한 모델을 불러오려면 [RouterAI]({url})에서 발급한 API 키를 붙여넣으세요."
+          }
+        },
+        "yahont": {
+          "description": "플랫폼에서 제공하는 모델입니다. 워크스페이스에서 사용할 모델을 선택하세요."
+        },
         "access": {
           "admin": {
             "sharedNote": "항상 공유됨",
@@ -8090,7 +8227,6 @@
           "row": {
             "defaultLabel": "기본 모델",
             "decisionTag": {
-              "label": "판단",
               "decisionOnly": "판단 모델입니다. 채팅 모델 선택기에는 표시되지 않습니다.",
               "chatAndDecision": "채팅과 판단 작업을 모두 지원합니다."
             },
@@ -8099,9 +8235,6 @@
             },
             "setDefaultButton": {
               "label": "기본으로 설정"
-            },
-            "visionMarker": {
-              "title": "비전"
             }
           },
           "selectAllButton": {
@@ -8144,21 +8277,10 @@
           },
           "description": "OpenAI 호환 엔드포인트를 통해 다른 클라우드 모델이나 자체 호스팅 모델을 연결합니다."
         },
-        "yahont": {
-          "description": "플랫폼에서 제공하는 모델입니다. 워크스페이스에서 사용할 모델을 선택하세요."
-        },
         "openRouter": {
           "apiBaseField": {
             "description": "OpenRouter 호환 엔드포인트 URL을 붙여넣거나 OpenRouter API를 직접 사용하세요.",
             "placeholder": "OpenRouter 기본 URL"
-          }
-        },
-        "polza": {
-          "apiBaseField": {
-            "description": "Polza.ai 엔드포인트 URL입니다(API 버전 포함)."
-          },
-          "apiKeyField": {
-            "description": "사용 가능한 모델을 불러오려면 [Polza.ai]({url})에서 발급한 API 키를 붙여넣으세요."
           }
         },
         "portkey": {
@@ -8192,14 +8314,6 @@
           "restoreDefaultButton": {
             "ariaLabel": "API 기본 URL을 기본값으로 복원",
             "tooltip": "기본값 복원"
-          }
-        },
-        "routerAi": {
-          "apiBaseField": {
-            "description": "RouterAI 엔드포인트 URL입니다(API 버전 포함)."
-          },
-          "apiKeyField": {
-            "description": "사용 가능한 모델을 불러오려면 [RouterAI]({url})에서 발급한 API 키를 붙여넣으세요."
           }
         },
         "vercelAiGateway": {
@@ -8307,21 +8421,18 @@
         }
       },
       "newProviderCard": {
+        "worksInRussia": {
+          "caption": "VPN 없이 러시아에서 사용 가능"
+        },
         "ariaLabel": "{company} {product} 추가",
         "connectButton": {
           "label": "연결"
-        },
-        "worksInRussia": {
-          "caption": "VPN 없이 러시아에서 사용 가능"
         }
       },
       "noProviders": {
         "title": "채팅을 시작하려면 LLM 제공자를 설정하세요."
       },
       "providerCard": {
-        "defaultTag": {
-          "label": "기본"
-        },
         "deleteButton": {
           "ariaLabel": "{provider} 삭제"
         },
@@ -9235,27 +9346,6 @@
         "setDefaultButton": {
           "label": "기본값으로 설정"
         }
-      }
-    },
-    "telegramBots": {
-      "inDevelopment": {
-        "title": "Telegram 연동 기능을 개발하고 있습니다",
-        "description": "Telegram 봇은 향후 업데이트에서 제공될 예정입니다. 아직 봇을 만들 수 없으며, 기능이 준비되면 알려 드리겠습니다."
-      },
-      "intro": {
-        "description": "Telegram 봇을 {appName}에 연결하세요. 팀원들이 Telegram에서 바로 {appName}에 질문할 수 있습니다. 또한 다음을 할 수 있습니다:",
-        "autoAnswer": {
-          "item": "선택한 그룹과 채널에서 YahontBot이 자동으로 답변하도록 설정합니다."
-        },
-        "documentSets": {
-          "item": "그룹이나 채널에 따라 YahontBot이 답변에 사용할 문서 세트를 선택합니다."
-        },
-        "directMessage": {
-          "item": "웹 UI에서처럼 YahontBot에게 직접 메시지를 보내 검색합니다."
-        }
-      },
-      "newBotButton": {
-        "label": "새 Telegram 봇"
       }
     },
     "slackBots": {
@@ -10188,169 +10278,6 @@
         "helpUrl": "https://docs.yahont.ai"
       }
     },
-    "tokenRateLimits": {
-      "limits": {
-        "budget": {
-          "both": "최대 {cost} 또는 {tokens} tokens",
-          "cost": "최대 {cost}",
-          "none": "설정된 예산 없음",
-          "tokens": "최대 {tokens} tokens"
-        },
-        "cadence": {
-          "label": "{days, plural, one {매일 UTC 자정에 초기화} other {#일마다 UTC 자정에 초기화}}"
-        },
-        "deleteFailed": {
-          "error": "token 사용 한도를 삭제하지 못했습니다"
-        },
-        "empty": {
-          "message": "아직 한도가 없습니다. 사용량을 제한하려면 지출 한도를 생성하세요."
-        },
-        "loadFailed": {
-          "error": "token 사용 한도를 불러오지 못했습니다"
-        },
-        "row": {
-          "delete": {
-            "ariaLabel": "{label} 삭제",
-            "tooltip": "한도 삭제"
-          },
-          "disable": {
-            "ariaLabel": "{label} 비활성화"
-          },
-          "enable": {
-            "ariaLabel": "{label} 활성화"
-          },
-          "label": "{budget}, {cadence}"
-        },
-        "updateFailed": {
-          "error": "token 사용 한도를 업데이트하지 못했습니다"
-        }
-      },
-      "modal": {
-        "cancel": {
-          "label": "취소"
-        },
-        "costBudget": {
-          "description": "초기화 주기당 최대 지출액입니다. 비용 예산, token 예산 또는 둘 다 설정하세요.",
-          "placeholder": "비용 한도 없음",
-          "title": "비용 예산",
-          "unit": "USD"
-        },
-        "errors": {
-          "budgetRequired": "비용 예산, token 예산 또는 둘 다 입력하세요",
-          "costMax": "최대 비용 예산은 ${amount, number}입니다",
-          "costMinCents": "비용 예산은 최소 $0.01이어야 합니다",
-          "costMoreThanZero": "비용 예산은 0보다 커야 합니다",
-          "groupRequired": "사용자 그룹을 선택하세요",
-          "periodInteger": "일수를 정수로 입력하세요",
-          "periodMin": "최소 1일 이상이어야 합니다",
-          "periodRequired": "초기화 주기를 입력하세요",
-          "scopeRequired": "대상 범위는 필수 항목입니다",
-          "tokenIncrement": "1,000 tokens 단위로 입력하세요",
-          "tokenInteger": "token 수를 정수로 입력하세요",
-          "tokenMax": "최대 token 예산은 1조입니다",
-          "tokenMin": "최소 1,000 tokens 이상이어야 합니다"
-        },
-        "groupMenu": {
-          "empty": "아직 사용자 그룹이 없습니다. 사용자 및 그룹에서 그룹을 생성하세요."
-        },
-        "groupPicker": {
-          "placeholder": "그룹 선택"
-        },
-        "header": {
-          "title": "지출 한도 생성"
-        },
-        "period": {
-          "description": "예산은 UTC 자정에 초기화됩니다",
-          "title": "초기화 주기",
-          "unit": "일"
-        },
-        "scope": {
-          "caption": {
-            "global": "워크스페이스의 모든 사용자가 하나의 예산을 공유합니다.",
-            "group": "{group} 그룹의 구성원이 하나의 예산을 공유합니다.",
-            "groupUnchosen": "선택한 그룹의 구성원이 하나의 예산을 공유합니다.",
-            "user": "각 사용자가 자신의 예산을 갖습니다."
-          },
-          "title": "적용 대상"
-        },
-        "scopeOptions": {
-          "global": {
-            "title": "워크스페이스"
-          },
-          "user": {
-            "title": "사용자별"
-          },
-          "userGroup": {
-            "title": "사용자 그룹"
-          }
-        },
-        "submit": {
-          "label": "한도 생성"
-        },
-        "summary": {
-          "budget": {
-            "both": "{cost} 또는 {tokens} tokens",
-            "tokens": "{tokens} tokens"
-          },
-          "global": "{days, plural, one {워크스페이스의 모든 사용자가 매일 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.} other {워크스페이스의 모든 사용자가 #일마다 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.}}",
-          "group": "{days, plural, one {{group} 그룹의 구성원이 매일 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.} other {{group} 그룹의 구성원이 #일마다 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.}}",
-          "groupUnchosen": "{days, plural, one {선택한 그룹의 구성원이 매일 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.} other {선택한 그룹의 구성원이 #일마다 최대 {budget}까지 함께 사용합니다. 주기가 초기화될 때까지 사용이 차단됩니다.}}",
-          "user": "{days, plural, one {각 사용자가 매일 최대 {budget}까지 사용할 수 있습니다. 주기가 초기화될 때까지 사용이 차단됩니다.} other {각 사용자가 #일마다 최대 {budget}까지 사용할 수 있습니다. 주기가 초기화될 때까지 사용이 차단됩니다.}}"
-        },
-        "tokenBudget": {
-          "description": "초기화 주기당 최대 token 수",
-          "placeholder": "token 한도 없음",
-          "title": "Token 예산",
-          "unit": "tokens"
-        },
-        "userGroup": {
-          "description": "이 예산을 공유할 그룹을 선택하세요",
-          "title": "사용자 그룹"
-        }
-      },
-      "panel": {
-        "create": {
-          "label": "지출 한도 생성"
-        },
-        "createFailed": {
-          "error": "지출 한도를 생성하지 못했습니다"
-        },
-        "created": {
-          "message": "지출 한도를 생성했습니다!"
-        },
-        "embedded": {
-          "description": "워크스페이스, 사용자, 그룹의 사용량에 가드레일을 설정하세요. 한도는 구성을 삭제하지 않고 활성화하거나 비활성화할 수 있습니다.",
-          "title": "지출 한도 관리"
-        },
-        "global": {
-          "description": "전역 한도는 모든 사용자, 사용자 그룹, API 키에 적용됩니다. 전역 한도에 도달하면 더 이상 token을 사용할 수 없습니다."
-        },
-        "intro": {
-          "description": "지출 한도를 사용하면 지정한 기간에 사용할 수 있는 token 수를 제어할 수 있습니다.",
-          "groupLimit": "사용자 그룹에 한도를 설정하여 팀의 지출을 제어하세요.",
-          "toggleLimit": "필요에 따라 한도를 활성화하거나 비활성화하세요.",
-          "userLimit": "사용자에게 한도를 설정하여 한 사용자가 너무 많이 지출하지 않도록 하세요.",
-          "workspaceLimit": "팀 전체 지출에 대해 워크스페이스 전역 한도를 설정하세요."
-        },
-        "tabs": {
-          "global": {
-            "name": "전역"
-          },
-          "groups": {
-            "name": "그룹"
-          },
-          "users": {
-            "name": "사용자"
-          }
-        },
-        "user": {
-          "description": "사용자 한도는 각 사용자에게 개별적으로 적용됩니다. 사용자가 한도에 도달하면 일시적으로 token 사용이 차단됩니다."
-        },
-        "userGroup": {
-          "description": "그룹 한도는 그룹 내 모든 사용자에게 적용됩니다. 사용자가 여러 그룹에 속한 경우 가장 관대한 한도가 적용됩니다."
-        }
-      }
-    },
     "tracing": {
       "disconnectModal": {
         "body": "LLM 호출 추적 정보가 더 이상 **{label}**(으)로 전송되지 않습니다. 이미 전송된 추적 정보는 영향을 받지 않습니다.",
@@ -10706,13 +10633,6 @@
         },
         "title": "사용자 및 요청"
       },
-      "permissionsNotice": {
-        "description": "{appName}는 그룹 기반 권한을 사용합니다. 접근 권한은 그룹으로 설정하며, 그룹별 관리자가 제한된 범위에서 관리합니다.",
-        "learnMoreButton": {
-          "label": "자세히 알아보기"
-        },
-        "title": "그룹 기반 권한"
-      },
       "resetPasswordModal": {
         "copyButton": {
           "label": "비밀번호 복사"
@@ -10853,6 +10773,11 @@
       }
     },
     "voice": {
+      "providerGroups": {
+        "worksInRussia": {
+          "title": "{name} — VPN 없이 러시아에서 사용 가능"
+        }
+      },
       "disconnectModal": {
         "body": {
           "description": "**{label}** 모델은 더 이상 음성 텍스트 변환이나 텍스트 음성 변환에 사용되지 않으며, 기본 모델에서도 해제됩니다. 세션 기록은 유지됩니다."
@@ -10879,6 +10804,18 @@
         "title": "음성"
       },
       "models": {
+        "elevenV4": {
+          "subtitle": "ElevenLabs에서 가장 표현력이 풍부한 텍스트 음성 변환 모델."
+        },
+        "elevenV4Turbo": {
+          "subtitle": "낮은 지연 시간에 최적화된 ElevenLabs의 텍스트 음성 변환 모델."
+        },
+        "gpt4oTranscribe": {
+          "subtitle": "GPT-4o 기반의 OpenAI 음성 인식 모델."
+        },
+        "scribeV2": {
+          "subtitle": "ElevenLabs의 음성 인식 모델."
+        },
         "azureSpeechStt": {
           "subtitle": "Microsoft Foundry Tools의 음성 텍스트 변환."
         },
@@ -10902,23 +10839,6 @@
         },
         "whisper": {
           "subtitle": "OpenAI의 범용 음성 인식 모델."
-        },
-        "scribeV2": {
-          "subtitle": "ElevenLabs의 음성 인식 모델."
-        },
-        "gpt4oTranscribe": {
-          "subtitle": "GPT-4o 기반의 OpenAI 음성 인식 모델."
-        },
-        "elevenV4": {
-          "subtitle": "ElevenLabs에서 가장 표현력이 풍부한 텍스트 음성 변환 모델."
-        },
-        "elevenV4Turbo": {
-          "subtitle": "낮은 지연 시간에 최적화된 ElevenLabs의 텍스트 음성 변환 모델."
-        }
-      },
-      "providerGroups": {
-        "worksInRussia": {
-          "title": "{name} — VPN 없이 러시아에서 사용 가능"
         }
       },
       "setupModal": {
@@ -11104,6 +11024,9 @@
         "message": "예기치 않은 오류가 발생했습니다."
       },
       "contentProviders": {
+        "srezai": {
+          "subtitle": "VPN 없이 러시아에서 사용 가능"
+        },
         "onyxWebCrawler": {
           "subtitle": "기본 내장 웹 크롤러입니다. 대부분의 페이지에서 작동하지만 예외적인 경우 성능이 떨어집니다."
         },
@@ -11115,9 +11038,6 @@
         },
         "tavily": {
           "subtitle": "Tavily AI"
-        },
-        "srezai": {
-          "subtitle": "VPN 없이 러시아에서 사용 가능"
         }
       },
       "configFields": {
@@ -11499,6 +11419,200 @@
         "scoped": "추가되거나 변경된 항목만",
         "failures": "{count, plural, other {실패 #회}}"
       }
+    },
+    "spendingLimits": {
+      "page": {
+        "description": "지출 한도를 설정해 조직의 LLM 지출을 관리하세요.",
+        "loadFailed": "지출 한도를 불러오지 못했습니다."
+      },
+      "workspace": {
+        "title": "워크스페이스 한도",
+        "description": "이 조직의 모든 사용자와 계정에 적용됩니다.",
+        "pool": {
+          "title": "공유 예산",
+          "description": "초기화 기간마다 모두가 공유하는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요.",
+          "empty": "워크스페이스 전체 한도 없음",
+          "target": "워크스페이스 전체 한도",
+          "emptyDescription": "초기화 기간마다 모두가 공유하는 한도입니다."
+        },
+        "perUser": {
+          "title": "사용자별 한도",
+          "description": "조직의 각 사용자에게 개별로 적용되는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요.",
+          "empty": "사용자별 한도 없음",
+          "target": "사용자별 한도",
+          "emptyDescription": "조직의 각 사용자에게 개별로 적용되는 한도입니다."
+        }
+      },
+      "groups": {
+        "title": "그룹 한도",
+        "description": "이 조직의 특정 그룹에 적용됩니다.",
+        "add": {
+          "label": "그룹 한도 추가"
+        },
+        "picker": {
+          "placeholder": "그룹 선택",
+          "limitSet": "한도 설정됨:"
+        },
+        "members": "{count, plural, other {멤버 #명}}",
+        "empty": "워크스페이스, 사용자, 그룹 사용량에 비용/토큰 한도를 설정하세요.",
+        "pool": {
+          "title": "그룹 공유 예산",
+          "description": "이 그룹의 모두가 공유하는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요.",
+          "empty": "그룹 공유 예산 없음",
+          "target": "그룹 한도",
+          "emptyDescription": "이 그룹의 모두가 공유하는 한도입니다.",
+          "members": "{count, plural, other {멤버 #명}}"
+        },
+        "perMember": {
+          "title": "멤버별 한도",
+          "description": "이 그룹의 각 구성원에게 개별로 적용되는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요.",
+          "adminOnly": "멤버별 한도는 멤버를 워크스페이스 한도보다 높일 수 있으므로 관리자만 변경할 수 있습니다.",
+          "empty": "구성원별 한도 없음",
+          "target": "구성원별 그룹 한도",
+          "emptyDescription": "이 그룹의 각 구성원에게 개별로 적용되는 한도입니다.",
+          "members": "구성원별 한도 • {count, plural, other {멤버 #명}}"
+        },
+        "kind": {
+          "placeholder": "한도 유형 선택"
+        },
+        "field": {},
+        "new": {
+          "title": "새 그룹 한도",
+          "pool": {
+            "description": "특정 그룹의 모두가 공유하는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요."
+          },
+          "perMember": {
+            "description": "특정 그룹의 각 구성원에게 개별로 적용되는 한도입니다. 비용 한도, 토큰 한도 또는 둘 다 설정하세요."
+          }
+        }
+      },
+      "groupPage": {
+        "title": "지출 한도",
+        "description": "이 그룹이 LLM 사용에 쓸 수 있는 금액을 제한합니다."
+      },
+      "card": {
+        "addLimit": "한도 추가",
+        "addModelBudget": "모델 예산 추가",
+        "modelBudget": {
+          "title": "모델 예산",
+          "description": "특정 모델의 지출에 한도를 둡니다. 이 지출은 공유 예산에도 포함됩니다."
+        },
+        "cancel": "취소",
+        "save": "변경 사항 저장",
+        "saved": "지출 한도를 저장했습니다",
+        "saveFailed": "지출 한도를 저장하지 못했습니다: {error}",
+        "create": "한도 만들기",
+        "reenable": "다시 사용",
+        "disable": {
+          "tooltip": "모든 한도 끄기"
+        },
+        "expand": {
+          "tooltip": "관리"
+        },
+        "collapse": {
+          "tooltip": "접기"
+        },
+        "summary": {
+          "both": "<b>{cost}</b> 또는 <b>{tokens}</b> 토큰 / {period}",
+          "cost": "<b>{cost}</b> / {period}",
+          "tokens": "<b>{tokens}</b> 토큰 / {period}",
+          "period": {
+            "DAILY": "일",
+            "WEEKLY": "주",
+            "MONTHLY": "월"
+          },
+          "separator": " • ",
+          "target": "{target} • {count, plural, other {모델 예산 #개}}",
+          "nextReset": "다음 초기화: {at}",
+          "inactive": "비활성 한도",
+          "used": "<b>{percent}%</b> 사용",
+          "prefix": "{name} - "
+        }
+      },
+      "alerts": {
+        "title": "알림",
+        "description": "API로 설정된 알림 전용 한도입니다. 사용을 차단하지 않으며 여기서 저장해도 바뀌지 않습니다.",
+        "row": "{model}, {period}: {target}",
+        "allModels": "모든 모델",
+        "percent": "한도의 {percent}%",
+        "tokens": "토큰 {tokens}개"
+      },
+      "row": {
+        "model": {
+          "title": "모델",
+          "placeholder": "모델 검색…"
+        },
+        "period": {
+          "title": "초기화 주기",
+          "options": {
+            "DAILY": {
+              "title": "일일 한도",
+              "description": "매일 초기화",
+              "helper": "매일 00:00 UTC에 초기화됩니다."
+            },
+            "WEEKLY": {
+              "title": "주간 한도",
+              "description": "매주 월요일 초기화",
+              "helper": "매주 월요일 00:00 UTC에 초기화됩니다."
+            },
+            "MONTHLY": {
+              "title": "월간 한도",
+              "description": "매월 1일 초기화",
+              "helper": "매월 1일 00:00 UTC에 초기화됩니다."
+            }
+          }
+        },
+        "nextReset": "다음 초기화",
+        "resetUsage": {
+          "label": "지금 한도 사용량 초기화",
+          "done": "사용량을 초기화했습니다. 이 한도는 지금부터 다음 초기화까지의 사용량을 집계합니다.",
+          "failed": "사용량을 초기화하지 못했습니다: {error}"
+        },
+        "remove": {
+          "tooltip": "한도 제거"
+        },
+        "cost": {
+          "title": "비용 한도",
+          "placeholder": "비용 한도 없음",
+          "suffix": "USD"
+        },
+        "tokens": {
+          "title": "토큰 한도",
+          "placeholder": "토큰 한도 없음",
+          "suffix": "K",
+          "unit": "토큰"
+        },
+        "usage": {
+          "spent": "<mono>{amount}</mono> 사용",
+          "tokens": "<mono>{tokens}</mono> 토큰 사용",
+          "percent": "{percent}%",
+          "blocked": {
+            "all": "다음 초기화 때까지 사용이 차단됩니다.",
+            "model": "다음 초기화 때까지 모델 사용이 차단됩니다."
+          }
+        },
+        "whenReached": {
+          "title": "이 한도에 도달하면",
+          "blockAll": {
+            "title": "한도 도달 시 모든 사용 차단",
+            "description": "채팅, 검색, 봇, API 호출을 포함한 모든 모델의 사용이 다음 초기화까지 중지됩니다."
+          },
+          "blockModel": {
+            "title": "한도 도달 시 모델 사용 차단",
+            "description": "채팅, 봇, API 호출을 포함한 이 모델의 사용이 다음 초기화까지 중지됩니다.",
+            "summary": "한도 도달 시 모델 사용 차단"
+          }
+        },
+        "errors": {
+          "budgetOutOfRange": "비용은 0.01달러 이상, 토큰은 1조 개 이하로 설정하세요.",
+          "budgetRequired": "비용 한도, 토큰 한도 또는 둘 다 설정하세요.",
+          "duplicate": "다른 한도가 이미 이 주기를 사용하고 있습니다.",
+          "modelRequired": "모델을 선택하세요."
+        },
+        "edit": {
+          "tooltip": "편집"
+        }
+      }
     }
   },
   "agents": {
@@ -11511,6 +11625,9 @@
       },
       "pin": {
         "tooltip": "사이드바에 고정"
+      },
+      "pinFailed": {
+        "message": "고정 상태를 업데이트하지 못했습니다. 다시 시도하세요."
       },
       "share": {
         "tooltip": "에이전트 공유"
@@ -11908,10 +12025,12 @@
     },
     "navigation": {
       "countSeparator": {
-        "label": "{count, plural, one {에이전트} other {에이전트}}"
+        "label": "{count, plural, one {# 에이전트} other {# 에이전트}}"
       },
       "empty": {
-        "description": "에이전트를 찾을 수 없음"
+        "description": "직접 만든 에이전트와 공유받은 에이전트가 여기에 표시됩니다.",
+        "filteredDescription": "선택한 탭과 필터에 맞는 에이전트가 없습니다.",
+        "item": "에이전트"
       },
       "header": {
         "description": "나와 팀의 사용 사례에 맞게 AI의 동작과 지식을 맞춤 설정하세요.",
@@ -11925,9 +12044,6 @@
       },
       "page": {
         "ariaLabel": "에이전트 페이지"
-      },
-      "search": {
-        "placeholder": "에이전트 검색..."
       },
       "sections": {
         "all": {
@@ -12500,6 +12616,12 @@
       "failedFiles": {
         "toast": "{count, plural, one {파일 처리에 실패하여 제거되었습니다: {names}} other {파일 처리에 실패하여 제거되었습니다: {names}}}"
       },
+      "firstOpenLoader": {
+        "ariaLabel": "채팅을 불러오는 중"
+      },
+      "olderMessagesLoader": {
+        "ariaLabel": "이전 메시지를 불러오는 중"
+      },
       "newChatButton": {
         "label": "새 채팅 시작"
       },
@@ -12734,7 +12856,9 @@
           "speakingPlaceholder": "{appName}가 말하는 중..."
         },
         "sendButton": {
-          "processingFilesTooltip": "첨부 파일 처리가 끝나기를 기다리는 중"
+          "processingFilesTooltip": "첨부 파일 처리가 끝나기를 기다리는 중",
+          "stoppingLabel": "중지 중…",
+          "reloadLabel": "다시 확인"
         },
         "tabReadingButton": {
           "readLabel": "이 탭 읽기",
@@ -12948,9 +13072,17 @@
       }
     },
     "messages": {
+      "markdownTable": {
+        "copyButton": {
+          "label": "표 복사"
+        }
+      },
       "agentMessage": {
         "stoppedGeneration": {
           "text": "사용자가 생성을 중지했습니다"
+        },
+        "timedOut": {
+          "text": "응답이 시간 제한에 도달하여 중지되었습니다."
         }
       },
       "codeBlock": {
@@ -13086,9 +13218,6 @@
         }
       },
       "imageTool": {
-        "defaultStatus": {
-          "text": "이미지 생성"
-        },
         "emptyState": {
           "text": "생성된 이미지 없음"
         },
@@ -13098,16 +13227,11 @@
         "generatedStatus": {
           "text": "{count, plural, one {이미지 #개 생성됨} other {이미지 #개 생성됨}}"
         },
-        "generatingImagesStatus": {
-          "text": "이미지 생성 중..."
-        },
         "generatingStatus": {
           "text": "이미지 생성 중..."
-        }
-      },
-      "markdownTable": {
-        "copyButton": {
-          "label": "표 복사"
+        },
+        "stoppedStatus": {
+          "text": "이미지 생성 중지됨"
         }
       },
       "memoizedLink": {
@@ -13172,6 +13296,9 @@
         },
         "tryAgainNow": {
           "text": "지금 다시 시도할 수 있습니다."
+        },
+        "otherModels": {
+          "text": "다른 모델은 계속 사용할 수 있습니다."
         }
       },
       "resubmit": {
@@ -13191,6 +13318,9 @@
         "codingAgent": {
           "bashExit": {
             "header": "Bash · 종료 코드 {exitCode}"
+          },
+          "bashFailed": {
+            "header": "Bash · 실패"
           },
           "bashRequest": {
             "label": "요청"
@@ -13268,9 +13398,6 @@
           },
           "executingTool": {
             "label": "도구 실행 중"
-          },
-          "generatingImage": {
-            "label": "이미지 생성 중..."
           },
           "generatingImages": {
             "label": "이미지 생성 중"
@@ -14044,6 +14171,10 @@
       "incognito": {
         "title": "시크릿 모드입니다"
       }
+    },
+    "readiness": {
+      "stopFailed": "응답을 중지하지 못했습니다. 다시 시도하세요.",
+      "checkFailed": "응답이 완료되었는지 확인하지 못했습니다. 다른 메시지를 보내기 전에 다시 확인하세요."
     }
   },
   "common": {
@@ -14527,6 +14658,11 @@
       "completeFailed": {
         "message": "인증을 완료하지 못했습니다"
       },
+      "desktopHandoff": {
+        "button": "Yahont 열기",
+        "description": "연결을 완료하기 위해 브라우저가 Yahont 데스크톱 앱을 엽니다. 앱이 열리면 이 탭을 닫아도 됩니다.",
+        "title": "Yahont로 돌아가기"
+      },
       "genericError": {
         "description": "OAuth 과정에서 오류가 발생했습니다. 다시 시도해 주세요.",
         "title": "문제가 발생했습니다"
@@ -14583,10 +14719,7 @@
       "upgrade": {
         "label": "플랜 업그레이드"
       },
-      "availableFor": "{plan}에서 사용 가능",
-      "beta": {
-        "title": "베타"
-      }
+      "availableFor": "{plan}에서 사용 가능"
     },
     "placeholders": {
       "email": "ireum@hoesa.com",
@@ -14620,6 +14753,38 @@
     },
     "appFooter": {
       "slogan": "[Onyx](https://github.com/onyx-dot-app/onyx) 기반"
+    },
+    "states": {
+      "noItems": {
+        "itemTitle": "{item} 없음",
+        "title": "항목이 없습니다"
+      },
+      "noResults": {
+        "description": "해당 검색어와 일치하는 결과를 찾을 수 없습니다.",
+        "itemTitle": "{item} 검색 결과 없음",
+        "title": "결과가 없습니다"
+      }
+    },
+    "gridSearch": {
+      "itemPlaceholder": "{item} 검색 또는 \"/\"를 눌러 포커스...",
+      "placeholder": "검색하거나 \"/\"를 눌러 포커스..."
+    },
+    "badges": {
+      "lifecycle": {
+        "alpha": "알파",
+        "beta": "베타",
+        "comingSoon": "출시 예정",
+        "deprecated": "지원 중단",
+        "temporarilyUnavailable": "일시적으로 사용 불가",
+        "legacy": "레거시"
+      },
+      "labels": {
+        "default": "기본"
+      },
+      "modelTypes": {
+        "decision": "판단",
+        "vision": "비전"
+      }
     }
   },
   "craft": {
@@ -15141,6 +15306,10 @@
       },
       "plusMenu": {
         "tooltip": "파일 또는 스킬 추가"
+      },
+      "contextRing": {
+        "label": "컨텍스트 창 사용량",
+        "tooltip": "컨텍스트 {percent}% 사용"
       }
     },
     "interruptHint": {
@@ -15152,9 +15321,6 @@
       }
     },
     "intro": {
-      "beta": {
-        "badge": "BETA"
-      },
       "returnHome": {
         "button": "홈으로 돌아가기"
       },
@@ -15655,6 +15821,10 @@
         "trigger": {
           "runNow": "한 번 실행",
           "schedule": "예약"
+        },
+        "markAllViewed": {
+          "label": "모두 확인한 것으로 표시",
+          "error": "실행을 확인함으로 표시할 수 없습니다. 다시 시도하세요."
         }
       },
       "scheduleEditor": {
@@ -15686,7 +15856,8 @@
           "tue": "화",
           "wed": "수"
         }
-      }
+      },
+      "unviewedResults": "새 결과"
     },
     "todoList": {
       "empty": {
@@ -16082,6 +16253,9 @@
       "loadingMore": {
         "description": "더 불러오는 중..."
       },
+      "parentHidden": {
+        "description": "이 항목이 들어 있는 폴더를 열 수 없어 여기에 표시됩니다."
+      },
       "selectedCount": {
         "label": "{count, plural, one {항목 #개 선택됨} other {항목 #개 선택됨}}"
       },
@@ -16246,6 +16420,12 @@
       }
     },
     "header": {
+      "finishButton": {
+        "label": "설정 완료"
+      },
+      "nextButton": {
+        "label": "다음"
+      },
       "progress": {
         "label": "{total}단계 중 {current}단계"
       }
@@ -16257,13 +16437,16 @@
       "connectedCount": {
         "label": "{count, plural, one {모델 #개 연결됨} other {모델 #개 연결됨}}"
       },
-      "customProvider": {
-        "subtitle": "LiteLLM 호환 API",
-        "title": "사용자 지정 LLM 제공자"
-      },
       "description": "{appName}는 자체 호스팅 모델과 널리 쓰이는 제공자를 모두 지원합니다.",
       "edit": {
         "ariaLabel": "LLM 제공자 편집"
+      },
+      "moreProviders": {
+        "button": {
+          "label": "보기"
+        },
+        "description": "관리자 패널에서 설정",
+        "title": "더 많은 제공업체"
       },
       "providerCard": {
         "connect": {
@@ -16271,7 +16454,8 @@
         },
         "settingsButton": {
           "ariaLabel": "제공자 설정"
-        }
+        },
+        "settingsLoadError": "이 공급자의 설정을 불러올 수 없습니다. 다시 시도하세요."
       },
       "title": "LLM 모델 연결"
     },
@@ -16298,28 +16482,19 @@
       }
     },
     "steps": {
-      "complete": {
-        "button": {
-          "label": "설정 완료"
-        },
-        "title": "모든 준비가 끝났습니다. 선택 설정을 확인하거나 설정 완료를 클릭하세요"
-      },
       "llmSetup": {
-        "button": {
-          "label": "다음"
-        },
-        "title": "거의 다 됐습니다! 모델을 연결하고 채팅을 시작하세요."
+        "title": "모델을 연결해 채팅을 시작하세요."
       },
       "name": {
-        "button": {
-          "label": "다음"
-        },
-        "title": "잠시 설정을 진행하겠습니다."
+        "title": "어떻게 불러 드릴지 알려 주세요."
       },
-      "welcome": {
-        "button": {
-          "label": "시작하기"
-        },
+      "optionalSetup": {
+        "title": "몇 가지 선택 기능을 설정하세요."
+      },
+      "postStep": {
+        "title": "모든 준비가 끝났습니다."
+      },
+      "preStep": {
         "title": "잠시 설정을 진행하겠습니다."
       }
     }
@@ -16398,14 +16573,16 @@
     "inputMultiUpload": {
       "placeholder": "파일 추가…",
       "dropToAdd": "여기에 파일을 놓아 추가",
-      "dropToAddMore": "여기에 놓아 파일 더 추가"
+      "dropToAddMore": "여기에 놓아 파일 더 추가",
+      "select": "파일 선택"
     },
     "inputUpload": {
       "placeholder": "파일 추가…",
       "pasted": "붙여넣은 텍스트",
       "attached": "파일 첨부됨",
       "dropToAdd": "여기에 파일을 놓아 추가",
-      "dropToReplace": "여기에 놓아 파일 바꾸기"
+      "dropToReplace": "여기에 놓아 파일 바꾸기",
+      "select": "파일 선택"
     },
     "inputImage": {
       "alt": "이미지",
@@ -16949,6 +17126,9 @@
         }
       },
       "items": {
+        "telegramIntegration": {
+          "label": "Telegram 연동"
+        },
         "connectors": {
           "label": "커넥터"
         },
@@ -17039,9 +17219,6 @@
         "slackIntegration": {
           "label": "Slack 연동"
         },
-        "telegramIntegration": {
-          "label": "Telegram 연동"
-        },
         "ssoProviders": {
           "label": "SSO 제공자"
         },
@@ -17065,6 +17242,9 @@
         },
         "skills": {
           "label": "스킬"
+        },
+        "spendingLimits": {
+          "label": "지출 한도"
         }
       },
       "sections": {

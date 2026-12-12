@@ -3,15 +3,15 @@ set -euo pipefail
 
 # update-sandbox-browser.sh rewrites these pins by line shape: keep `version=`
 # at column 0 and one `checksum=` in each architecture arm.
-version=157.0.8103.78
+version=158.0.8127.107
 case "$(dpkg --print-architecture)" in
   amd64)
     platform=linux64
-    checksum=9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb
+    checksum=6cd5523dce2a8fe69e1578f36602afcee2ddda3d89ca8030abe25d60929353f7
     ;;
   arm64)
     platform=linux-arm64
-    checksum=f354d666822a11d8fe99e923c44be77dd226fab2750c5b5947e6318818bf10f1
+    checksum=18368baabebfa6cef247752a0c2778f431ed03c3940f64befea8b8fe2cee6d10
     ;;
   *) echo 'Unsupported browser architecture' >&2; exit 1 ;;
 esac

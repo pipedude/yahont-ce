@@ -540,7 +540,6 @@ def _get_external_access_for_raw_gdrive_file(
     retriever_email: str | None,
     admin_email: str,
     fallback_user_email: str,
-    add_prefix: bool = False,
     fallback_retriever_email: str | None = None,
 ) -> ExternalAccess:
     """
@@ -549,9 +548,6 @@ def _get_external_access_for_raw_gdrive_file(
     Permissions are read as ``retriever_email``, then as
     ``fallback_retriever_email``, then as ``admin_email``, until all are found.
 
-    add_prefix: When True, prefix group IDs with source type (for indexing path).
-               When False (default), leave unprefixed (for permission sync path
-               where upsert_document_external_perms handles prefixing).
     fallback_user_email: When permission info can't be retrieved (e.g. externally-owned
                files), fall back to granting access to this user.
     """
@@ -564,7 +560,6 @@ def _get_external_access_for_raw_gdrive_file(
                 str | None,
                 str,
                 str,
-                bool,
                 str | None,
             ],
             ExternalAccess,
@@ -582,7 +577,6 @@ def _get_external_access_for_raw_gdrive_file(
         retriever_email,
         admin_email,
         fallback_user_email,
-        add_prefix,
         fallback_retriever_email,
     )
 
@@ -664,6 +658,18 @@ def convert_drive_item_to_document(
     return first_error
 
 
+def _drive_file_size(file: GoogleDriveFileType) -> int | None:
+    """Byte size from the file listing, None when the listing has none."""
+    size_str = file.get("size")
+    if not size_str:
+        return None
+    try:
+        return int(size_str)
+    except ValueError:
+        logger.warning("Parsing string to int failed: size_str=%s", size_str)
+        return None
+
+
 def _convert_drive_item_to_document(
     ops: GoogleDriveSourceOperations,
     allow_images: bool,
@@ -713,20 +719,14 @@ def _convert_drive_item_to_document(
             logger.info("bug: raw shortcut/folder reached document conversion.")
             return None
 
-        size_str = file.get("size")
-        if size_str:
-            try:
-                size_int = int(size_str)
-            except ValueError:
-                logger.warning("Parsing string to int failed: size_str=%s", size_str)
-            else:
-                if size_int > size_threshold:
-                    logger.warning(
-                        "%s exceeds size threshold of %s. Skipping.",
-                        file.get("name"),
-                        size_threshold,
-                    )
-                    return None
+        size_bytes = _drive_file_size(file)
+        if size_bytes is not None and size_bytes > size_threshold:
+            logger.warning(
+                "%s exceeds size threshold of %s. Skipping.",
+                file.get("name"),
+                size_threshold,
+            )
+            return None
 
         # If it's a Google Doc, we might do advanced parsing
         if file.get("mimeType") == GDriveMimeType.DOC.value:
@@ -822,7 +822,6 @@ def _convert_drive_item_to_document(
                 # try both retriever_email and primary_admin_email if necessary
                 retriever_email=retriever_email,
                 admin_email=permission_sync_context.primary_admin_email,
-                add_prefix=True,  # Indexing path - prefix here
                 fallback_user_email=retriever_email,
             )
             if permission_sync_context
@@ -868,6 +867,8 @@ def _convert_drive_item_to_document(
             external_access=external_access,
             parent_hierarchy_raw_node_id=(file.get("parents") or [None])[0],
             file_id=staged_file_id,
+            source_mime_type=mime_type or None,
+            source_size_bytes=size_bytes,
         )
     except Exception as e:
         doc_id = "unknown"

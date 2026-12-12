@@ -95,11 +95,11 @@ def no_external_services() -> Iterator[None]:
             return_value=None,
         ),
         patch(
-            "onyx.connectors.blob.connector.store_image_and_create_section",
+            "onyx.connectors.cross_connector_utils.storage_file_document.store_image_and_create_section",
             return_value=(ImageSection(image_file_id="image", link=None), "image"),
         ),
         patch(
-            "onyx.connectors.blob.connector.extract_and_stage_tabular_file",
+            "onyx.connectors.cross_connector_utils.storage_file_document.extract_and_stage_tabular_file",
             return_value=SimpleNamespace(
                 sections=[TextSection(text="item,cost", link=None)],
                 staged_file_id="table",

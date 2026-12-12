@@ -4,7 +4,7 @@ import argparse
 import subprocess
 import time
 
-from onyx.redis.redis_pool import get_redis_client
+from onyx.redis.redis_pool import get_shared_redis_client
 from onyx.utils.logger import setup_logger
 
 logger = setup_logger()
@@ -23,7 +23,10 @@ def main(key: str, program: str, conf: str) -> None:
     """
     logger.info("supervisord_watchdog starting: program=%s conf=%s", program, conf)
 
-    r = get_redis_client()
+    # The heartbeat is a deployment-global signal written into the shared namespace.
+    # A tenant-scoped client would both require a tenant context this process does not
+    # have and look the key up in the wrong namespace.
+    r = get_shared_redis_client()
 
     last_heartbeat = time.monotonic()
     num_lookup_failures = 0

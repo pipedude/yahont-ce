@@ -7,12 +7,12 @@ recovery (``onyx.llm.tool_parsing``) must treat DSML like ``<function_calls>``:
 strip it from the visible answer and turn it into a real tool call.
 """
 
-from onyx.chat.llm_step import extract_tool_calls_from_response_text
+from onyx.llm.models import ToolDefinition
 from onyx.llm.tool_parsing import (
     XmlToolCallContentFilter,
+    extract_tool_calls_from_response_text,
     looks_like_xml_tool_call_payload,
 )
-from onyx.server.query_and_chat.placement import Placement
 
 # DeepSeek V4 wraps calls in `tool_calls`; V3.2 in `function_calls`. The bar is
 # the fullwidth vertical line U+FF5C.
@@ -29,26 +29,24 @@ V4_CALL = (
 V32_CALL = V4_CALL.replace("tool_calls>", "function_calls>")
 
 
-def _tool_defs() -> list[dict]:
+def _tool_defs() -> list[ToolDefinition]:
     return [
-        {
-            "type": "function",
-            "function": {
-                "name": "generate_image",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "prompt": {"type": "string"},
-                        "shape": {"type": "string"},
-                        "reference_image_file_ids": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                        },
+        ToolDefinition(
+            name="generate_image",
+            description="Generate an image",
+            parameters={
+                "type": "object",
+                "properties": {
+                    "prompt": {"type": "string"},
+                    "shape": {"type": "string"},
+                    "reference_image_file_ids": {
+                        "type": "array",
+                        "items": {"type": "string"},
                     },
-                    "required": ["prompt"],
                 },
+                "required": ["prompt"],
             },
-        }
+        )
     ]
 
 
@@ -56,7 +54,6 @@ def _extract(text: str) -> list:
     return extract_tool_calls_from_response_text(
         response_text=text,
         tool_definitions=_tool_defs(),
-        placement=Placement(turn_index=0, tab_index=0, sub_turn_index=None),
     )
 
 
@@ -70,8 +67,8 @@ def test_extracts_deepseek_v4_tool_call() -> None:
     calls = _extract("Попробую ещё раз.\n" + V4_CALL)
 
     assert len(calls) == 1
-    assert calls[0].tool_name == "generate_image"
-    assert calls[0].tool_args == {
+    assert calls[0].name == "generate_image"
+    assert calls[0].arguments == {
         "prompt": "Кот держит лимонад",
         "reference_image_file_ids": ["d3bea36e-97c9-45e5-bda9-8f85c9c03487"],
         "shape": "portrait",
@@ -81,8 +78,8 @@ def test_extracts_deepseek_v4_tool_call() -> None:
 def test_extracts_deepseek_v32_tool_call() -> None:
     calls = _extract(V32_CALL)
 
-    assert [c.tool_name for c in calls] == ["generate_image"]
-    assert calls[0].tool_args["shape"] == "portrait"
+    assert [c.name for c in calls] == ["generate_image"]
+    assert calls[0].arguments["shape"] == "portrait"
 
 
 def test_filter_strips_dsml_block_and_keeps_answer_text() -> None:

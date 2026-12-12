@@ -1,5 +1,6 @@
 "use client";
 
+import { useNavigation } from "@opal/navigation";
 import { IconLoader } from "@opal/loaders";
 import {
   useCallback,
@@ -10,7 +11,6 @@ import {
 } from "react";
 import { useTranslations } from "next-intl";
 import useSWR, { useSWRConfig } from "swr";
-import { useRouter } from "next/navigation";
 import {
   Button,
   Card,
@@ -21,6 +21,7 @@ import {
   MessageCard,
   Tooltip,
   Text,
+  useCreateModal,
 } from "@opal/components";
 import { SvgAlertTriangle, SvgBlocks, SvgShare, SvgTrash } from "@opal/icons";
 import {
@@ -85,7 +86,7 @@ export default function SkillEditorPage({
   const isCreating = skillId === undefined;
   const hasAppContext = externalAppId !== undefined;
   const isCreatingForApp = isCreating && hasAppContext;
-  const router = useRouter();
+  const navigation = useNavigation();
   const { isAdmin, user } = useUser();
   const creationDraft = useMemo(
     () => (isCreating && draftId ? getSkillCreationDraft(draftId) : undefined),
@@ -125,7 +126,9 @@ export default function SkillEditorPage({
     name: name || t("editor.header.createTitle"),
   };
   const [shareOpen, setShareOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const deleteModal = useCreateModal();
+  const confirmUploadModal = useCreateModal();
+  const nameConflictModal = useCreateModal();
   const [isSaving, setIsSaving] = useState(false);
   const [isPreparingFiles, setIsPreparingFiles] = useState(false);
   const [isUploadingFiles, setIsUploadingFiles] = useState(false);
@@ -207,7 +210,7 @@ export default function SkillEditorPage({
     !isSaving;
 
   function leaveEditor() {
-    router.push(
+    navigation.go(
       hasAppContext ? externalAppAdminUrl(externalAppId) : "/craft/v1/skills"
     );
   }
@@ -244,7 +247,7 @@ export default function SkillEditorPage({
           },
           pendingFilesUpload?.file
         );
-        setConflictingSkillName(null);
+        nameConflictModal.toggle(false);
         if (draftId) discardSkillCreationDraft(draftId);
         if (isCreatingForApp) {
           // The app editor reads this cache as soon as we return. Wait for its
@@ -262,10 +265,11 @@ export default function SkillEditorPage({
           console.error("Failed to refresh skill data after creation", error);
         });
         toast.success(t("editor.toasts.created", { name: created.name }));
-        router.replace(
+        navigation.go(
           isCreatingForApp
             ? externalAppAdminUrl(externalAppId)
-            : "/craft/v1/skills"
+            : "/craft/v1/skills",
+          { replace: true }
         );
         return;
       }
@@ -296,6 +300,7 @@ export default function SkillEditorPage({
         isSkillNameConflict(err)
       ) {
         setConflictingSkillName(name.trim());
+        nameConflictModal.toggle(true);
         return;
       }
       console.error("Failed to save skill", err);
@@ -367,6 +372,7 @@ export default function SkillEditorPage({
         return;
       }
       setFilesUploadToConfirm(upload);
+      confirmUploadModal.toggle(true);
       return;
     }
     void applyFilesUpload(upload);
@@ -551,10 +557,9 @@ export default function SkillEditorPage({
                     <Card border="solid" rounding={4} padding={2}>
                       <Section gap={2} alignItems="stretch" height="auto">
                         <Content
+                          font="main-content-emphasis"
                           title={t("editor.import.title")}
                           description={t("editor.import.description")}
-                          sizePreset="main-content"
-                          variant="section"
                         />
                         <SkillFilesPicker
                           disabled={filesUploadDisabled}
@@ -591,10 +596,9 @@ export default function SkillEditorPage({
 
               <Section alignItems="stretch">
                 <Content
+                  font="main-content-emphasis"
                   title={t("editor.details.title")}
                   description={t("editor.details.description")}
-                  sizePreset="main-content"
-                  variant="section"
                 />
                 <InputVertical
                   withLabel="name"
@@ -664,10 +668,9 @@ export default function SkillEditorPage({
                   gap={2}
                 >
                   <Content
+                    font="main-content-emphasis"
                     title={t("editor.instructions.title")}
                     description={t("editor.instructions.description")}
-                    sizePreset="main-content"
-                    variant="section"
                   />
                   <InstructionsDisplayModeToggle
                     value={instructionsDisplayMode}
@@ -703,10 +706,9 @@ export default function SkillEditorPage({
 
               <Section gap={2} alignItems="stretch" height="auto">
                 <Content
+                  font="main-content-emphasis"
                   title={t("editor.files.title")}
                   description={t("editor.files.description")}
-                  sizePreset="main-content"
-                  variant="section"
                 />
                 <Card border="solid" rounding={4}>
                   <SkillFileTree
@@ -765,7 +767,7 @@ export default function SkillEditorPage({
                             prominence="secondary"
                             icon={SvgTrash}
                             disabled={isDeleting}
-                            onClick={() => setDeleteOpen(true)}
+                            onClick={() => deleteModal.toggle(true)}
                           >
                             {t("editor.delete.button.label")}
                           </Button>
@@ -797,44 +799,48 @@ export default function SkillEditorPage({
         />
       ) : null}
 
-      {filesUploadToConfirm && (
-        <ConfirmationModalLayout
-          icon={SvgAlertTriangle}
-          title={
-            isCreating
-              ? t("editor.confirmUpload.importTitle")
-              : t("editor.confirmUpload.replaceTitle")
-          }
-          onClose={() => setFilesUploadToConfirm(null)}
-          submit={
-            <Button
-              type="button"
-              onClick={() => {
-                const upload = filesUploadToConfirm;
-                setFilesUploadToConfirm(null);
-                void applyFilesUpload(upload);
-              }}
-            >
-              {isCreating
-                ? t("editor.confirmUpload.importSubmit.label")
-                : t("editor.confirmUpload.replaceSubmit.label")}
-            </Button>
-          }
-        >
-          {isCreating
-            ? t("editor.confirmUpload.importBody")
-            : t("editor.confirmUpload.replaceBody")}
-        </ConfirmationModalLayout>
-      )}
+      <confirmUploadModal.Provider>
+        {filesUploadToConfirm && (
+          <ConfirmationModalLayout
+            icon={SvgAlertTriangle}
+            title={
+              isCreating
+                ? t("editor.confirmUpload.importTitle")
+                : t("editor.confirmUpload.replaceTitle")
+            }
+            onClose={() => confirmUploadModal.toggle(false)}
+            submit={
+              <Button
+                type="button"
+                onClick={() => {
+                  const upload = filesUploadToConfirm;
+                  confirmUploadModal.toggle(false);
+                  void applyFilesUpload(upload);
+                }}
+              >
+                {isCreating
+                  ? t("editor.confirmUpload.importSubmit.label")
+                  : t("editor.confirmUpload.replaceSubmit.label")}
+              </Button>
+            }
+          >
+            {isCreating
+              ? t("editor.confirmUpload.importBody")
+              : t("editor.confirmUpload.replaceBody")}
+          </ConfirmationModalLayout>
+        )}
+      </confirmUploadModal.Provider>
 
-      {conflictingSkillName && (
-        <SkillNameConflictModal
-          skillName={conflictingSkillName}
-          onClose={() => setConflictingSkillName(null)}
-          onConfirm={() => void handleSave(undefined, true)}
-          pending={isSaving}
-        />
-      )}
+      <nameConflictModal.Provider>
+        {conflictingSkillName && (
+          <SkillNameConflictModal
+            skillName={conflictingSkillName}
+            onClose={() => nameConflictModal.toggle(false)}
+            onConfirm={() => void handleSave(undefined, true)}
+            pending={isSaving}
+          />
+        )}
+      </nameConflictModal.Provider>
 
       <UnsavedChangesModal
         open={unsavedChanges.confirmationOpen}
@@ -842,20 +848,22 @@ export default function SkillEditorPage({
         onDiscard={unsavedChanges.discardAndLeave}
       />
 
-      {skill && deleteOpen && (
-        <ConfirmEntityModal
-          danger
-          entityType={t("editor.deleteModal.entityType")}
-          entityName={skill.name}
-          actionButtonText={
-            isDeleting
-              ? t("editor.deleteModal.pendingLabel")
-              : t("editor.deleteModal.label")
-          }
-          onClose={() => setDeleteOpen(false)}
-          onSubmit={handleDeleteConfirmed}
-        />
-      )}
+      <deleteModal.Provider>
+        {skill && (
+          <ConfirmEntityModal
+            danger
+            entityType={t("editor.deleteModal.entityType")}
+            entityName={skill.name}
+            actionButtonText={
+              isDeleting
+                ? t("editor.deleteModal.pendingLabel")
+                : t("editor.deleteModal.label")
+            }
+            onClose={() => deleteModal.toggle(false)}
+            onSubmit={handleDeleteConfirmed}
+          />
+        )}
+      </deleteModal.Provider>
     </form>
   );
 }

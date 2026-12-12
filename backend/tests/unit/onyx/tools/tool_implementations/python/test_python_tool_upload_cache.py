@@ -12,7 +12,10 @@ from uuid import uuid4
 
 import pytest
 
-from onyx.tools.models import ChatFile, PythonToolOverrideKwargs, ToolResponse
+from onyx.agents.tools import ToolInvocation
+from onyx.llm.cancellation import CancellationSignal
+from onyx.llm.models import ToolResult
+from onyx.tools.models import ChatFile, ToolContext
 from onyx.tools.tool_implementations.python.code_interpreter_client import (
     StreamResultEvent,
 )
@@ -36,12 +39,7 @@ def _make_stream_result() -> StreamResultEvent:
 
 
 def _make_tool() -> PythonTool:
-    emitter = MagicMock()
-    return PythonTool(tool_id=1, emitter=emitter, chat_session_id=uuid4())
-
-
-def _make_override(files: list[ChatFile]) -> PythonToolOverrideKwargs:
-    return PythonToolOverrideKwargs(chat_files=files)
+    return PythonTool(tool_id=1, chat_session_id=uuid4())
 
 
 def _run_tool(
@@ -49,9 +47,8 @@ def _run_tool(
     mock_client: MagicMock,
     files: list[ChatFile],
     code: str = "print('hi')",
-) -> ToolResponse:
+) -> ToolResult:
     """Call tool.run() with a mocked CodeInterpreterClient context manager."""
-    from onyx.server.query_and_chat.placement import Placement
 
     mock_client.execute_streaming.return_value = iter([_make_stream_result()])
 
@@ -59,11 +56,18 @@ def _run_tool(
     ctx.__enter__ = MagicMock(return_value=mock_client)
     ctx.__exit__ = MagicMock(return_value=False)
 
-    placement = Placement(turn_index=0, tab_index=0)
-    override = _make_override(files)
-
     with patch(f"{TOOL_MODULE}.CodeInterpreterClient", return_value=ctx):
-        return tool.run(placement=placement, override_kwargs=override, code=code)
+        result = tool.run(
+            invocation=ToolInvocation(
+                call_id="test",
+                arguments={"code": code},
+                cancellation=CancellationSignal(),
+                update=lambda _progress: None,
+            ),
+            context=ToolContext(chat_files=files),
+        )
+    assert isinstance(result, ToolResult)
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -103,14 +107,15 @@ def test_cached_file_id_is_staged_on_second_run() -> None:
     ctx.__enter__ = MagicMock(return_value=client)
     ctx.__exit__ = MagicMock(return_value=False)
 
-    from onyx.server.query_and_chat.placement import Placement
-
-    placement = Placement(turn_index=1, tab_index=0)
     with patch(f"{TOOL_MODULE}.CodeInterpreterClient", return_value=ctx):
         tool.run(
-            placement=placement,
-            override_kwargs=_make_override(files),
-            code="print('hi')",
+            invocation=ToolInvocation(
+                call_id="test",
+                arguments={"code": "print('hi')"},
+                cancellation=CancellationSignal(),
+                update=lambda _progress: None,
+            ),
+            context=ToolContext(chat_files=files),
         )
 
     # The second execute_streaming call should include the file
@@ -265,8 +270,8 @@ def test_upload_failure_not_cached() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _result_of(resp: ToolResponse) -> dict:
-    return json.loads(resp.llm_facing_response)
+def _result_of(resp: ToolResult) -> dict:
+    return json.loads(resp.text)
 
 
 @patch(f"{TOOL_MODULE}.CODE_INTERPRETER_MAX_STAGED_FILES", 2)
@@ -551,8 +556,6 @@ def test_staging_notice_combines_drops_and_upload_failures() -> None:
 def test_logs_omit_code_filenames_and_error_text(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from onyx.server.query_and_chat.placement import Placement
-
     code_marker = "code_marker_9c1e"
     file_marker = "file_marker_4b2d.csv"
     error_marker = "error_marker_77aa"
@@ -574,10 +577,15 @@ def test_logs_omit_code_filenames_and_error_text(
         caplog.at_level(logging.DEBUG, logger="onyx.utils.logger"),
         patch(f"{TOOL_MODULE}.CodeInterpreterClient", return_value=ctx),
     ):
-        response = tool.run(
-            placement=Placement(turn_index=0, tab_index=0),
-            override_kwargs=_make_override(
-                [
+        result = tool.run(
+            invocation=ToolInvocation(
+                call_id="test",
+                arguments={"code": f"print('{code_marker}')"},
+                cancellation=CancellationSignal(),
+                update=lambda _progress: None,
+            ),
+            context=ToolContext(
+                chat_files=[
                     ChatFile(filename=file_marker, content=b"data"),
                     ChatFile.lazy_from_filename(
                         filename=f"lazy_{file_marker}",
@@ -585,10 +593,10 @@ def test_logs_omit_code_filenames_and_error_text(
                     ),
                 ]
             ),
-            code=f"print('{code_marker}')",
         )
 
-    assert json.loads(response.llm_facing_response)["error"]
+    assert isinstance(result, ToolResult)
+    assert json.loads(result.content)["error"]
     client.upload_file.assert_called_once()
     assert caplog.records
     # caplog.text includes formatted tracebacks.

@@ -40,8 +40,7 @@ export default function PaymentMethodCard({
         icon={SvgCreditCard}
         title={label}
         description={expiry ? t("expiry", { value: expiry }) : undefined}
-        sizePreset="main-ui"
-        variant="section"
+        font="main-ui-action"
         padding={0}
         responsive
         rightChildren={

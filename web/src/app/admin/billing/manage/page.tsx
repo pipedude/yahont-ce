@@ -11,7 +11,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigation, useSearchParams } from "@opal/navigation";
 import { useTranslations } from "next-intl";
 import { SettingsLayouts, toast } from "@opal/layouts";
 import { MessageCard } from "@opal/components";
@@ -31,7 +31,7 @@ export default function ManagePlanPage() {
   const t = useTranslations("admin.billing.manage");
   const declineMessage = useDeclineMessage();
   const searchParams = useSearchParams();
-  const router = useRouter();
+  const navigation = useNavigation();
 
   const [wizardOpen, setWizardOpen] = useState(false);
   // The wizard's step lives here: the header's Back walks the wizard back
@@ -56,7 +56,7 @@ export default function ManagePlanPage() {
   const closeWizard = useCallback(() => setWizardOpen(false), []);
   const handleBack = useCallback(() => {
     if (!wizardOpen) {
-      router.push("/admin/billing");
+      navigation.go("/admin/billing");
       return;
     }
     if (wizardStep === 2) {
@@ -64,7 +64,7 @@ export default function ManagePlanPage() {
       return;
     }
     setWizardOpen(false);
-  }, [router, wizardOpen, wizardStep]);
+  }, [navigation, wizardOpen, wizardStep]);
 
   // The ЮKassa return: strip the transit params from the URL, poll the
   // charge, invalidate the billing SWR tree. The frontend never repeats the
@@ -78,7 +78,7 @@ export default function ManagePlanPage() {
     // advance, otherwise from sessionStorage — the control plane creates the charge
     // during the pay request, so the id cannot ride the return_url.
     const chargeId = searchParams.get("charge") ?? takePendingCharge();
-    router.replace("/admin/billing/manage");
+    navigation.go("/admin/billing/manage", { replace: true });
     if (!chargeId) {
       // A binding return carries no charge — refresh the tree so the
       // newly activated method renders (payment_method.active is async).

@@ -8,6 +8,7 @@
  */
 
 import { useState } from "react";
+import { useNavigation } from "@opal/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import useSWR from "swr";
 import { Button, Modal, Text } from "@opal/components";
@@ -39,6 +40,7 @@ export default function InvoiceDetailModal({
   onClose: () => void;
 }) {
   const t = useTranslations("admin.billing.manage.invoices");
+  const navigation = useNavigation();
   const locale = useLocale();
   const declineMessage = useDeclineMessage();
   const { data } = useSWR<Invoice>(
@@ -58,7 +60,7 @@ export default function InvoiceDetailModal({
       // The return polls this charge — the id is created during this
       // request, so it travels through sessionStorage.
       rememberPendingCharge(result.charge_id);
-      window.location.href = result.confirmation_url;
+      navigation.load(result.confirmation_url);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("pay"));
       setPaying(false);
@@ -73,7 +75,7 @@ export default function InvoiceDetailModal({
       return;
     }
     rememberPendingCharge(attempt.charge_id);
-    window.location.href = attempt.confirmation_url;
+    navigation.load(attempt.confirmation_url);
   };
 
   // While ANY attempt is in flight the backend refuses a duplicate pay

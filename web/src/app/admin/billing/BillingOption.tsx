@@ -8,9 +8,9 @@
  */
 
 import { useTranslations } from "next-intl";
-import { Section } from "@/layouts/general-layouts";
+import { Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
-import Text from "@/refresh-components/texts/Text";
+import { Text } from "@opal/components";
 // The component owns its styles: every route that renders a card needs
 // them, and a page-level import is easy to forget.
 import "./billing.css";
@@ -47,14 +47,18 @@ export default function BillingOption({
           height="fit"
           width="fit"
         >
-          <Text mainUiAction className="billing-option-title">
-            {title}
-          </Text>
+          <div className="billing-option-title">
+            <Text font="main-ui-action">{title}</Text>
+          </div>
           <div className="billing-option-price">
-            <Text mainContentEmphasis text04>
+            <Text font="main-content-emphasis" color="text-04">
               {t("checkout.price.label", { price })}
             </Text>
-            <Text secondaryBody text03 nowrap>
+            <Text
+              font="secondary-body"
+              color="text-03"
+              wordWrap="whitespace-nowrap"
+            >
               {t("checkout.perSeatMonth.label")}
             </Text>
           </div>

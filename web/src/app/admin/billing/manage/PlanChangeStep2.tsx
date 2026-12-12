@@ -12,10 +12,10 @@
  */
 
 import { useState } from "react";
+import { useNavigation } from "@opal/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, Divider, InputCheckbox, Text } from "@opal/components";
-import { Section } from "@/layouts/general-layouts";
-import { toast } from "@opal/layouts";
+import { toast, Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
 import { SvgUsers } from "@opal/icons";
 import { formatDateShort } from "@/lib/dateUtils";
@@ -50,6 +50,7 @@ export default function PlanChangeStep2({
   onDone: () => void;
 }) {
   const t = useTranslations("admin.billing.manage.wizard");
+  const navigation = useNavigation();
   const locale = useLocale();
   const tManage = useTranslations("admin.billing.manage");
   const [consent, setConsent] = useState(false);
@@ -84,7 +85,7 @@ export default function PlanChangeStep2({
         // travels through sessionStorage: the control plane creates the
         // charge during this request, so it cannot ride the return_url.
         rememberPendingCharge(result.charge_id);
-        window.location.href = result.confirmation_url;
+        navigation.load(result.confirmation_url);
         return;
       }
       await invalidateBillingTree();
@@ -138,7 +139,7 @@ export default function PlanChangeStep2({
           width="fit"
         >
           <SvgUsers size={24} />
-          <Text font="heading-h2" color="text-04">
+          <Text font="heading-headline" color="text-04">
             {t("step2Title")}
           </Text>
         </Section>

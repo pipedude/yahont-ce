@@ -11,9 +11,8 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import useSWR from "swr";
-import { Section } from "@/layouts/general-layouts";
 import { Button, Text } from "@opal/components";
-import { ContentAction } from "@opal/layouts";
+import { ContentAction, Section } from "@opal/layouts";
 import { SvgFileText } from "@opal/icons";
 import Card from "@/refresh-components/cards/Card";
 import { errorHandlingFetcher } from "@/lib/fetcher";
@@ -50,8 +49,7 @@ export default function InvoiceHistorySection() {
     <Section flexDirection="column" alignItems="stretch" gap={2} height="auto">
       <ContentAction
         title={t("invoices.title")}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
       />
       {invoices.length === 0 ? (

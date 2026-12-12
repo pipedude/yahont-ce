@@ -11,9 +11,8 @@
 import { useState } from "react";
 import useSWR, { mutate } from "swr";
 import { useTranslations } from "next-intl";
-import { Section } from "@/layouts/general-layouts";
 import { Button, InputTypeIn, Text } from "@opal/components";
-import { ContentAction, InputVertical, toast } from "@opal/layouts";
+import { ContentAction, InputVertical, toast, Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
 import { errorHandlingFetcher } from "@/lib/fetcher";
 import { SWR_KEYS } from "@/lib/swr-keys";
@@ -76,8 +75,7 @@ export default function BillingAccountSection() {
       >
         <ContentAction
           title={t("account.title")}
-          sizePreset="main-content"
-          variant="section"
+          font="main-content-emphasis"
           padding={0}
         />
         <Card>
@@ -153,8 +151,7 @@ export default function BillingAccountSection() {
     <Section flexDirection="column" alignItems="stretch" gap={2} height="auto">
       <ContentAction
         title={t("account.title")}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
       />
       <Card>

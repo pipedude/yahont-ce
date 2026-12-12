@@ -14,10 +14,10 @@
  */
 
 import { useState } from "react";
+import { useNavigation } from "@opal/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, Divider, MessageCard, Text } from "@opal/components";
-import { Section } from "@/layouts/general-layouts";
-import { InputHorizontal } from "@opal/layouts";
+import { InputHorizontal, Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
 import { InputNumber } from "@opal/components";
 import { SvgArrowRight, SvgUsers } from "@opal/icons";
@@ -58,6 +58,7 @@ export default function PlanChangeWizard({
   onDone: () => void;
 }) {
   const t = useTranslations("admin.billing.manage.wizard");
+  const navigation = useNavigation();
   const locale = useLocale();
   // The tariff cards are shared with the checkout — one wording, one look.
   const tCheckout = useTranslations("admin.billing.checkout");
@@ -144,7 +145,7 @@ export default function PlanChangeWizard({
             width="fit"
           >
             <SvgUsers size={24} />
-            <Text font="heading-h2" color="text-04">
+            <Text font="heading-headline" color="text-04">
               {t("step1Title")}
             </Text>
           </Section>
@@ -165,7 +166,7 @@ export default function PlanChangeWizard({
                 <Button
                   rightIcon={SvgArrowRight}
                   onClick={() => {
-                    window.location.href = "/admin/billing?upgrade=1";
+                    navigation.go("/admin/billing?upgrade=1");
                   }}
                 >
                   {tBilling("subscription.upgradeNow.label")}
@@ -194,7 +195,7 @@ export default function PlanChangeWizard({
             width="fit"
           >
             <SvgUsers size={24} />
-            <Text font="heading-h2" color="text-04">
+            <Text font="heading-headline" color="text-04">
               {t("step1Title")}
             </Text>
           </Section>
@@ -264,7 +265,7 @@ export default function PlanChangeWizard({
           width="fit"
         >
           <SvgUsers size={24} />
-          <Text font="heading-h2" color="text-04">
+          <Text font="heading-headline" color="text-04">
             {t("step1Title")}
           </Text>
         </Section>

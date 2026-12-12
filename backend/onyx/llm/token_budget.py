@@ -11,20 +11,24 @@ from onyx.llm.model_capabilities import (
     model_identity_names,
 )
 
+TOKEN_COUNT_CACHE_SIZE = 1024
+
 
 class TokenBudget(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    input_tokens: int
     max_output_tokens: int | None
     context_tokens: int | None
     safety_tokens: int
 
     def output_allowance(self, estimated_input_tokens: int) -> int | None:
-        if self.max_output_tokens is None or self.context_tokens is None:
+        if self.max_output_tokens is None:
             return None
         if estimated_input_tokens < 0:
             raise ValueError("estimated_input_tokens must be non-negative")
+
+        if self.context_tokens is None:
+            return self.max_output_tokens
 
         available_output_tokens = (
             self.context_tokens - self.safety_tokens - estimated_input_tokens
@@ -60,14 +64,12 @@ def resolve_token_budget(llm: LLM) -> TokenBudget:
         model_output = _positive_int(model_obj.get("max_output_tokens"))
         if model_input is not None and model_output is not None:
             return TokenBudget(
-                input_tokens=input_tokens,
                 max_output_tokens=model_output,
                 context_tokens=_positive_int(model_obj.get("max_context_tokens"))
-                or model_input,
+                or _positive_int(model_obj.get("max_tokens", model_input)),
                 safety_tokens=safety_tokens,
             )
     return TokenBudget(
-        input_tokens=input_tokens,
         max_output_tokens=None,
         context_tokens=None,
         safety_tokens=safety_tokens,

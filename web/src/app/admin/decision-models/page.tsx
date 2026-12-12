@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound } from "@opal/navigation";
 import { DECISION_MODELS_HIDDEN } from "@/lib/languageModels/cloudVisibility";
 import DecisionModelsPage from "@/views/admin/DecisionModelsPage";
 

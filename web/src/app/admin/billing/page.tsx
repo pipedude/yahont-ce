@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useNavigation, useSearchParams } from "@opal/navigation";
 import { useTranslations } from "next-intl";
 import { mutate } from "swr";
-import { SettingsLayouts, toast } from "@opal/layouts";
-import { Section } from "@/layouts/general-layouts";
-import Text from "@/refresh-components/texts/Text";
+import { SettingsLayouts, toast, Section } from "@opal/layouts";
 import { SvgArrowUpCircle, SvgWallet } from "@opal/icons";
 import type { IconProps } from "@opal/types";
 import {
@@ -23,7 +21,7 @@ import { invalidateBillingInformation } from "@/lib/billing/information-keys";
 import { NEXT_PUBLIC_CLOUD_ENABLED } from "@/lib/constants";
 import { SWR_KEYS } from "@/lib/swr-keys";
 import { useUser } from "@/providers/UserProvider";
-import { Enter, LinkButton, MessageCard } from "@opal/components";
+import { Presence, LinkButton, MessageCard, Text } from "@opal/components";
 
 import PlansView from "./PlansView";
 import CheckoutView from "./CheckoutView";
@@ -76,7 +74,7 @@ function FooterLinks({
     <Section flexDirection="row" justifyContent="center" gap={4} height="auto">
       {onActivateLicense && !hideLicenseLink && (
         <>
-          <Text secondaryBody text03>
+          <Text font="secondary-body" color="text-03">
             {t("footer.licenseKeyPrompt.label")}
           </Text>
           <LinkButton onClick={onActivateLicense} external={false}>
@@ -99,7 +97,7 @@ function FooterLinks({
 export default function BillingPage() {
   const t = useTranslations("admin.billing");
   const declineMessage = useDeclineMessage();
-  const router = useRouter();
+  const navigation = useNavigation();
   const searchParams = useSearchParams();
   // Start with null view to prevent flash - will be set once data loads
   const [view, setView] = useState<BillingView | null>(null);
@@ -154,7 +152,7 @@ export default function BillingPage() {
         hasSubscription || (isSelfHosted && licenseData?.has_license);
       if (searchParams.get("upgrade") === "1") {
         setView("checkout");
-        router.replace("/admin/billing", { scroll: false });
+        navigation.go("/admin/billing", { replace: true, scroll: false });
         return;
       }
       setView(shouldShowDetails ? "details" : "plans");
@@ -166,7 +164,7 @@ export default function BillingPage() {
     licenseData?.has_license,
     view,
     searchParams,
-    router,
+    navigation,
   ]);
 
   // Read activating state from sessionStorage after mount (avoids SSR hydration mismatch)
@@ -200,7 +198,7 @@ export default function BillingPage() {
     const chargeId =
       searchParams.get("charge") ??
       sessionStorage.getItem("billing_pending_charge");
-    router.replace("/admin/billing", { scroll: false });
+    navigation.go("/admin/billing", { replace: true, scroll: false });
     if (!chargeId) {
       return;
     }
@@ -243,7 +241,7 @@ export default function BillingPage() {
 
     if (!sessionId) return;
 
-    router.replace("/admin/billing", { scroll: false });
+    navigation.go("/admin/billing", { replace: true, scroll: false });
 
     let cancelled = false;
 
@@ -261,7 +259,7 @@ export default function BillingPage() {
             if (cancelled) return;
             refreshLicense();
             // Refresh settings so EE-gated UI (e.g. sidebar) updates immediately.
-            router.refresh();
+            navigation.refresh();
             mutate(SWR_KEYS.settings);
             mutate(SWR_KEYS.enterpriseSettings);
             // Navigate to billing details now that the license is active
@@ -299,7 +297,7 @@ export default function BillingPage() {
     };
     // changeView intentionally omitted: it only calls stable state setters and the
     // effect runs at most once (when the session_id param is present).
-  }, [searchParams, router, refreshBilling, refreshLicense]);
+  }, [searchParams, navigation, refreshBilling, refreshLicense]);
 
   // Poll every 15s while activating, up to 2 minutes, to detect when the license arrives.
   useEffect(() => {
@@ -325,7 +323,7 @@ export default function BillingPage() {
         refreshLicense();
         refreshBilling();
         // Refresh settings so EE-gated UI (e.g. sidebar) updates immediately.
-        router.refresh();
+        navigation.refresh();
         mutate(SWR_KEYS.settings);
         mutate(SWR_KEYS.enterpriseSettings);
         changeView("details");
@@ -401,7 +399,7 @@ export default function BillingPage() {
     refreshLicense();
     refreshBilling();
     // Refresh settings so EE-gated UI (e.g. sidebar) updates immediately.
-    router.refresh();
+    navigation.refresh();
     mutate(SWR_KEYS.settings);
     mutate(SWR_KEYS.enterpriseSettings);
     // Navigate to billing details now that the license is active
@@ -518,7 +516,7 @@ export default function BillingPage() {
     return (
       <>
         {showLicenseActivationInput && !isManualLicenseOnly && (
-          <Enter>
+          <Presence>
             <LicenseActivationCard
               isOpen={showLicenseActivationInput}
               onSuccess={handleLicenseActivated}
@@ -528,7 +526,7 @@ export default function BillingPage() {
                 setShowLicenseActivationInput(false);
               }}
             />
-          </Enter>
+          </Presence>
         )}
         <FooterLinks
           hasSubscription={!!hasSubscription || !!licenseData?.has_license}

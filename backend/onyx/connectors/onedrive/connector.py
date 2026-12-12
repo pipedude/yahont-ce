@@ -141,7 +141,7 @@ def user_root_node(
         display_name=user.display_name or user.user_principal_name,
         link=drive.web_url,
         node_type=HierarchyNodeType.MY_DRIVE,
-        external_access=external_access or ExternalAccess.empty(),
+        external_access=external_access,
     )
 
 
@@ -178,7 +178,7 @@ def folder_node(
         display_name=item.name or "",
         link=item.web_url,
         node_type=HierarchyNodeType.FOLDER,
-        external_access=external_access or ExternalAccess.empty(),
+        external_access=external_access,
     )
 
 
@@ -218,6 +218,8 @@ def drive_item_document(
         external_access=external_access or ExternalAccess.empty(),
         parent_hierarchy_raw_node_id=parent_hierarchy_raw_node_id,
         file_id=content.staged_file_id,
+        source_mime_type=item.mime_type,
+        source_size_bytes=item.size,
     )
 
 

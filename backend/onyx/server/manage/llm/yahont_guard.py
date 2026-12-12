@@ -52,7 +52,20 @@ def guard_yahont_upsert(
     sent_by_name = {mc.name: mc for mc in request.model_configurations}
     restricted: list[ModelConfigurationUpsertRequest] = []
     for stored in existing_provider.model_configurations:
-        model = ModelConfigurationUpsertRequest.from_model(stored)
+        # Rebuild the stored row: the upsert overwrites display names outright,
+        # so they must round-trip. Capability flags stay None — for an existing
+        # row the upsert keeps the stored flows, so catalog capabilities are
+        # immutable either way.
+        model = ModelConfigurationUpsertRequest(
+            name=stored.name,
+            is_visible=stored.is_visible,
+            max_input_tokens=stored.max_input_tokens,
+            display_name=stored.display_name,
+            custom_display_name=stored.custom_display_name,
+            reasoning_effort_max=stored.reasoning_effort_max,
+            reasoning_effort_default=stored.reasoning_effort_default,
+            temperature_default=stored.temperature_default,
+        )
         sent = sent_by_name.get(stored.name)
         if sent is not None:
             # The tunable fields apply only when the request sends them, so an

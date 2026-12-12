@@ -35,7 +35,7 @@ from onyx.db.search_settings import get_active_search_settings
 from onyx.document_index.factory import get_default_document_index
 from onyx.document_index.interfaces import MetadataUpdateRequest
 from onyx.redis.redis_connector import RedisConnector
-from onyx.redis.redis_pool import get_redis_client
+from onyx.redis.redis_pool import get_shared_redis_client
 from onyx.server.documents.models import ConnectorCredentialPairIdentifier
 
 DOCUMENT_BY_CC_PAIR_CLEANUP_MAX_RETRIES = 3
@@ -333,13 +333,16 @@ def document_by_cc_pair_cleanup_task(
 
 
 @shared_task(name=OnyxCeleryTask.CELERY_BEAT_HEARTBEAT, ignore_result=True, bind=True)  # ty: ignore[invalid-argument-type]
-def celery_beat_heartbeat(self: Task, *, tenant_id: str) -> None:  # noqa: ARG001
+def celery_beat_heartbeat(self: Task, *, tenant_id: str | None = None) -> None:  # noqa: ARG001
     """When this task runs, it writes a key to Redis with a TTL.
 
     An external observer can check this key to figure out if the celery beat is still running.
+    Beat liveness is a property of the single beat process, not of any tenant, so the
+    key lives in the shared namespace where the supervisord watchdog can read it without
+    a tenant context.
     """
     time_start = time.monotonic()
-    r = get_redis_client()
+    r = get_shared_redis_client()
     r.set(ONYX_CELERY_BEAT_HEARTBEAT_KEY, 1, ex=600)
     time_elapsed = time.monotonic() - time_start
     task_logger.info(f"celery_beat_heartbeat finished: elapsed={time_elapsed:.2f}")

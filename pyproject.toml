@@ -34,6 +34,7 @@ backend = [
     "azure-cognitiveservices-speech==1.50.0",
     "azure-identity>=1.23.0,<2.0.0",
     "azure-storage-blob>=12.24.0,<13.0.0",
+    "azure-storage-file-datalake>=12.19.0,<13.0.0",
     "beautifulsoup4==4.12.3",
     "boto3==1.43.3",
     "boxsdk==10.12.0",
@@ -81,7 +82,7 @@ backend = [
     # import namespace). passlib 1.7.4 is unmaintained and imports the stdlib
     # `crypt` module, which was removed in Python 3.13.
     "libpass==1.9.3",
-    "playwright==1.58.0",
+    "playwright==1.65.2",
     "psutil==7.1.3",
     "psycopg2-binary==2.9.10",
     "puremagic==1.28",
@@ -173,7 +174,7 @@ dev = [
 # One-tool groups, installed with `--only-group` by the pre-commit hooks: each
 # tool comes from hash-verified uv.lock artifacts without a full project sync,
 # and each pin below is the only one in the repo.
-ods = ["onyx-devtools[audit]==0.13.14"]
+ods = ["onyx-devtools[audit]==0.13.15"]
 ruff = ["ruff==0.16.1"]
 zizmor = ["zizmor==1.25.2"]
 

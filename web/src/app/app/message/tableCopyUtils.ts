@@ -1,5 +1,5 @@
 import type { Element, ElementContent } from "hast";
-import { CitationMap } from "@/app/app/interfaces";
+import { CitationMap } from "@/app/app/types";
 import { OnyxDocument } from "@/lib/search/types";
 import { transformLinkUri } from "@/lib/utils";
 

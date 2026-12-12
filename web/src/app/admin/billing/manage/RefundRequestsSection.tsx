@@ -10,9 +10,8 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import useSWR from "swr";
-import { Section } from "@/layouts/general-layouts";
 import { Button, Text } from "@opal/components";
-import { ContentAction } from "@opal/layouts";
+import { ContentAction, Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
 import { errorHandlingFetcher } from "@/lib/fetcher";
 import { SWR_KEYS } from "@/lib/swr-keys";
@@ -38,8 +37,7 @@ export default function RefundRequestsSection() {
     <Section flexDirection="column" alignItems="stretch" gap={2} height="auto">
       <ContentAction
         title={t("refunds.title")}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
       />
       {requests.length === 0 ? (

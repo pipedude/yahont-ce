@@ -8,13 +8,13 @@
  */
 
 import { useState } from "react";
+import { useNavigation } from "@opal/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import useSWR from "swr";
-import { Section } from "@/layouts/general-layouts";
 import { Button, Text } from "@opal/components";
 import { SvgArrowRight } from "@opal/icons";
 import { MessageCard } from "@opal/components";
-import { ContentAction } from "@opal/layouts";
+import { ContentAction, Section } from "@opal/layouts";
 import Card from "@/refresh-components/cards/Card";
 import { errorHandlingFetcher } from "@/lib/fetcher";
 import { SWR_KEYS } from "@/lib/swr-keys";
@@ -45,6 +45,7 @@ import CancelSubscriptionModal from "./CancelSubscriptionModal";
 
 export default function ManagePlanOverview() {
   const t = useTranslations("admin.billing.manage");
+  const navigation = useNavigation();
   const locale = useLocale();
   const { data: billing } = useBillingInformation();
   const { data: occupiedSeatsData } = useOccupiedSeats();
@@ -121,7 +122,7 @@ export default function ManagePlanOverview() {
     : "";
 
   const openWizard = () => {
-    window.location.href = "/admin/billing/manage?wizard=seats";
+    navigation.go("/admin/billing/manage?wizard=seats");
   };
 
   const openInvoice = openInvoices?.invoices.find(
@@ -155,7 +156,7 @@ export default function ManagePlanOverview() {
       // The return polls this charge — the id is created during this
       // request, so it travels through sessionStorage.
       rememberPendingCharge(result.charge_id);
-      window.location.href = result.confirmation_url;
+      navigation.load(result.confirmation_url);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("banners.payNow"));
       setPayingInvoice(false);
@@ -172,7 +173,7 @@ export default function ManagePlanOverview() {
         throw new Error(t("toasts.reactivateFailed"));
       }
       rememberPendingCharge(charge_id);
-      window.location.href = confirmation_url;
+      navigation.load(confirmation_url);
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : t("toasts.reactivateFailed")
@@ -219,7 +220,7 @@ export default function ManagePlanOverview() {
             <Button
               rightIcon={SvgArrowRight}
               onClick={() => {
-                window.location.href = "/admin/billing?upgrade=1";
+                navigation.go("/admin/billing?upgrade=1");
               }}
             >
               {t("banners.upgrade")}
@@ -271,7 +272,7 @@ export default function ManagePlanOverview() {
               onClick={
                 billing.seats === 0
                   ? () => {
-                      window.location.href = "/admin/billing?upgrade=1";
+                      navigation.go("/admin/billing?upgrade=1");
                     }
                   : handleReactivate
               }
@@ -294,7 +295,7 @@ export default function ManagePlanOverview() {
             <Button
               rightIcon={SvgArrowRight}
               onClick={() => {
-                window.location.href = "/admin/billing?upgrade=1";
+                navigation.go("/admin/billing?upgrade=1");
               }}
             >
               {t("banners.resubscribe")}
@@ -350,16 +351,14 @@ export default function ManagePlanOverview() {
       {/* ── the subscription card ───────────────────────────────────── */}
       <ContentAction
         title={t("currentSubscription.label")}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
       />
       <Card>
         <ContentAction
           title={t("subscription.title")}
           description={t("subscription.pricePerSeat", { price: pricePerSeat })}
-          sizePreset="main-ui"
-          variant="section"
+          font="main-ui-action"
           padding={0}
           responsive
           rightChildren={

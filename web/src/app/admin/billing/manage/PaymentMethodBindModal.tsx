@@ -9,6 +9,7 @@
  */
 
 import { useState } from "react";
+import { useNavigation } from "@opal/navigation";
 import { useTranslations } from "next-intl";
 
 import { Button, InputSingleSelect, Modal, Text } from "@opal/components";
@@ -24,6 +25,7 @@ export default function PaymentMethodBindModal({
   onClose: () => void;
 }) {
   const t = useTranslations("admin.billing.manage.paymentMethods.bindModal");
+  const navigation = useNavigation();
 
   const [methodType, setMethodType] = useState<BindableType>("bank_card");
   const [submitting, setSubmitting] = useState(false);
@@ -35,7 +37,7 @@ export default function PaymentMethodBindModal({
         `${window.location.origin}/admin/billing/manage?yk_return=1`,
         methodType
       );
-      window.location.href = binding.confirmation_url;
+      navigation.load(binding.confirmation_url);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("title"));
       setSubmitting(false);

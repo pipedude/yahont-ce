@@ -6,16 +6,18 @@ from datetime import datetime, timezone
 from typing import Any, NamedTuple
 from uuid import UUID
 
+from psycopg2.errors import QueryCanceled
 from sqlalchemy import (
+    BigInteger,
     CompoundSelect,
     Integer,
     Select,
     String,
     and_,
     case,
+    cast,
     column,
     delete,
-    distinct,
     exists,
     func,
     literal,
@@ -28,11 +30,12 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.engine.util import TransactionalContext
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 from sqlalchemy.sql.expression import null
 
+from onyx.access.utils import build_ext_group_names_for_storage
 from onyx.configs.constants import DEFAULT_BOOST, DocumentSource
 from onyx.db.chunk import delete_chunk_stats_by_connector_credential_pair__no_commit
 from onyx.db.connector_credential_pair import get_connector_credential_pair_from_id
@@ -66,7 +69,11 @@ from onyx.document_index.document_metadata import DocumentMetadata
 from onyx.file_processing.file_types import OnyxFileExtensions, OnyxMimeTypes
 from onyx.file_store.staging import delete_files_best_effort
 from onyx.kg.models import KGStage
-from onyx.server.documents.models import ConnectorCredentialPairIdentifier
+from onyx.server.documents.models import (
+    CCPairDocumentTypeBreakdown,
+    ConnectorCredentialPairIdentifier,
+    DocumentTypeCount,
+)
 from onyx.utils.logger import setup_logger
 
 logger = setup_logger()
@@ -106,8 +113,7 @@ def count_documents_by_needs_sync(session: Session) -> int:
 
 def count_secondary_only_sync_pending_documents(db_session: Session) -> int:
     """Global count of docs whose deferred FUTURE metadata sync hasn't drained (via
-    ix_document_secondary_only_sync_pending). The swap gate must use the
-    *_for_cc_pairs variant — an INVALID/DELETING-only doc's flag never clears."""
+    ix_document_secondary_only_sync_pending)."""
     return db_session.execute(
         select(func.count()).where(DbDocument.secondary_only_sync_pending.is_(True))
     ).scalar_one()
@@ -140,37 +146,6 @@ def document_has_indexable_cc_pair(db_session: Session, document_id: str) -> boo
         ).first()
         is not None
     )
-
-
-def count_secondary_only_sync_pending_documents_for_cc_pairs(
-    db_session: Session, cc_pair_ids: list[int]
-) -> int:
-    """Deferred-FUTURE-sync count scoped to docs owned by one of the given cc_pairs
-    (DISTINCT; counts if ANY owner is in the set). The swap gate passes its required
-    (ported) set so INVALID/DELETING-only deferred flags can't block the swap."""
-    if not cc_pair_ids:
-        return 0
-    return db_session.execute(
-        select(func.count(distinct(DbDocument.id)))
-        .select_from(DbDocument)
-        .join(
-            DocumentByConnectorCredentialPair,
-            DbDocument.id == DocumentByConnectorCredentialPair.id,
-        )
-        .join(
-            ConnectorCredentialPair,
-            and_(
-                DocumentByConnectorCredentialPair.connector_id
-                == ConnectorCredentialPair.connector_id,
-                DocumentByConnectorCredentialPair.credential_id
-                == ConnectorCredentialPair.credential_id,
-            ),
-        )
-        .where(
-            DbDocument.secondary_only_sync_pending.is_(True),
-            ConnectorCredentialPair.id.in_(cc_pair_ids),
-        )
-    ).scalar_one()
 
 
 def has_secondary_only_sync_pending_documents(
@@ -983,6 +958,76 @@ def get_document_counts_for_cc_pairs(
     ]
 
 
+# A cold read of a 135k-document pair takes about 0.9 s, so this covers pairs
+# into the low millions and still frees the API worker on larger ones.
+_DOCUMENT_TYPE_BREAKDOWN_TIMEOUT_MS = 10_000
+
+
+def get_document_type_breakdown_for_cc_pair(
+    db_session: Session, connector_id: int, credential_id: int
+) -> CCPairDocumentTypeBreakdown:
+    """Indexed documents of the pair per source MIME type, largest first. Empty
+    with `timed_out` set when the read takes longer than the timeout."""
+    stmt = (
+        select(
+            DbDocument.source_mime_type,
+            func.count(),
+            func.count(DbDocument.source_size_bytes),
+            cast(func.sum(DbDocument.source_size_bytes), BigInteger),
+        )
+        .select_from(DocumentByConnectorCredentialPair)
+        .join(DbDocument, DbDocument.id == DocumentByConnectorCredentialPair.id)
+        .where(
+            DocumentByConnectorCredentialPair.connector_id == connector_id,
+            DocumentByConnectorCredentialPair.credential_id == credential_id,
+            DocumentByConnectorCredentialPair.has_been_indexed.is_(True),
+        )
+        .group_by(DbDocument.source_mime_type)
+        .order_by(func.count().desc(), DbDocument.source_mime_type)
+    )
+    # Always rolled back: the savepoint only scopes the timeout to this read.
+    savepoint = db_session.begin_nested()
+    try:
+        db_session.execute(
+            select(
+                func.set_config(
+                    "statement_timeout", str(_DOCUMENT_TYPE_BREAKDOWN_TIMEOUT_MS), True
+                )
+            )
+        )
+        rows = db_session.execute(stmt).all()
+    except Exception as e:
+        if not (isinstance(e, OperationalError) and isinstance(e.orig, QueryCanceled)):
+            # On a dead connection the rollback fails too; raise the read's error.
+            with contextlib.suppress(SQLAlchemyError):
+                savepoint.rollback()
+            raise
+        savepoint.rollback()
+        logger.warning(
+            "Document type breakdown timed out for connector %s, credential %s",
+            connector_id,
+            credential_id,
+        )
+        return CCPairDocumentTypeBreakdown(types=[], untyped_count=0, timed_out=True)
+    savepoint.rollback()
+
+    types: list[DocumentTypeCount] = []
+    untyped_count = 0
+    for mime_type, count, sized_count, size_bytes in rows:
+        if mime_type is None:
+            untyped_count = count
+            continue
+        types.append(
+            DocumentTypeCount(
+                mime_type=mime_type,
+                count=count,
+                sized_count=sized_count,
+                size_bytes=size_bytes,
+            )
+        )
+    return CCPairDocumentTypeBreakdown(types=types, untyped_count=untyped_count)
+
+
 def count_documents_by_cc_pair_ids(
     db_session: Session, cc_pair_ids: list[int]
 ) -> dict[int, int]:
@@ -1262,7 +1307,10 @@ def upsert_documents(
                                 doc.external_access.external_user_emails
                             ),
                             "external_user_group_ids": list(
-                                doc.external_access.external_user_group_ids
+                                build_ext_group_names_for_storage(
+                                    doc.external_access.external_user_group_ids,
+                                    source,
+                                )
                             ),
                             "is_public": doc.external_access.is_public,
                         }
@@ -1271,6 +1319,8 @@ def upsert_documents(
                     ),
                     doc_metadata=doc.doc_metadata,
                     file_id=doc.file_id,
+                    source_mime_type=doc.source_mime_type,
+                    source_size_bytes=doc.source_size_bytes,
                 )
             )
             for doc in seen_documents.values()
@@ -1288,6 +1338,8 @@ def upsert_documents(
         "doc_metadata": insert_stmt.excluded.doc_metadata,
         "parent_hierarchy_node_id": insert_stmt.excluded.parent_hierarchy_node_id,
         "file_id": insert_stmt.excluded.file_id,
+        # The source type and size change on an existing row only after the
+        # index write, so a failed write is retried on the next sync.
     }
     if includes_permissions:
         # Use COALESCE to preserve existing permissions when new values are NULL.
@@ -1553,6 +1605,24 @@ def update_docs_content_hash__no_commit(
         doc.content_hash = ids_to_new_hash[doc.id]
 
 
+def update_docs_source_info__no_commit(
+    ids_to_source_info: dict[str, tuple[str | None, int | None]],
+    db_session: Session,
+) -> None:
+    """The reported type and size, written once the document reached the index
+    so a failed write keeps them new and the change gates let it through again.
+    A source that stops reporting sets them back to null."""
+    if not ids_to_source_info:
+        return
+    documents_to_update = (
+        db_session.query(DbDocument)
+        .filter(DbDocument.id.in_(ids_to_source_info.keys()))
+        .all()
+    )
+    for doc in documents_to_update:
+        doc.source_mime_type, doc.source_size_bytes = ids_to_source_info[doc.id]
+
+
 def _update_documents__no_commit(
     db_session: Session,
     targets: Select,
@@ -1561,9 +1631,9 @@ def _update_documents__no_commit(
 ) -> int:
     """Updates the documents `targets` selects (a plain id select, no DISTINCT).
     With `skip_locked`, rows another transaction holds are left out, not waited
-    for: the swap's second pass runs after the status flip, so a row a batch
-    still holds gets no new stamp from that batch (it reads PAST), and its old
-    stamp was already handled by the first pass. Returns the row count."""
+    for. The swap uses it for its pass inside the status flip: a batch that
+    still holds a row reads PAST and stamps nothing, and the pass after the
+    commit clears that row. Returns the row count."""
     if skip_locked:
         targets = targets.with_for_update(skip_locked=True)
     result = db_session.execute(

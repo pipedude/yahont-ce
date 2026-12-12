@@ -58,7 +58,10 @@ export function isWebSearchProviderHiddenInCloud(
 // Confluence and Jira stay: they also connect to self-hosted Server/Data
 // Center. YouTrack is hidden by the owner's decision of 2026-10-23: JetBrains
 // does not serve YouTrack Cloud in Russia; the Server edition goes with it.
+// Azure Data Lake Storage arrived with upstream v5.2.3 and is hidden by the
+// owner's decision of 2026-12-09: Azure does not serve Russia.
 const HIDDEN_CONNECTOR_SOURCES: ReadonlySet<string> = new Set([
+  "azure_datalake",
   "linear",
   "document360",
   "gong",

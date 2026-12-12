@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { richNodes } from "@opal/utils";
+import { useNavigation } from "@opal/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Section } from "@/layouts/general-layouts";
-import { InputHorizontal } from "@opal/layouts";
-import { Button, Divider, InputCheckbox } from "@opal/components";
-import Text from "@/refresh-components/texts/Text";
+import { Section, InputHorizontal } from "@opal/layouts";
+import { Button, Divider, InputCheckbox, Text } from "@opal/components";
 import Card from "@/refresh-components/cards/Card";
 import { SvgUsers } from "@opal/icons";
 import { BillingApiError, createCheckoutSession } from "@/lib/billing/svc";
@@ -34,6 +34,7 @@ interface CheckoutViewProps {
 
 export default function CheckoutView({ onAdjustPlan }: CheckoutViewProps) {
   const t = useTranslations("admin.billing");
+  const navigation = useNavigation();
   const locale = useLocale();
   const { user } = useUser();
   const { data: usersData } = useUsers({ includeApiKeys: false });
@@ -116,7 +117,7 @@ export default function CheckoutView({ onAdjustPlan }: CheckoutViewProps) {
         // return_url — the control plane creates the charge during THIS
         // request.
         rememberPendingCharge(response.charge_id);
-        window.location.href = response.checkout_url;
+        navigation.load(response.checkout_url);
       } else {
         throw new Error("Invalid response from checkout session");
       }
@@ -157,7 +158,7 @@ export default function CheckoutView({ onAdjustPlan }: CheckoutViewProps) {
           width="fit"
         >
           <SvgUsers size={24} />
-          <Text headingH2 text04>
+          <Text font="heading-headline" color="text-04">
             {t("checkout.plan.title")}
           </Text>
         </Section>
@@ -233,24 +234,26 @@ export default function CheckoutView({ onAdjustPlan }: CheckoutViewProps) {
         height="auto"
       >
         {error ? (
-          <Text secondaryBody className="billing-error-text">
+          <Text font="secondary-body" color="status-error-05">
             {error}
           </Text>
         ) : (
-          <Text secondaryBody text03>
-            {t.rich("checkout.nextCharge.text", {
-              date: nextChargeDate,
-              value: (chunks) => (
-                <Text secondaryBody text04>
-                  {chunks}
-                </Text>
-              ),
-            })}
+          <Text font="secondary-body" color="text-03">
+            {richNodes(
+              t.rich("checkout.nextCharge.text", {
+                date: nextChargeDate,
+                value: (chunks) => (
+                  <Text font="secondary-body" color="text-04">
+                    {richNodes(chunks)}
+                  </Text>
+                ),
+              })
+            )}
           </Text>
         )}
         <div className="flex items-center gap-2">
           <InputCheckbox checked={consent} onCheckedChange={setConsent} />
-          <Text secondaryBody text03>
+          <Text font="secondary-body" color="text-03">
             {t("checkout.consent.label")}
           </Text>
         </div>

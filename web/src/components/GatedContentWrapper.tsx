@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@opal/navigation";
 import AccessRestrictedPage from "@/components/errorPages/AccessRestrictedPage";
 import { ApplicationStatus } from "@/lib/settings/types";
 

@@ -12,9 +12,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { mutate } from "swr";
-import { ContentAction } from "@opal/layouts";
+import { ContentAction, Section } from "@opal/layouts";
 import { Button, Text } from "@opal/components";
-import { Section } from "@/layouts/general-layouts";
 import { errorHandlingFetcher } from "@/lib/fetcher";
 import useSWR from "swr";
 import { SWR_KEYS } from "@/lib/swr-keys";
@@ -84,8 +83,7 @@ export default function PaymentMethodsSection() {
     <Section flexDirection="column" alignItems="stretch" gap={2} height="auto">
       <ContentAction
         title={t("title")}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
       />
       {methods.length === 0 ? (

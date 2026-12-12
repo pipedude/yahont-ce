@@ -14,12 +14,11 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import useSWR, { mutate } from "swr";
-import { Section } from "@/layouts/general-layouts";
-import { Button } from "@opal/components";
-import { ContentAction, toast } from "@opal/layouts";
+import { useNavigation } from "@opal/navigation";
+import { Section, ContentAction, toast } from "@opal/layouts";
+import { Button, Text } from "@opal/components";
 import { markdown } from "@opal/utils";
 import Card from "@/refresh-components/cards/Card";
-import Text from "@/refresh-components/texts/Text";
 import { InputNumber } from "@opal/components";
 import { ADMIN_ROUTES } from "@/lib/admin-routes";
 import { errorHandlingFetcher } from "@/lib/fetcher";
@@ -34,6 +33,7 @@ import { rememberPendingCharge } from "@/lib/billing/pending-charge";
 
 export default function LlmPackagesCard() {
   const t = useTranslations("admin.billing.manage");
+  const navigation = useNavigation();
   const { data: billing } = useBillingInformation();
   const { data: catalog } = useSWR<PlanCatalog>(
     SWR_KEYS.billingPlans,
@@ -95,7 +95,7 @@ export default function LlmPackagesCard() {
         // The return polls this charge — the id is created during this
         // request, so it travels through sessionStorage.
         rememberPendingCharge(result.charge_id);
-        window.location.href = result.confirmation_url;
+        navigation.load(result.confirmation_url);
         return;
       }
       // No optimistic balance update — the grant applies by the
@@ -131,8 +131,7 @@ export default function LlmPackagesCard() {
         description={markdown(
           t("llm.description", { usageUrl: ADMIN_ROUTES.USAGE.path })
         )}
-        sizePreset="main-content"
-        variant="section"
+        font="main-content-emphasis"
         padding={0}
         responsive
         rightChildren={
@@ -154,7 +153,7 @@ export default function LlmPackagesCard() {
               height="auto"
               width="auto"
             >
-              <Text secondaryBody text03>
+              <Text font="secondary-body" color="text-03">
                 {t("llm.quantity")}
               </Text>
               <div className="w-24">
@@ -181,7 +180,7 @@ export default function LlmPackagesCard() {
           purchase. The guard reasons (trial/dunning/cancel-pending) live
           in the button tooltip — the card itself stays clean. */}
       {crediting && (
-        <Text secondaryBody text05>
+        <Text font="secondary-body" color="text-05">
           {t("llm.crediting")}
         </Text>
       )}
